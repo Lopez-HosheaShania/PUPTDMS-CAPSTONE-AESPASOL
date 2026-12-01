@@ -798,23 +798,6 @@ class OdontogramController extends Controller
             ->values()
             ->all();
 
-        $allowsProcedureCompletionWithoutOdontogramChanges = $this->allowsProcedureCompletionWithoutOdontogramChanges(
-            $appointment->service_type_name
-        );
-
-        $hasOdontogramChanges = count($cleanOdontogramData) > 0;
-        if (
-            !$allowsProcedureCompletionWithoutOdontogramChanges &&
-            !$hasOdontogramChanges
-        ) {
-            throw new HttpResponseException(
-                response()->json([
-                    'message' =>
-                    'Please apply at least one treatment to the tooth chart before finishing the procedure.',
-                ], 422)
-            );
-        }
-
         $legendCache = [];
 
         $resolveLegendId = function (?string $code, ?string $label = null) use (&$legendCache) {
@@ -856,6 +839,7 @@ class OdontogramController extends Controller
         ];
 
         $savedTeeth = 0;
+        $hasOdontogramChanges = count($cleanOdontogramData) > 0;
         $shouldUpdatePatientOdontogram = $hasOdontogramChanges &&
             $this->shouldUpdatePatientOdontogram(
                 $patient,
@@ -1760,23 +1744,8 @@ class OdontogramController extends Controller
             'prescriptions' => 'nullable|string',
             'inventory_notes' => 'sometimes|nullable|string|max:10000',
             'completion_action' => 'nullable|in:finished,follow_up',
-            'has_applied_treatment' => 'required|boolean',
             ...ProcedureTimingService::rules(),
         ], [], ProcedureTimingService::attributes());
-
-        $allowsProcedureCompletionWithoutOdontogramChanges = $this->allowsProcedureCompletionWithoutOdontogramChanges(
-            $appointment->service_type_name
-        );
-
-        if (
-            !$allowsProcedureCompletionWithoutOdontogramChanges &&
-            !$request->boolean('has_applied_treatment')
-        ) {
-            return response()->json([
-                'message' =>
-                'Please apply at least one treatment to the tooth chart before finishing the procedure.',
-            ], 422);
-        }
 
         $user = Auth::user();
 
@@ -1971,19 +1940,6 @@ class OdontogramController extends Controller
             ], 422);
         }
 
-        $allowsProcedureCompletionWithoutOdontogramChanges = $this->allowsProcedureCompletionWithoutOdontogramChanges(
-            $appointment->service_type_name
-        );
-
-        if (
-            !$allowsProcedureCompletionWithoutOdontogramChanges &&
-            !$request->boolean('has_applied_treatment')
-        ) {
-            return response()->json([
-                'message' => 'Please apply at least one treatment to the tooth chart before saving the odontogram.',
-            ], 422);
-        }
-
         $user = Auth::user();
 
         $result = DB::transaction(function () use (
@@ -2142,24 +2098,8 @@ class OdontogramController extends Controller
             'prescriptions' => 'nullable|string',
             'inventory_notes' => 'sometimes|nullable|string|max:10000',
             'completion_action' => 'nullable|in:finished',
-            'has_applied_treatment' => 'required|boolean',
             ...ProcedureTimingService::rules(),
         ], [], ProcedureTimingService::attributes());
-
-        $allowsProcedureCompletionWithoutOdontogramChanges = $this->allowsProcedureCompletionWithoutOdontogramChanges(
-            $draft['service_type'] ?? ''
-        );
-
-        if (
-            !$allowsProcedureCompletionWithoutOdontogramChanges && !$request->boolean(
-                'has_applied_treatment'
-            )
-        ) {
-            return response()->json([
-                'message' =>
-                'Please apply at least one treatment to the tooth chart before saving this appointment.',
-            ], 422);
-        }
 
         $appointmentDate = Carbon::parse($draft['appointment_date'])->toDateString();
         $appointmentTime = $this->normalizeProcedureTime($draft['appointment_time']);
@@ -2292,11 +2232,4 @@ class OdontogramController extends Controller
         ]);
     }
 
-    private function allowsProcedureCompletionWithoutOdontogramChanges(?string $serviceType): bool
-    {
-        $normalizedServiceType = trim((string) $serviceType);
-
-        return strcasecmp($normalizedServiceType, 'Oral Prophylaxis') === 0 ||
-            strcasecmp($normalizedServiceType, 'Oral Check-Up') === 0;
-    }
 }

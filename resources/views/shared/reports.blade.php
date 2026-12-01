@@ -17,7 +17,7 @@
         $currentPageShellClass .= ' dentist-report-page';
     }
 
-    $analyticsRoutePrefix = request()->routeIs('dentist.reports*') ? 'dentist' : 'admin';
+    $analyticsRoutePrefix = request()->routeIs('dentist.*') ? 'dentist' : 'admin';
 @endphp
 
 @section('layout-role', $currentLayoutRole)
@@ -40,6 +40,10 @@
 
         $isAdminView = $isAdminView ?? $layoutRole === 'admin';
         $isDentistView = $isDentistLayoutView;
+        $canViewAnalytics = auth()->user()?->hasPermission('view_analytics') ?? false;
+        $canViewReports = auth()->user()?->hasPermission('view_reports') ?? false;
+        $canCreateReportFiles = auth()->user()?->hasPermission('create_report_files') ?? false;
+        $canViewPageData = $isAdminView ? $canViewAnalytics : $canViewReports;
 
         $pageShellClass = $currentPageShellClass;
 
@@ -50,12 +54,12 @@
         $reportInventory = $reportInventory ?? [];
 
         /* Admin */
-        $treatments = $reportStats['treatments'] ?? [
+        $treatments = $canViewPageData ? ($reportStats['treatments'] ?? [
             'total' => 0,
             'breakdown' => collect(),
-        ];
+        ]) : ['total' => 0, 'breakdown' => collect()];
 
-        $appointments = $reportStats['appointments'] ?? [
+        $appointments = $canViewPageData ? ($reportStats['appointments'] ?? [
             'total' => 0,
             'completed' => 0,
             'cancelled' => 0,
@@ -63,9 +67,12 @@
             'completion_rate' => 0,
             'cancelled_rate' => 0,
             'no_show_rate' => 0,
+        ]) : [
+            'total' => 0, 'completed' => 0, 'cancelled' => 0, 'no_show' => 0,
+            'completion_rate' => 0, 'cancelled_rate' => 0, 'no_show_rate' => 0,
         ];
 
-        $documentRequests = $reportStats['document_requests'] ?? [
+        $documentRequests = $canViewPageData ? ($reportStats['document_requests'] ?? [
             'total' => 0,
             'pending' => 0,
             'approved' => 0,
@@ -74,41 +81,45 @@
             'rejection_rate' => 0,
             'most_requested' => 'No requests yet',
             'most_requested_count' => 0,
+        ]) : [
+            'total' => 0, 'pending' => 0, 'approved' => 0, 'rejected' => 0,
+            'approval_rate' => 0, 'rejection_rate' => 0, 'most_requested' => 'No requests yet',
+            'most_requested_count' => 0,
         ];
 
-        $inventory = $reportInventory;
-        $charts = $reportCharts;
+        $inventory = $canViewPageData ? $reportInventory : [];
+        $charts = $canViewPageData ? $reportCharts : [];
 
         /* Dentist */
-        $patientsThisMonth = $reportStats['patients_this_month'] ?? 0;
-        $patientsDelta = $reportStats['patients_delta'] ?? null;
+        $patientsThisMonth = $canViewPageData ? ($reportStats['patients_this_month'] ?? 0) : 0;
+        $patientsDelta = $canViewPageData ? ($reportStats['patients_delta'] ?? null) : null;
 
-        $appointmentsToday = $reportStats['appointments_today'] ?? 0;
-        $appointmentsDelta = $reportStats['appointments_delta'] ?? 0;
+        $appointmentsToday = $canViewPageData ? ($reportStats['appointments_today'] ?? 0) : 0;
+        $appointmentsDelta = $canViewPageData ? ($reportStats['appointments_delta'] ?? 0) : 0;
 
-        $casesThisMonth = $reportStats['cases_this_month'] ?? 0;
+        $casesThisMonth = $canViewPageData ? ($reportStats['cases_this_month'] ?? 0) : 0;
 
-        $totalAppointmentsThisMonth = $reportStats['total_appointments_this_month'] ?? 0;
-        $completedAppointments = $reportStats['completed_appointments'] ?? $casesThisMonth;
-        $cancellationRate = $reportStats['cancellation_rate'] ?? 0;
-        $avgPatientsPerDay = $reportStats['average_patients_per_day'] ?? 0;
-        $returningPatients = $reportStats['returning_patients'] ?? 0;
-        $newPatients = $reportStats['new_patients'] ?? 0;
-        $lowStockItems = $reportStats['low_stock_items'] ?? 0;
-        $gadLabels = $reportCharts['gad']['labels'] ?? [];
-        $gadFemale = $reportCharts['gad']['female'] ?? [];
-        $gadMale = $reportCharts['gad']['male'] ?? [];
-        $weekLabels = $reportCharts['weekly']['labels'] ?? [];
-        $weeklyDatasets = $reportCharts['weekly']['datasets'] ?? [];
-        $medicineItems = collect($reportInventory['medicine_items'] ?? []);
-        $suppliesItems = collect($reportInventory['supplies_items'] ?? []);
-        $lowStockMedicine = collect($reportInventory['low_stock_medicine'] ?? []);
-        $lowStockSupplies = collect($reportInventory['low_stock_supplies'] ?? []);
+        $totalAppointmentsThisMonth = $canViewPageData ? ($reportStats['total_appointments_this_month'] ?? 0) : 0;
+        $completedAppointments = $canViewPageData ? ($reportStats['completed_appointments'] ?? $casesThisMonth) : 0;
+        $cancellationRate = $canViewPageData ? ($reportStats['cancellation_rate'] ?? 0) : 0;
+        $avgPatientsPerDay = $canViewPageData ? ($reportStats['average_patients_per_day'] ?? 0) : 0;
+        $returningPatients = $canViewPageData ? ($reportStats['returning_patients'] ?? 0) : 0;
+        $newPatients = $canViewPageData ? ($reportStats['new_patients'] ?? 0) : 0;
+        $lowStockItems = $canViewPageData ? ($reportStats['low_stock_items'] ?? 0) : 0;
+        $gadLabels = $canViewPageData ? ($reportCharts['gad']['labels'] ?? []) : [];
+        $gadFemale = $canViewPageData ? ($reportCharts['gad']['female'] ?? []) : [];
+        $gadMale = $canViewPageData ? ($reportCharts['gad']['male'] ?? []) : [];
+        $weekLabels = $canViewPageData ? ($reportCharts['weekly']['labels'] ?? []) : [];
+        $weeklyDatasets = $canViewPageData ? ($reportCharts['weekly']['datasets'] ?? []) : [];
+        $medicineItems = $canViewPageData ? collect($reportInventory['medicine_items'] ?? []) : collect();
+        $suppliesItems = $canViewPageData ? collect($reportInventory['supplies_items'] ?? []) : collect();
+        $lowStockMedicine = $canViewPageData ? collect($reportInventory['low_stock_medicine'] ?? []) : collect();
+        $lowStockSupplies = $canViewPageData ? collect($reportInventory['low_stock_supplies'] ?? []) : collect();
 
-        $topServices = collect($topServices ?? []);
+        $topServices = $canViewPageData ? collect($topServices ?? []) : collect();
         $periodOptions = $periodOptions ?? [];
-        $documentTemplates = collect($documentTemplates ?? []);
-        $customReportTemplates = collect($customReportTemplates ?? []);
+        $documentTemplates = $canViewReports ? collect($documentTemplates ?? []) : collect();
+        $customReportTemplates = $canCreateReportFiles ? collect($customReportTemplates ?? []) : collect();
     @endphp
 
     <main id="mainContent" class="{{ $pageShellClass }} shared-reports-page page-enter mode-list">
@@ -125,7 +136,7 @@
                     </div>
 
                     <div class="report-hero-actions">
-                        @if (\App\Services\ReportSignatory::canManage(auth()->user()))
+                        @if ($canCreateReportFiles && \App\Services\ReportSignatory::canManage(auth()->user()))
                             <x-button type="button" variant="secondary" icon="fa-solid fa-signature"
                                 data-open-modal="reportSignatoryModal" aria-haspopup="dialog"
                                 aria-controls="reportSignatoryModal">
@@ -133,16 +144,18 @@
                             </x-button>
                         @endif
 
-                        <x-button type="button" variant="primary" icon="fa-solid fa-plus"
-                            data-ui-click="action-132d158d6401">
-                            Create Report
-                        </x-button>
+                        @if ($canCreateReportFiles)
+                            <x-button type="button" variant="primary" icon="fa-solid fa-plus"
+                                data-ui-click="action-132d158d6401">
+                                Create Report
+                            </x-button>
+                        @endif
                     </div>
                 </div>
             @else
                 <x-page-banner title="Reports & Analytics" class="mb-7" actions-class="report-hero-actions">
                     <x-slot:actions>
-                        @if (\App\Services\ReportSignatory::canManage(auth()->user()))
+                        @if ($canCreateReportFiles && \App\Services\ReportSignatory::canManage(auth()->user()))
                             <x-button type="button" variant="secondary" icon="fa-solid fa-signature"
                                 data-open-modal="reportSignatoryModal" aria-haspopup="dialog"
                                 aria-controls="reportSignatoryModal">
@@ -154,7 +167,7 @@
                 </x-page-banner>
             @endif
 
-            @if ($isAdminView)
+            @if ($isAdminView && $canViewAnalytics)
                 <div class="section-label">
                     <i class="fa-solid fa-users"></i>
                     Patient statistics
@@ -656,6 +669,7 @@
             @endif
 
             @if ($isDentistView)
+                @if ($canViewReports)
                 <div class="stat-grid">
 
                     <a href="{{ route('dentist.dentist.patients') }}" class="stat-card s-crimson stat-card-link">
@@ -949,6 +963,9 @@
                         </div>
                     </div>
 
+                @endif
+
+                @if ($canViewReports)
                     <section class="card quick-actions-card">
                         <div class="card-header">
                             <div class="card-header-left">
@@ -1062,13 +1079,15 @@
                                                 </div>
                                             </div>
 
-                                            <x-button :href="route('dentist.dentist.report.templates.print', $template->id)" variant="primary" size="sm"
-                                                icon="fa-solid fa-print" target="_blank" rel="noopener"
-                                                aria-label="Print {{ $template->name }}">
-                                                <span class="printable-print-label">
-                                                    Print
-                                                </span>
-                                            </x-button>
+                                            @if ($canCreateReportFiles)
+                                                <x-button :href="route('dentist.dentist.report.templates.print', $template->id)" variant="primary" size="sm"
+                                                    icon="fa-solid fa-print" target="_blank" rel="noopener"
+                                                    aria-label="Print {{ $template->name }}">
+                                                    <span class="printable-print-label">
+                                                        Print
+                                                    </span>
+                                                </x-button>
+                                            @endif
                                         </article>
                                     @endforeach
                                 </div>
@@ -1078,7 +1097,9 @@
                         @endif
                     </div>
                 </section>
+                @endif
 
+                @if ($canViewReports)
                 <div class="card mb-8">
                     <div class="card-header">
                         <div class="card-header-left">
@@ -1208,13 +1229,16 @@
         </div>
 
         @endif
+        @endif
 
         </div>
     </main>
 
-    @include('shared.report-signatory')
+    @if ($canCreateReportFiles)
+        @include('shared.report-signatory')
+    @endif
 
-    @if ($isDentistView)
+    @if ($isDentistView && $canViewReports)
         <div id="cancellationBreakdownModal" class="ui-modal" role="dialog" aria-modal="true" aria-hidden="true"
             aria-labelledby="cancellationBreakdownTitle" aria-describedby="cancellationBreakdownSubtitle">
             <div class="ui-modal-card modal-lg">
@@ -1297,7 +1321,7 @@
         </div>
     @endif
 
-    @if ($isDentistView)
+    @if ($isDentistView && $canCreateReportFiles)
         <div id="createReportModal" class="ui-modal" aria-hidden="true">
 
             <div class="ui-modal-card modal-lg" role="dialog" aria-modal="true" aria-labelledby="createReportTitle"
@@ -1565,7 +1589,7 @@
 @endsection
 
 @section('scripts')
-    @if ($isDentistView)
+    @if ($isDentistView && $canViewReports)
         <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
             document.addEventListener('DOMContentLoaded', () => {
                 const modal = document.getElementById('cancellationBreakdownModal');

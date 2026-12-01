@@ -751,8 +751,6 @@ class DentistReportController extends Controller
             ->where('status', 'completed')
             ->whereDate('appointment_date', '>=', $from->toDateString())
             ->whereDate('appointment_date', '<=', $to->toDateString())
-            ->orderBy('appointment_date')
-            ->orderBy('appointment_time')
             ->get()
             ->filter(function (Appointment $appointment) use ($templateRecord) {
                 return $this->matchesDentalServicesTemplateAudience(
@@ -760,6 +758,7 @@ class DentistReportController extends Controller
                     $templateRecord
                 );
             })
+            ->sort([DentalServicesProcedureTiming::class, 'compareByTimeIn'])
             ->values();
 
         if ($records->isEmpty()) {

@@ -361,14 +361,14 @@ Route::prefix('admin')
         |--------------------------------------------------------------------------
         */
         Route::get('/report-files', [AdminReportController::class, 'reportFiles'])
-            ->middleware('permission:create_report_files')
+            ->middleware('permission:view_reports,create_report_files')
             ->name('admin.report-files');
 
         Route::get('/report-files/cancellation-breakdown', [AdminReportController::class, 'cancellationBreakdown'])
-            ->middleware('permission:create_report_files')->name('admin.reports.cancellation-breakdown');
+            ->middleware('permission:view_reports')->name('admin.reports.cancellation-breakdown');
 
         Route::get('/reports', [AdminReportController::class, 'index'])
-            ->middleware('permission:view_reports')
+            ->middleware('permission:view_analytics')
             ->name('admin.reports');
 
         /*
@@ -1024,10 +1024,10 @@ Route::prefix('dentist')->middleware(['auth'])->group(function () {
         ->name('dentist.dentist.report');
 
     Route::get('/report/cancellation-breakdown', [AdminReportController::class, 'cancellationBreakdown'])
-        ->middleware('permission:view_reports,create_report_files')->name('dentist.reports.cancellation-breakdown');
+        ->middleware('permission:view_reports')->name('dentist.reports.cancellation-breakdown');
 
     Route::get('/report/gad-data', [\App\Http\Controllers\Dentist\DentistReportController::class, 'gadData'])
-        ->middleware('permission:view_reports,create_report_files')
+        ->middleware('permission:view_reports')
         ->name('dentist.dentist.report.gad-data');
 
     Route::post('/report/gad-download', [\App\Http\Controllers\Dentist\DentistReportController::class, 'downloadGadReport'])
@@ -1079,23 +1079,23 @@ Route::prefix('dentist')->middleware(['auth'])->group(function () {
         ->name('dentist.dentist.report.monthly-report-counts');
 
     Route::get('/report/weekly-data', [\App\Http\Controllers\Dentist\DentistReportController::class, 'weeklyData'])
-        ->middleware('permission:create_report_files')
+        ->middleware('permission:view_reports')
         ->name('dentist.dentist.report.weekly-data');
 
     Route::get('/report/daily-treatment-record', [\App\Http\Controllers\Dentist\DentistReportController::class, 'dailyTreatmentRecord'])
-        ->middleware('permission:create_report_files')
+        ->middleware('permission:view_reports,create_report_files')
         ->name('dentist.dentist.report.daily-treatment');
 
     Route::get('/report/dental-services', [\App\Http\Controllers\Dentist\DentalServicesRecordController::class, 'index'])
-        ->middleware('permission:create_report_files')
+        ->middleware('permission:view_reports,create_report_files')
         ->name('dentist.dentist.report.dental-services');
 
     Route::get('/report/dental-services/data', [\App\Http\Controllers\Dentist\DentalServicesRecordController::class, 'data'])
-        ->middleware('permission:create_report_files')
+        ->middleware('permission:view_reports,create_report_files')
         ->name('dentist.dentist.report.dental-services.data');
 
     Route::get('/report/daily-treatment-record/list', [\App\Http\Controllers\Dentist\DentistReportController::class, 'dailyTreatmentRecordList'])
-        ->middleware('permission:create_report_files')
+        ->middleware('permission:view_reports,create_report_files')
         ->name('dentist.dentist.reports.daily-treatment-record.list');
 
 
@@ -1302,10 +1302,10 @@ Route::prefix('dentist')->middleware(['auth'])->group(function () {
         ->name('dentist.academic_periods.sync_flss');
 
     Route::get('/report-files', [AdminReportController::class, 'reportFiles'])
-        ->middleware('permission:create_report_files')
+        ->middleware('permission:view_reports,create_report_files')
         ->name('dentist.report-files');
     Route::get('/reports', [AdminReportController::class, 'index'])
-        ->middleware('permission:view_reports')
+        ->middleware('permission:view_analytics')
         ->name('dentist.reports');
 
     Route::get('/role-permissions', [RolePermissionController::class, 'index'])

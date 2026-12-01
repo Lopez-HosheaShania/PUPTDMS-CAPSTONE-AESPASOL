@@ -74,9 +74,9 @@ class DentalServicesRecordController extends Controller
             ->whereDate('appointment_date', '>=', $start->toDateString())
             ->whereDate('appointment_date', '<=', $end->toDateString())
             ->whereHas('patient')
-            ->orderBy('appointment_date')
-            ->orderBy('appointment_time')
-            ->get();
+            ->get()
+            ->sort([DentalServicesProcedureTiming::class, 'compareByTimeIn'])
+            ->values();
     }
 
     private function toFrontendRow(Appointment $appointment): array

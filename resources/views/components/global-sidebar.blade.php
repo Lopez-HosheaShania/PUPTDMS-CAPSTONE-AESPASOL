@@ -73,14 +73,14 @@
                     ],
                     [
                         'route' => 'admin.report-files',
-                        'permission' => 'create_report_files',
+                        'permissions_any' => ['view_reports', 'create_report_files'],
                         'active' => ['admin.report-files'],
                         'icon' => 'fa-file',
                         'label' => 'Reports',
                     ],
                     [
                         'route' => 'admin.reports',
-                        'permission' => 'view_reports',
+                        'permission' => 'view_analytics',
                         'active' => ['admin.reports'],
                         'icon' => 'fa-chart-line',
                         'label' => 'Analytics',
@@ -416,7 +416,7 @@
                     ],
                     [
                         'route' => 'dentist.reports',
-                        'permission' => 'view_reports',
+                        'permission' => 'view_analytics',
                         'active' => ['dentist.reports*'],
                         'icon' => 'fa-chart-line',
                         'label' => 'Analytics',
