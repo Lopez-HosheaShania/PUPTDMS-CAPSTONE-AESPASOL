@@ -60,6 +60,7 @@ final class DefaultRolePermissions
         ['name' => 'Manage Document Templates', 'slug' => 'manage_document_templates', 'module' => 'Document Templates'],
         ['name' => 'Manage Reports', 'slug' => 'manage_reports', 'module' => 'Reports'],
         ['name' => 'View Reports', 'slug' => 'view_reports', 'module' => 'Reports'],
+        ['name' => 'View Analytics', 'slug' => 'view_analytics', 'module' => 'Reports'],
         ['name' => 'Create Report Files', 'slug' => 'create_report_files', 'module' => 'Reports'],
 
         ['name' => 'Manage Inventory', 'slug' => 'manage_inventory', 'module' => 'Inventory'],
@@ -148,6 +149,7 @@ final class DefaultRolePermissions
             'delete_service_type',
             'update_default_service_type',
             'view_reports',
+            'view_analytics',
             'create_report_files',
             'view_inventory',
             'add_inventory',
@@ -214,6 +216,7 @@ final class DefaultRolePermissions
             'delete_service_type',
             'update_default_service_type',
             'view_reports',
+            'view_analytics',
             'create_report_files',
         ],
         'patient' => [

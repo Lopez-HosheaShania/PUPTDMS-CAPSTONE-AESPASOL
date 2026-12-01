@@ -21,9 +21,11 @@
                 </div>
 
                 <div class="dentist-hero-actions">
-                    <x-button type="button" variant="primary" icon="fa-solid fa-plus" data-ui-click="action-dd409da78ef1">
-                        Create Report
-                    </x-button>
+                    @if (auth()->user()?->hasPermission('create_report_files'))
+                        <x-button type="button" variant="primary" icon="fa-solid fa-plus" data-ui-click="action-dd409da78ef1">
+                            Create Report
+                        </x-button>
+                    @endif
                 </div>
             </section>
 
@@ -179,6 +181,7 @@
 
     </x-filter-drawer>
 
+    @if (auth()->user()?->hasPermission('create_report_files'))
     <x-modal id="createReportModal" title="Create Daily Treatment Report" title-id="dailyCreateReportTitle"
         icon="fa-solid fa-file-circle-plus" size="lg" close-label="Close create report modal" :close-attributes="[
             'data-discard-close' => 'createReportModal',
@@ -354,6 +357,7 @@
             </x-button>
         </x-slot:footer>
     </x-modal>
+    @endif
 
     <x-modal id="downloadCompleteModal" title="Download Complete"
         subtitle="The daily treatment report was generated successfully." title-id="downloadCompleteTitle"

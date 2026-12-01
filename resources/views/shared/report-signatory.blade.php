@@ -146,7 +146,7 @@
                 Cancel
             </x-button>
 
-            <x-button type="submit" variant="primary">
+            <x-button type="submit" variant="primary" icon="fa-solid fa-check">
                 <span data-signatory-save-label>
                     Save
                 </span>

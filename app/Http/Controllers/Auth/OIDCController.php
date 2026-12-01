@@ -505,6 +505,7 @@ class OIDCController extends Controller
                 'add_inventory' => 'dentist.dentist.inventory',
                 'update_inventory' => 'dentist.dentist.inventory',
                 'delete_inventory' => 'dentist.dentist.inventory',
+                'view_analytics' => 'dentist.reports',
                 'view_reports' => 'dentist.dentist.report',
                 'create_report_files' => 'dentist.dentist.report',
             ] as $permission => $route

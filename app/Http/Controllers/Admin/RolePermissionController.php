@@ -178,6 +178,7 @@ class RolePermissionController extends Controller
         ['name' => 'Update Default Service Type', 'slug' => 'update_default_service_type', 'module' => 'Service Types'],
 
         ['name' => 'View Reports', 'slug' => 'view_reports', 'module' => 'Reports'],
+        ['name' => 'View Analytics', 'slug' => 'view_analytics', 'module' => 'Reports'],
         ['name' => 'Create Report Files', 'slug' => 'create_report_files', 'module' => 'Reports'],
 
         ['name' => 'View Inventory', 'slug' => 'view_inventory', 'module' => 'Inventory'],
@@ -250,6 +251,9 @@ class RolePermissionController extends Controller
             'cancel_dentist_transitions',
             'extend_dentist_access',
             'manage_document_templates',
+            'view_reports',
+            'view_analytics',
+            'create_report_files',
             'view_service_type',
             'create_service_type',
             'delete_service_type',
@@ -310,6 +314,7 @@ class RolePermissionController extends Controller
             'delete_service_type',
             'update_default_service_type',
             'view_reports',
+            'view_analytics',
             'create_report_files',
         ],
         'patient' => [

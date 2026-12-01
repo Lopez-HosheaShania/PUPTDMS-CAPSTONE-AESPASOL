@@ -38,9 +38,9 @@ function initReportSignatory() {
         saveLabel.textContent = checking
             ? (signatureOrigin === 'drawn' ? 'Preparing signature...' : 'Checking signature...')
             : submitting ? 'Saving...' : 'Save';
-        saveIcon.classList.toggle('fa-check', !busy);
-        saveIcon.classList.toggle('fa-spinner', busy);
-        saveIcon.classList.toggle('fa-spin', busy);
+        saveIcon?.classList.toggle('fa-check', !busy);
+        saveIcon?.classList.toggle('fa-spinner', busy);
+        saveIcon?.classList.toggle('fa-spin', busy);
     }
 
     window.bindFormInputValidation(form.parentElement);

@@ -25,6 +25,7 @@ class ReportSignatory
     public static function canManage(?\App\Models\User $user): bool
     {
         return $user?->status === 'active'
+            && $user->hasPermission('create_report_files')
             && (AssignedDentistService::isDentist($user) || self::isPreparer($user));
     }
 
@@ -116,7 +117,7 @@ class ReportSignatory
             'name_y' => 374.4, 'role_y' => 385.8,
             'font_size' => 8.4, 'role_font_size' => 8.4,
             'font_family' => 'Times', 'role_style' => 'B',
-            'signature_y' => 352, 'signature_height' => 12,
+            'signature_y' => 344, 'signature_height' => 20,
             'dentist' => [
                 'x' => 30.72, 'width' => 260, 'mask' => [29, 338, 265, 56],
                 'label' => ['Submitted by:', 30.72, 351.6, 8.4, 'B'],
