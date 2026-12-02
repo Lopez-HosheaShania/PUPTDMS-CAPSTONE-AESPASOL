@@ -59,8 +59,6 @@ class UpdateSavedOdontogramRequest extends FormRequest
             ],
 
             'completion_action' => ['nullable', Rule::in(['finished'])],
-            'has_applied_treatment' => ['required', 'boolean'],
-
             ...ProcedureTimingService::rules(),
 
             'reason_type_id' => [

@@ -7,6 +7,23 @@ use Carbon\Carbon;
 
 class DentalServicesProcedureTiming
 {
+    public static function compareByTimeIn(Appointment $left, Appointment $right): int
+    {
+        $leftTimestamp = self::requestedTimeIn($left)?->getTimestamp();
+        $rightTimestamp = self::requestedTimeIn($right)?->getTimestamp();
+
+        if ($leftTimestamp === null || $rightTimestamp === null) {
+            if ($leftTimestamp === $rightTimestamp) {
+                return (int) $left->id <=> (int) $right->id;
+            }
+
+            return $leftTimestamp === null ? 1 : -1;
+        }
+
+        return ($leftTimestamp <=> $rightTimestamp)
+            ?: ((int) $left->id <=> (int) $right->id);
+    }
+
     public static function requestedTimeIn(Appointment $appointment): ?Carbon
     {
         if ($appointment->procedure?->procedure_started_at) {

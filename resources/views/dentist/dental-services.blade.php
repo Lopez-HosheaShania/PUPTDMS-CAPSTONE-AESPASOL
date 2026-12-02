@@ -24,24 +24,17 @@
 
             <section class="dentist-hero mb-5">
                 <div class="dentist-hero-content">
-                    <div class="dentist-hero-icon">
-                        <i class="fa-solid fa-chart-line"></i>
-                    </div>
-
                     <div class="min-w-0">
-                        <div class="dentist-hero-eyebrow">
-                            <i class="fa-solid fa-tooth"></i>
-                            Dental Services
-                        </div>
-
                         <h1 class="dentist-hero-title">Dental Services Record</h1>
                     </div>
                 </div>
 
                 <div class="dentist-hero-actions">
-                    <x-button type="button" variant="primary" icon="fa-solid fa-plus" data-ui-click="action-9d8b6b4ff613">
-                        Create Report
-                    </x-button>
+                    @if (auth()->user()?->hasPermission('create_report_files'))
+                        <x-button type="button" variant="primary" icon="fa-solid fa-plus" data-ui-click="action-9d8b6b4ff613">
+                            Create Report
+                        </x-button>
+                    @endif
                 </div>
             </section>
 
@@ -280,6 +273,7 @@
 
     </x-filter-drawer>
 
+    @if (auth()->user()?->hasPermission('create_report_files'))
     <x-modal id="createReportModal" title="Create Dental Services Report" title-id="createReportTitle"
         icon="fa-solid fa-file-circle-plus" size="lg" close-label="Close create report modal" :close-attributes="[
             'data-discard-close' => 'createReportModal',
@@ -447,6 +441,7 @@
             </x-button>
         </x-slot:footer>
     </x-modal>
+    @endif
 
     <x-modal id="downloadCompleteModal" title="Download Complete"
         subtitle="The dental services report was generated successfully." title-id="downloadCompleteTitle"
