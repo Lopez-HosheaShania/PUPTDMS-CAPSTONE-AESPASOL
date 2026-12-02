@@ -17,7 +17,7 @@
         $currentPageShellClass .= ' dentist-report-page';
     }
 
-    $analyticsRoutePrefix = request()->routeIs('dentist.reports*') ? 'dentist' : 'admin';
+    $analyticsRoutePrefix = request()->routeIs('dentist.*') ? 'dentist' : 'admin';
 @endphp
 
 @section('layout-role', $currentLayoutRole)
@@ -40,6 +40,10 @@
 
         $isAdminView = $isAdminView ?? $layoutRole === 'admin';
         $isDentistView = $isDentistLayoutView;
+        $canViewAnalytics = auth()->user()?->hasPermission('view_analytics') ?? false;
+        $canViewReports = auth()->user()?->hasPermission('view_reports') ?? false;
+        $canCreateReportFiles = auth()->user()?->hasPermission('create_report_files') ?? false;
+        $canViewPageData = $isAdminView ? $canViewAnalytics : $canViewReports;
 
         $pageShellClass = $currentPageShellClass;
 
@@ -48,16 +52,14 @@
         $reportStats = $reportStats ?? [];
         $reportCharts = $reportCharts ?? [];
         $reportInventory = $reportInventory ?? [];
-        $canGenerateAiReports = auth()->user()?->hasPermission('create_ai_generative_reports') ?? false;
-        $shouldAutoOpenAiReport = request()->query('open') === 'ai' && $canGenerateAiReports;
 
         /* Admin */
-        $treatments = $reportStats['treatments'] ?? [
+        $treatments = $canViewPageData ? ($reportStats['treatments'] ?? [
             'total' => 0,
             'breakdown' => collect(),
-        ];
+        ]) : ['total' => 0, 'breakdown' => collect()];
 
-        $appointments = $reportStats['appointments'] ?? [
+        $appointments = $canViewPageData ? ($reportStats['appointments'] ?? [
             'total' => 0,
             'completed' => 0,
             'cancelled' => 0,
@@ -65,9 +67,12 @@
             'completion_rate' => 0,
             'cancelled_rate' => 0,
             'no_show_rate' => 0,
+        ]) : [
+            'total' => 0, 'completed' => 0, 'cancelled' => 0, 'no_show' => 0,
+            'completion_rate' => 0, 'cancelled_rate' => 0, 'no_show_rate' => 0,
         ];
 
-        $documentRequests = $reportStats['document_requests'] ?? [
+        $documentRequests = $canViewPageData ? ($reportStats['document_requests'] ?? [
             'total' => 0,
             'pending' => 0,
             'approved' => 0,
@@ -76,41 +81,45 @@
             'rejection_rate' => 0,
             'most_requested' => 'No requests yet',
             'most_requested_count' => 0,
+        ]) : [
+            'total' => 0, 'pending' => 0, 'approved' => 0, 'rejected' => 0,
+            'approval_rate' => 0, 'rejection_rate' => 0, 'most_requested' => 'No requests yet',
+            'most_requested_count' => 0,
         ];
 
-        $inventory = $reportInventory;
-        $charts = $reportCharts;
+        $inventory = $canViewPageData ? $reportInventory : [];
+        $charts = $canViewPageData ? $reportCharts : [];
 
         /* Dentist */
-        $patientsThisMonth = $reportStats['patients_this_month'] ?? 0;
-        $patientsDelta = $reportStats['patients_delta'] ?? null;
+        $patientsThisMonth = $canViewPageData ? ($reportStats['patients_this_month'] ?? 0) : 0;
+        $patientsDelta = $canViewPageData ? ($reportStats['patients_delta'] ?? null) : null;
 
-        $appointmentsToday = $reportStats['appointments_today'] ?? 0;
-        $appointmentsDelta = $reportStats['appointments_delta'] ?? 0;
+        $appointmentsToday = $canViewPageData ? ($reportStats['appointments_today'] ?? 0) : 0;
+        $appointmentsDelta = $canViewPageData ? ($reportStats['appointments_delta'] ?? 0) : 0;
 
-        $casesThisMonth = $reportStats['cases_this_month'] ?? 0;
+        $casesThisMonth = $canViewPageData ? ($reportStats['cases_this_month'] ?? 0) : 0;
 
-        $totalAppointmentsThisMonth = $reportStats['total_appointments_this_month'] ?? 0;
-        $completedAppointments = $reportStats['completed_appointments'] ?? $casesThisMonth;
-        $cancellationRate = $reportStats['cancellation_rate'] ?? 0;
-        $avgPatientsPerDay = $reportStats['average_patients_per_day'] ?? 0;
-        $returningPatients = $reportStats['returning_patients'] ?? 0;
-        $newPatients = $reportStats['new_patients'] ?? 0;
-        $lowStockItems = $reportStats['low_stock_items'] ?? 0;
-        $gadLabels = $reportCharts['gad']['labels'] ?? [];
-        $gadFemale = $reportCharts['gad']['female'] ?? [];
-        $gadMale = $reportCharts['gad']['male'] ?? [];
-        $weekLabels = $reportCharts['weekly']['labels'] ?? [];
-        $weeklyDatasets = $reportCharts['weekly']['datasets'] ?? [];
-        $medicineItems = collect($reportInventory['medicine_items'] ?? []);
-        $suppliesItems = collect($reportInventory['supplies_items'] ?? []);
-        $lowStockMedicine = collect($reportInventory['low_stock_medicine'] ?? []);
-        $lowStockSupplies = collect($reportInventory['low_stock_supplies'] ?? []);
+        $totalAppointmentsThisMonth = $canViewPageData ? ($reportStats['total_appointments_this_month'] ?? 0) : 0;
+        $completedAppointments = $canViewPageData ? ($reportStats['completed_appointments'] ?? $casesThisMonth) : 0;
+        $cancellationRate = $canViewPageData ? ($reportStats['cancellation_rate'] ?? 0) : 0;
+        $avgPatientsPerDay = $canViewPageData ? ($reportStats['average_patients_per_day'] ?? 0) : 0;
+        $returningPatients = $canViewPageData ? ($reportStats['returning_patients'] ?? 0) : 0;
+        $newPatients = $canViewPageData ? ($reportStats['new_patients'] ?? 0) : 0;
+        $lowStockItems = $canViewPageData ? ($reportStats['low_stock_items'] ?? 0) : 0;
+        $gadLabels = $canViewPageData ? ($reportCharts['gad']['labels'] ?? []) : [];
+        $gadFemale = $canViewPageData ? ($reportCharts['gad']['female'] ?? []) : [];
+        $gadMale = $canViewPageData ? ($reportCharts['gad']['male'] ?? []) : [];
+        $weekLabels = $canViewPageData ? ($reportCharts['weekly']['labels'] ?? []) : [];
+        $weeklyDatasets = $canViewPageData ? ($reportCharts['weekly']['datasets'] ?? []) : [];
+        $medicineItems = $canViewPageData ? collect($reportInventory['medicine_items'] ?? []) : collect();
+        $suppliesItems = $canViewPageData ? collect($reportInventory['supplies_items'] ?? []) : collect();
+        $lowStockMedicine = $canViewPageData ? collect($reportInventory['low_stock_medicine'] ?? []) : collect();
+        $lowStockSupplies = $canViewPageData ? collect($reportInventory['low_stock_supplies'] ?? []) : collect();
 
-        $topServices = collect($topServices ?? []);
+        $topServices = $canViewPageData ? collect($topServices ?? []) : collect();
         $periodOptions = $periodOptions ?? [];
-        $documentTemplates = collect($documentTemplates ?? []);
-        $customReportTemplates = collect($customReportTemplates ?? []);
+        $documentTemplates = $canViewReports ? collect($documentTemplates ?? []) : collect();
+        $customReportTemplates = $canCreateReportFiles ? collect($customReportTemplates ?? []) : collect();
     @endphp
 
     <main id="mainContent" class="{{ $pageShellClass }} shared-reports-page page-enter mode-list">
@@ -119,16 +128,7 @@
             @if ($isDentistView)
                 <div class="dentist-hero page-title-row mb-6">
                     <div class="dentist-hero-content">
-                        <div class="dentist-hero-icon">
-                            <i class="fa-solid fa-chart-line"></i>
-                        </div>
-
                         <div class="min-w-0">
-                            <div class="dentist-hero-eyebrow">
-                                <i class="fa-solid fa-tooth"></i>
-                                Clinic Insights
-                            </div>
-
                             <h2 class="dentist-hero-title">
                                 Reports &amp; Analytics
                             </h2>
@@ -136,42 +136,38 @@
                     </div>
 
                     <div class="report-hero-actions">
-                        @if (\App\Services\ReportSignatory::canManage(auth()->user()))
-                            <x-button type="button" variant="primary" icon="fa-solid fa-signature"
+                        @if ($canCreateReportFiles && \App\Services\ReportSignatory::canManage(auth()->user()))
+                            <x-button type="button" variant="secondary" icon="fa-solid fa-signature"
                                 data-open-modal="reportSignatoryModal" aria-haspopup="dialog"
                                 aria-controls="reportSignatoryModal">
                                 Report signatory
                             </x-button>
                         @endif
 
-                        <x-button type="button" variant="primary" icon="fa-solid fa-plus"
-                            data-ui-click="action-132d158d6401">
-                            Create Report
-                        </x-button>
+                        @if ($canCreateReportFiles)
+                            <x-button type="button" variant="primary" icon="fa-solid fa-plus"
+                                data-ui-click="action-132d158d6401">
+                                Create Report
+                            </x-button>
+                        @endif
                     </div>
                 </div>
             @else
                 <x-page-banner title="Reports & Analytics" class="mb-7" actions-class="report-hero-actions">
                     <x-slot:actions>
-                        @if (\App\Services\ReportSignatory::canManage(auth()->user()))
-                            <x-button type="button" variant="primary" icon="fa-solid fa-signature"
+                        @if ($canCreateReportFiles && \App\Services\ReportSignatory::canManage(auth()->user()))
+                            <x-button type="button" variant="secondary" icon="fa-solid fa-signature"
                                 data-open-modal="reportSignatoryModal" aria-haspopup="dialog"
                                 aria-controls="reportSignatoryModal">
                                 Report signatory
                             </x-button>
                         @endif
 
-                        @if ($canGenerateAiReports)
-                            <x-button id="openAiReportConfirmModal" type="button" variant="primary"
-                                icon="fa-solid fa-wand-magic-sparkles">
-                                AI Generated Report
-                            </x-button>
-                        @endif
                     </x-slot:actions>
                 </x-page-banner>
             @endif
 
-            @if ($isAdminView)
+            @if ($isAdminView && $canViewAnalytics)
                 <div class="section-label">
                     <i class="fa-solid fa-users"></i>
                     Patient statistics
@@ -180,10 +176,6 @@
                 <div class="card">
                     <div class="card-header">
                         <div class="card-header-left">
-                            <span class="card-header-icon">
-                                <i class="fa-solid fa-chart-line"></i>
-                            </span>
-
                             <div>
                                 <h2 class="card-title">Patient Growth</h2>
                                 <p class="card-subtitle">
@@ -222,10 +214,6 @@
                 <div class="card">
                     <div class="card-header">
                         <div class="card-header-left">
-                            <span class="card-header-icon">
-                                <i class="fa-solid fa-chart-pie"></i>
-                            </span>
-
                             <div>
                                 <h2 class="card-title">Treatment Distribution</h2>
                                 <p class="card-subtitle">
@@ -272,10 +260,6 @@
                 <div class="card">
                     <div class="card-header">
                         <div class="card-header-left">
-                            <span class="card-header-icon">
-                                <i class="fa-solid fa-calendar-check"></i>
-                            </span>
-
                             <div>
                                 <h2 class="card-title">Appointment Status Overview</h2>
                                 <p class="card-subtitle">
@@ -332,10 +316,6 @@
                 <div class="card">
                     <div class="card-header">
                         <div class="card-header-left">
-                            <span class="card-header-icon">
-                                <i class="fa-solid fa-file-signature"></i>
-                            </span>
-
                             <div>
                                 <h2 class="card-title">Document Request Status</h2>
                                 <p class="card-subtitle">
@@ -430,7 +410,6 @@
                 <div class="card">
                     <div class="card-header">
                         <div class="card-header-left">
-                            <div class="card-header-icon"><i class="fa-solid fa-box-open"></i></div>
                             <div>
                                 <h2 class="card-title">Dental Supplies Usage</h2>
                                 <p class="card-subtitle">
@@ -487,7 +466,6 @@
                 <div class="card report-movement-card">
                     <div class="card-header">
                         <div class="card-header-left">
-                            <div class="card-header-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
                             <div>
                                 <h2 class="card-title">Stock movement & reorder forecast</h2>
                                 <p class="card-subtitle">Estimated movement, daily consumption, days remaining,
@@ -664,10 +642,6 @@
                 <div class="card">
                     <div class="card-header">
                         <div class="card-header-left">
-                            <span class="card-header-icon">
-                                <i class="fa-solid fa-chart-bar"></i>
-                            </span>
-
                             <div>
                                 <h2 class="card-title">Treatments per Month</h2>
                                 <p class="card-subtitle">
@@ -695,11 +669,7 @@
             @endif
 
             @if ($isDentistView)
-                <div class="analytics-section-label">
-                    <i class="fa-solid fa-chart-line"></i>
-                    Clinic Performance Overview
-                </div>
-
+                @if ($canViewReports)
                 <div class="stat-grid">
 
                     <a href="{{ route('dentist.dentist.patients') }}" class="stat-card s-crimson stat-card-link">
@@ -829,18 +799,9 @@
                     </a>
                 </div>
 
-                <div class="analytics-section-label">
-                    <i class="fa-solid fa-chart-column"></i>
-                    Patient and Clinic Insights
-                </div>
-
                 <div class="card mb-6">
                     <div class="card-header">
                         <div class="card-header-left">
-                            <span class="card-header-icon">
-                                <i class="fa-solid fa-chart-simple"></i>
-                            </span>
-
                             <div>
                                 <h3 class="card-title">Monthly Clinic Overview</h3>
                                 <p class="card-subtitle">
@@ -871,10 +832,6 @@
                     <div class="card lg:col-span-1">
                         <div class="card-header">
                             <div class="card-header-left">
-                                <span class="card-header-icon">
-                                    <i class="fa-solid fa-chart-column"></i>
-                                </span>
-
                                 <div>
                                     <h3 class="card-title">GAD Report</h3>
                                     <p class="card-subtitle">
@@ -910,10 +867,6 @@
                     <div class="card lg:col-span-1">
                         <div class="card-header">
                             <div class="card-header-left">
-                                <span class="card-header-icon">
-                                    <i class="fa-solid fa-chart-line"></i>
-                                </span>
-
                                 <div>
                                     <h3 class="card-title">Weekly Cases</h3>
                                     <p class="card-subtitle">
@@ -949,10 +902,6 @@
                     <div class="card">
                         <div class="card-header">
                             <div class="card-header-left">
-                                <span class="card-header-icon">
-                                    <i class="fa-solid fa-user-group"></i>
-                                </span>
-
                                 <div>
                                     <h3 class="card-title">
                                         Returning vs New Patients
@@ -977,10 +926,6 @@
                     <div class="card">
                         <div class="card-header">
                             <div class="card-header-left">
-                                <span class="card-header-icon">
-                                    <i class="fa-solid fa-star"></i>
-                                </span>
-
                                 <div>
                                     <h3 class="card-title">
                                         Top Dental Services
@@ -1018,13 +963,12 @@
                         </div>
                     </div>
 
+                @endif
+
+                @if ($canViewReports)
                     <section class="card quick-actions-card">
                         <div class="card-header">
                             <div class="card-header-left">
-                                <span class="card-header-icon">
-                                    <i class="fa-solid fa-bolt"></i>
-                                </span>
-
                                 <div>
                                     <h2 class="card-title">Quick Reports</h2>
                                     <p class="card-subtitle">
@@ -1071,10 +1015,6 @@
                 <section class="card mb-8">
                     <div class="card-header">
                         <div class="card-header-left">
-                            <span class="card-header-icon">
-                                <i class="fa-solid fa-file-signature"></i>
-                            </span>
-
                             <div>
                                 <h2 class="card-title">Printable Forms</h2>
                                 <p class="card-subtitle">
@@ -1114,10 +1054,6 @@
                                     @foreach ($documentTemplates as $template)
                                         <article class="printable-template-item" data-printable-item>
                                             <div class="printable-template-main">
-                                                <span class="printable-template-icon">
-                                                    <i class="fa-solid fa-file-medical"></i>
-                                                </span>
-
                                                 <div class="printable-template-copy">
                                                     <h3 class="printable-template-title">
                                                         {{ $template->name }}
@@ -1143,14 +1079,15 @@
                                                 </div>
                                             </div>
 
-                                            <x-button :href="route('dentist.dentist.report.templates.print', $template->id)" variant="primary" size="sm"
-                                                icon="fa-solid fa-print" target="_blank" rel="noopener"
-                                                data-tooltip="Print form" data-tooltip-tone="view"
-                                                aria-label="Print {{ $template->name }}">
-                                                <span class="printable-print-label">
-                                                    Print
-                                                </span>
-                                            </x-button>
+                                            @if ($canCreateReportFiles)
+                                                <x-button :href="route('dentist.dentist.report.templates.print', $template->id)" variant="primary" size="sm"
+                                                    icon="fa-solid fa-print" target="_blank" rel="noopener"
+                                                    aria-label="Print {{ $template->name }}">
+                                                    <span class="printable-print-label">
+                                                        Print
+                                                    </span>
+                                                </x-button>
+                                            @endif
                                         </article>
                                     @endforeach
                                 </div>
@@ -1160,14 +1097,12 @@
                         @endif
                     </div>
                 </section>
+                @endif
 
+                @if ($canViewReports)
                 <div class="card mb-8">
                     <div class="card-header">
                         <div class="card-header-left">
-                            <span class="card-header-icon">
-                                <i class="fa-solid fa-boxes-stacked"></i>
-                            </span>
-
                             <div>
                                 <h3 class="card-title">
                                     Inventory Analytics
@@ -1192,18 +1127,10 @@
 
                             <div class="inventory-chart-panel">
                                 <div class="report-panel-heading">
-                                    <span class="card-header-icon">
-                                        <i class="fa-solid fa-capsules"></i>
-                                    </span>
-
                                     <div>
                                         <h3 class="card-title">
                                             Medicine Stock
                                         </h3>
-
-                                        <p class="card-subtitle">
-                                            Available medicine inventory
-                                        </p>
                                     </div>
                                 </div>
 
@@ -1218,18 +1145,10 @@
 
                             <div class="report-inventory-panel">
                                 <div class="report-panel-heading">
-                                    <span class="card-header-icon">
-                                        <i class="fa-solid fa-box-open"></i>
-                                    </span>
-
                                     <div>
                                         <h3 class="card-title">
                                             Medical Supplies
                                         </h3>
-
-                                        <p class="card-subtitle">
-                                            Available dental and clinic supplies
-                                        </p>
                                     </div>
                                 </div>
 
@@ -1244,18 +1163,10 @@
 
                             <div class="low-stock-alert-card">
                                 <div class="report-panel-heading">
-                                    <span class="card-header-icon">
-                                        <i class="fa-solid fa-triangle-exclamation"></i>
-                                    </span>
-
                                     <div>
                                         <h3 class="card-title">
                                             Low Stock Alerts
                                         </h3>
-
-                                        <p class="card-subtitle">
-                                            Items that may require restocking
-                                        </p>
                                     </div>
                                 </div>
 
@@ -1318,13 +1229,16 @@
         </div>
 
         @endif
+        @endif
 
         </div>
     </main>
 
-    @include('shared.report-signatory')
+    @if ($canCreateReportFiles)
+        @include('shared.report-signatory')
+    @endif
 
-    @if ($isDentistView)
+    @if ($isDentistView && $canViewReports)
         <div id="cancellationBreakdownModal" class="ui-modal" role="dialog" aria-modal="true" aria-hidden="true"
             aria-labelledby="cancellationBreakdownTitle" aria-describedby="cancellationBreakdownSubtitle">
             <div class="ui-modal-card modal-lg">
@@ -1407,102 +1321,7 @@
         </div>
     @endif
 
-    @if ($isAdminView)
-        <div id="aiReportConfirmModal" class="ui-modal modal-theme-primary" aria-hidden="true">
-            <div class="ui-modal-card modal-md" role="dialog" aria-modal="true" aria-labelledby="aiReportConfirmTitle"
-                data-ui-click="action-22499e15f3ee">
-
-                <div class="modal-hd">
-                    <div class="modal-heading">
-                        <span class="modal-icon">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        </span>
-
-                        <div class="modal-copy">
-                            <h2 id="aiReportConfirmTitle" class="modal-title">
-                                Generate AI Report?
-                            </h2>
-
-                            <p class="modal-subtitle">
-                                Review the report scope before continuing.
-                            </p>
-                        </div>
-                    </div>
-
-                    <button type="button" id="closeAiReportConfirmModal" class="modal-x"
-                        aria-label="Close AI report confirmation">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-
-                <div class="modal-bd">
-                    <div class="global-confirm-alert">
-                        <i class="fa-solid fa-circle-info"></i>
-
-                        <div>
-                            <strong>
-                                Generate the latest AI clinic report?
-                            </strong>
-
-                            <span>
-                                The system will analyze available patient,
-                                appointment, treatment, inventory, and
-                                document-request records. Review all generated
-                                findings before official use.
-                            </span>
-                        </div>
-                    </div>
-
-                    <div id="aiReportReviewField" class="mt-4" data-global-field>
-                        <div id="aiReportReviewGroup" class="global-choice-group global-choice-group-single">
-
-                            <label class="global-choice-card">
-                                <input type="checkbox" id="confirmAiReportReview" class="global-choice-input"
-                                    data-field-label="AI report acknowledgement"
-                                    data-required-message="Please confirm that you understand this report is AI-generated."
-                                    required>
-
-                                <span class="global-choice-indicator">
-                                    <i class="fa-solid fa-check"></i>
-                                </span>
-
-                                <span class="global-choice-copy">
-                                    <span class="global-choice-title">
-                                        I understand this report is AI-generated
-                                    </span>
-
-                                    <span class="global-choice-description">
-                                        The report must be reviewed before it is saved,
-                                        distributed, or used for clinic decisions.
-                                    </span>
-                                </span>
-                            </label>
-                        </div>
-
-                        <div id="aiReportReviewError" class="global-field-error" data-error-for="confirmAiReportReview"
-                            aria-live="polite" aria-hidden="true">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="modal-ft">
-                    <x-button id="cancelAiReportConfirm" type="button" variant="secondary">
-                        Cancel
-                    </x-button>
-
-                    <x-button id="confirmGenerateAiReport" type="button" variant="primary" aria-busy="false">
-                        <i class="fa-solid fa-wand-magic-sparkles" data-ai-report-button-icon></i>
-
-                        <span data-ai-report-button-label>
-                            Generate AI Report
-                        </span>
-                    </x-button>
-                </div>
-            </div>
-        </div>
-    @endif
-
-    @if ($isDentistView)
+    @if ($isDentistView && $canCreateReportFiles)
         <div id="createReportModal" class="ui-modal" aria-hidden="true">
 
             <div class="ui-modal-card modal-lg" role="dialog" aria-modal="true" aria-labelledby="createReportTitle"
@@ -1770,7 +1589,7 @@
 @endsection
 
 @section('scripts')
-    @if ($isDentistView)
+    @if ($isDentistView && $canViewReports)
         <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
             document.addEventListener('DOMContentLoaded', () => {
                 const modal = document.getElementById('cancellationBreakdownModal');
@@ -2372,239 +2191,7 @@
             });
         </script>
 
-        <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
-            (() => {
-                const modal =
-                    document.getElementById(
-                        'aiReportConfirmModal'
-                    );
 
-                const openButton =
-                    document.getElementById(
-                        'openAiReportConfirmModal'
-                    );
-
-                const closeButton =
-                    document.getElementById(
-                        'closeAiReportConfirmModal'
-                    );
-
-                const cancelButton =
-                    document.getElementById(
-                        'cancelAiReportConfirm'
-                    );
-
-                const confirmCheckbox =
-                    document.getElementById(
-                        'confirmAiReportReview'
-                    );
-
-                const confirmButton =
-                    document.getElementById(
-                        'confirmGenerateAiReport'
-                    );
-
-                const choiceGroup =
-                    document.getElementById(
-                        'aiReportReviewGroup'
-                    );
-
-                const reportUrl =
-                    @json(route($analyticsRoutePrefix . '.reports.ai-generated'));
-
-                let isGenerating = false;
-
-                const confirmButtonIcon =
-                    confirmButton.querySelector(
-                        '[data-ai-report-button-icon]'
-                    );
-
-                const confirmButtonLabel =
-                    confirmButton.querySelector(
-                        '[data-ai-report-button-label]'
-                    );
-
-                if (
-                    !modal ||
-                    !openButton ||
-                    !confirmCheckbox ||
-                    !confirmButton ||
-                    !choiceGroup
-                ) {
-                    return;
-                }
-
-                function setGeneratingState(isLoading) {
-                    isGenerating = isLoading;
-
-                    confirmButton.disabled = isLoading;
-
-                    confirmButton.setAttribute(
-                        'aria-busy',
-                        isLoading ? 'true' : 'false'
-                    );
-
-                    if (confirmButtonIcon) {
-                        confirmButtonIcon.className = isLoading ?
-                            'fa-solid fa-spinner fa-spin' :
-                            'fa-solid fa-wand-magic-sparkles';
-                    }
-
-                    if (confirmButtonLabel) {
-                        confirmButtonLabel.textContent = isLoading ?
-                            'Generating...' :
-                            'Generate AI Report';
-                    }
-
-                    if (cancelButton) {
-                        cancelButton.disabled = isLoading;
-                    }
-
-                    if (closeButton) {
-                        closeButton.disabled = isLoading;
-                    }
-
-                    confirmCheckbox.disabled = isLoading;
-                }
-
-                function clearConfirmationError() {
-                    if (
-                        typeof window.clearGlobalGroupError ===
-                        'function'
-                    ) {
-                        window.clearGlobalGroupError(
-                            choiceGroup,
-                            'confirmAiReportReview'
-                        );
-
-                        return;
-                    }
-
-                    choiceGroup.classList.remove(
-                        'is-invalid'
-                    );
-                }
-
-                function showConfirmationError() {
-                    const message =
-                        'Please confirm that you understand this report is AI-generated.';
-
-                    if (
-                        typeof window.showGlobalGroupError ===
-                        'function'
-                    ) {
-                        window.showGlobalGroupError(
-                            choiceGroup,
-                            'confirmAiReportReview',
-                            message
-                        );
-
-                        return;
-                    }
-
-                    choiceGroup.classList.add(
-                        'is-invalid'
-                    );
-                }
-
-                function openModal() {
-                    setGeneratingState(false);
-
-                    confirmCheckbox.checked = false;
-
-                    clearConfirmationError();
-
-                    window.openModal?.(
-                        'aiReportConfirmModal'
-                    );
-
-                    window.setTimeout(() => {
-                        confirmCheckbox.focus();
-                    }, 50);
-                }
-
-                function closeModal() {
-                    if (isGenerating) {
-                        return;
-                    }
-
-                    clearConfirmationError();
-
-                    window.closeModal?.(
-                        'aiReportConfirmModal'
-                    );
-
-                    openButton?.focus();
-                }
-
-                openButton.addEventListener(
-                    'click',
-                    openModal
-                );
-
-                closeButton?.addEventListener(
-                    'click',
-                    closeModal
-                );
-
-                cancelButton?.addEventListener(
-                    'click',
-                    closeModal
-                );
-
-                confirmCheckbox.addEventListener(
-                    'change',
-                    () => {
-                        if (confirmCheckbox.checked) {
-                            clearConfirmationError();
-                        }
-                    }
-                );
-
-                confirmButton.addEventListener(
-                    'click',
-                    () => {
-                        if (isGenerating) {
-                            return;
-                        }
-
-                        if (!confirmCheckbox.checked) {
-                            showConfirmationError();
-
-                            if (
-                                typeof window.focusGlobalInvalidField ===
-                                'function'
-                            ) {
-                                window.focusGlobalInvalidField(
-                                    confirmCheckbox
-                                );
-                            } else {
-                                confirmCheckbox.focus();
-                            }
-
-                            return;
-                        }
-
-                        clearConfirmationError();
-                        setGeneratingState(true);
-
-                        window.setTimeout(() => {
-                            window.location.assign(
-                                reportUrl
-                            );
-                        }, 100);
-                    }
-                );
-
-                window.addEventListener(
-                    'pageshow',
-                    () => {
-                        setGeneratingState(false);
-                    }
-                );
-
-            })();
-        </script>
     @endif
 
     @if ($isDentistView)
@@ -4068,9 +3655,11 @@
                 reportForm?.addEventListener('change', hideReportBanner);
 
                 downloadButton?.addEventListener('click', async function() {
-                    if (reportType.selectedOptions?.[0]?.dataset?.documentType === 'monthly_report'
-                        && !window.MonthlyDentalReportForm?.ready()) {
-                        showReportBanner('Load and review the monthly counts for the selected dates before downloading.');
+                    if (reportType.selectedOptions?.[0]?.dataset?.documentType === 'monthly_report' &&
+                        !window.MonthlyDentalReportForm?.ready()) {
+                        showReportBanner(
+                            'Load and review the monthly counts for the selected dates before downloading.'
+                            );
                         return;
                     }
                     const validation =
@@ -4272,15 +3861,6 @@
                 });
 
                 syncReportQuantityState();
-
-                if (
-                    @json($shouldAutoOpenAiReport) &&
-                    typeof openAiReportConfirmModal === 'function'
-                ) {
-                    window.setTimeout(() => {
-                        openAiReportConfirmModal();
-                    }, 150);
-                }
 
             });
         </script>

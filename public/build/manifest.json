@@ -110,7 +110,7 @@
     "isDynamicEntry": true
   },
   "resources/css/app.css": {
-    "file": "assets/app-DeM0cYVh.css",
+    "file": "assets/app-Bk1y09A6.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -143,15 +143,6 @@
     "name": "admin-shared",
     "names": [
       "admin-shared.css"
-    ]
-  },
-  "resources/css/pages/admin/ai-generated-report.css": {
-    "file": "assets/ai-generated-report-3uBn5LtI.css",
-    "src": "resources/css/pages/admin/ai-generated-report.css",
-    "isEntry": true,
-    "name": "ai-generated-report",
-    "names": [
-      "ai-generated-report.css"
     ]
   },
   "resources/css/pages/admin/dentist-continuity.css": {
@@ -218,7 +209,7 @@
     ]
   },
   "resources/css/pages/auth/login.css": {
-    "file": "assets/login-C-T7A-YI.css",
+    "file": "assets/login-D9mJVtFx.css",
     "src": "resources/css/pages/auth/login.css",
     "isEntry": true,
     "name": "login",
@@ -236,7 +227,7 @@
     ]
   },
   "resources/css/pages/dentist/daily-treatment.css": {
-    "file": "assets/daily-treatment-B6nx8k88.css",
+    "file": "assets/daily-treatment-DtpIbokj.css",
     "src": "resources/css/pages/dentist/daily-treatment.css",
     "isEntry": true,
     "name": "daily-treatment",
@@ -245,7 +236,7 @@
     ]
   },
   "resources/css/pages/dentist/dental-services.css": {
-    "file": "assets/dental-services-CJb8YqVH.css",
+    "file": "assets/dental-services-CrQokLEp.css",
     "src": "resources/css/pages/dentist/dental-services.css",
     "isEntry": true,
     "name": "dental-services",
@@ -254,7 +245,7 @@
     ]
   },
   "resources/css/pages/dentist/dentist-dashboard.css": {
-    "file": "assets/dentist-dashboard-Dtdu_kBW.css",
+    "file": "assets/dentist-dashboard-DuLrKUdZ.css",
     "src": "resources/css/pages/dentist/dentist-dashboard.css",
     "isEntry": true,
     "name": "dentist-dashboard",
@@ -263,7 +254,7 @@
     ]
   },
   "resources/css/pages/dentist/dentist-shared.css": {
-    "file": "assets/dentist-shared-CthKcCpT.css",
+    "file": "assets/dentist-shared-Dh9iKoIg.css",
     "src": "resources/css/pages/dentist/dentist-shared.css",
     "isEntry": true,
     "name": "dentist-shared",
@@ -272,7 +263,7 @@
     ]
   },
   "resources/css/pages/dentist/dentist-walk-in.css": {
-    "file": "assets/dentist-walk-in-CWY2mICf.css",
+    "file": "assets/dentist-walk-in-B_Ozs710.css",
     "src": "resources/css/pages/dentist/dentist-walk-in.css",
     "isEntry": true,
     "name": "dentist-walk-in",
@@ -290,7 +281,7 @@
     ]
   },
   "resources/css/pages/error-pages.css": {
-    "file": "assets/error-pages-C3-uLWRd.css",
+    "file": "assets/error-pages-FJ_vWy-z.css",
     "src": "resources/css/pages/error-pages.css",
     "isEntry": true,
     "name": "error-pages",
@@ -299,7 +290,7 @@
     ]
   },
   "resources/css/pages/patient/about-us.css": {
-    "file": "assets/about-us-DE6Vb1yg.css",
+    "file": "assets/about-us-DMEop1n6.css",
     "src": "resources/css/pages/patient/about-us.css",
     "isEntry": true,
     "name": "about-us",
@@ -308,7 +299,7 @@
     ]
   },
   "resources/css/pages/patient/appointment.css": {
-    "file": "assets/appointment-CwvQPE0y.css",
+    "file": "assets/appointment-ZGVNtxwn.css",
     "src": "resources/css/pages/patient/appointment.css",
     "isEntry": true,
     "name": "appointment",
@@ -317,7 +308,7 @@
     ]
   },
   "resources/css/pages/patient/book-appointment.css": {
-    "file": "assets/book-appointment-Dkdd1bou.css",
+    "file": "assets/book-appointment-COvP1dRM.css",
     "src": "resources/css/pages/patient/book-appointment.css",
     "isEntry": true,
     "name": "book-appointment",
@@ -326,7 +317,7 @@
     ]
   },
   "resources/css/pages/patient/dashboard.css": {
-    "file": "assets/dashboard-C1lov9uw.css",
+    "file": "assets/dashboard-BUu4mRk4.css",
     "src": "resources/css/pages/patient/dashboard.css",
     "isEntry": true,
     "name": "dashboard",
@@ -335,7 +326,7 @@
     ]
   },
   "resources/css/pages/patient/patient-profile.css": {
-    "file": "assets/patient-profile-ajN-4u9T.css",
+    "file": "assets/patient-profile-DceCLbXb.css",
     "src": "resources/css/pages/patient/patient-profile.css",
     "isEntry": true,
     "name": "patient-profile",
@@ -353,7 +344,7 @@
     ]
   },
   "resources/css/pages/patient/records.css": {
-    "file": "assets/records-C8FuTNap.css",
+    "file": "assets/records-DSC7yumn.css",
     "src": "resources/css/pages/patient/records.css",
     "isEntry": true,
     "name": "records",
@@ -389,7 +380,7 @@
     ]
   },
   "resources/css/pages/shared/appointments.css": {
-    "file": "assets/appointments-dD-Jrycz.css",
+    "file": "assets/appointments-Bw5FZHle.css",
     "src": "resources/css/pages/shared/appointments.css",
     "isEntry": true,
     "name": "appointments",
@@ -416,7 +407,7 @@
     ]
   },
   "resources/css/pages/shared/document-requests.css": {
-    "file": "assets/document-requests-BOXnUsXF.css",
+    "file": "assets/document-requests-DJOFDDAD.css",
     "src": "resources/css/pages/shared/document-requests.css",
     "isEntry": true,
     "name": "document-requests",
@@ -425,7 +416,7 @@
     ]
   },
   "resources/css/pages/shared/inventory.css": {
-    "file": "assets/inventory-DU4ivRRy.css",
+    "file": "assets/inventory-CnbzphKm.css",
     "src": "resources/css/pages/shared/inventory.css",
     "isEntry": true,
     "name": "inventory",
@@ -434,7 +425,7 @@
     ]
   },
   "resources/css/pages/shared/patient-list.css": {
-    "file": "assets/patient-list-BOfube6x.css",
+    "file": "assets/patient-list-BLTJNiTI.css",
     "src": "resources/css/pages/shared/patient-list.css",
     "isEntry": true,
     "name": "patient-list",
@@ -443,7 +434,7 @@
     ]
   },
   "resources/css/pages/shared/reports.css": {
-    "file": "assets/reports-BXRLkR1e.css",
+    "file": "assets/reports-ShGLZwCW.css",
     "src": "resources/css/pages/shared/reports.css",
     "isEntry": true,
     "name": "reports",
@@ -470,7 +461,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-C0MnoOtH.js",
+    "file": "assets/app-BD8GfOW6.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -528,12 +519,13 @@
     "isDynamicEntry": true
   },
   "resources/js/odontogram/odontogram-preview.js": {
-    "file": "assets/odontogram-preview-CV46aJfD.js",
+    "file": "assets/odontogram-preview-BqoL17bS.js",
     "name": "odontogram-preview",
     "src": "resources/js/odontogram/odontogram-preview.js",
     "isDynamicEntry": true,
     "imports": [
-      "_preload-helper-I4rgV-VL.js"
+      "_preload-helper-I4rgV-VL.js",
+      "resources/js/odontogram/treatment-colors.js"
     ],
     "dynamicImports": [
       "resources/js/odontogram/odontogram-primary-stacked-three.js"
@@ -545,13 +537,20 @@
     "src": "resources/js/odontogram/odontogram-primary-stacked-three.js",
     "isDynamicEntry": true
   },
+  "resources/js/odontogram/treatment-colors.js": {
+    "file": "assets/treatment-colors-Dz7HRjmV.js",
+    "name": "treatment-colors",
+    "src": "resources/js/odontogram/treatment-colors.js",
+    "isEntry": true
+  },
   "resources/js/records/patient-record-modal.js": {
-    "file": "assets/patient-record-modal-BXW4gl_Y.js",
+    "file": "assets/patient-record-modal-DNE8D3qh.js",
     "name": "patient-record-modal",
     "src": "resources/js/records/patient-record-modal.js",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/odontogram/odontogram-preview.js",
+      "resources/js/odontogram/treatment-colors.js",
       "_preload-helper-I4rgV-VL.js"
     ]
   },
@@ -584,7 +583,7 @@
     ]
   },
   "resources/js/reports/report-signatory.js": {
-    "file": "assets/report-signatory-alhzmKM7.js",
+    "file": "assets/report-signatory-BZhJWNUK.js",
     "name": "report-signatory",
     "src": "resources/js/reports/report-signatory.js",
     "isDynamicEntry": true,
@@ -594,7 +593,7 @@
     ]
   },
   "resources/js/security.js": {
-    "file": "assets/security-RDuG0h5V.js",
+    "file": "assets/security-B9UxnCEB.js",
     "name": "security",
     "src": "resources/js/security.js",
     "isEntry": true

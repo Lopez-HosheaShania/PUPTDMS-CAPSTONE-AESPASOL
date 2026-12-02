@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Dentist;
 use App\Http\Requests\UpdateSavedOdontogramRequest;
 use App\Services\OdontogramRevisionService;
 use App\Services\ProcedureTimingService;
+use App\Helpers\AuditLogger;
 use App\Http\Controllers\Controller;
 use App\Models\Appointment;
 use App\Models\AppointmentProcedure;
@@ -797,23 +798,6 @@ class OdontogramController extends Controller
             ->values()
             ->all();
 
-        $allowsProcedureCompletionWithoutOdontogramChanges = $this->allowsProcedureCompletionWithoutOdontogramChanges(
-            $appointment->service_type_name
-        );
-
-        $hasOdontogramChanges = count($cleanOdontogramData) > 0;
-        if (
-            !$allowsProcedureCompletionWithoutOdontogramChanges &&
-            !$hasOdontogramChanges
-        ) {
-            throw new HttpResponseException(
-                response()->json([
-                    'message' =>
-                    'Please apply at least one treatment to the tooth chart before finishing the procedure.',
-                ], 422)
-            );
-        }
-
         $legendCache = [];
 
         $resolveLegendId = function (?string $code, ?string $label = null) use (&$legendCache) {
@@ -855,6 +839,7 @@ class OdontogramController extends Controller
         ];
 
         $savedTeeth = 0;
+        $hasOdontogramChanges = count($cleanOdontogramData) > 0;
         $shouldUpdatePatientOdontogram = $hasOdontogramChanges &&
             $this->shouldUpdatePatientOdontogram(
                 $patient,
@@ -1759,23 +1744,8 @@ class OdontogramController extends Controller
             'prescriptions' => 'nullable|string',
             'inventory_notes' => 'sometimes|nullable|string|max:10000',
             'completion_action' => 'nullable|in:finished,follow_up',
-            'has_applied_treatment' => 'required|boolean',
             ...ProcedureTimingService::rules(),
         ], [], ProcedureTimingService::attributes());
-
-        $allowsProcedureCompletionWithoutOdontogramChanges = $this->allowsProcedureCompletionWithoutOdontogramChanges(
-            $appointment->service_type_name
-        );
-
-        if (
-            !$allowsProcedureCompletionWithoutOdontogramChanges &&
-            !$request->boolean('has_applied_treatment')
-        ) {
-            return response()->json([
-                'message' =>
-                'Please apply at least one treatment to the tooth chart before finishing the procedure.',
-            ], 422);
-        }
 
         $user = Auth::user();
 
@@ -1970,19 +1940,6 @@ class OdontogramController extends Controller
             ], 422);
         }
 
-        $allowsProcedureCompletionWithoutOdontogramChanges = $this->allowsProcedureCompletionWithoutOdontogramChanges(
-            $appointment->service_type_name
-        );
-
-        if (
-            !$allowsProcedureCompletionWithoutOdontogramChanges &&
-            !$request->boolean('has_applied_treatment')
-        ) {
-            return response()->json([
-                'message' => 'Please apply at least one treatment to the tooth chart before saving the odontogram.',
-            ], 422);
-        }
-
         $user = Auth::user();
 
         $result = DB::transaction(function () use (
@@ -2141,24 +2098,8 @@ class OdontogramController extends Controller
             'prescriptions' => 'nullable|string',
             'inventory_notes' => 'sometimes|nullable|string|max:10000',
             'completion_action' => 'nullable|in:finished',
-            'has_applied_treatment' => 'required|boolean',
             ...ProcedureTimingService::rules(),
         ], [], ProcedureTimingService::attributes());
-
-        $allowsProcedureCompletionWithoutOdontogramChanges = $this->allowsProcedureCompletionWithoutOdontogramChanges(
-            $draft['service_type'] ?? ''
-        );
-
-        if (
-            !$allowsProcedureCompletionWithoutOdontogramChanges && !$request->boolean(
-                'has_applied_treatment'
-            )
-        ) {
-            return response()->json([
-                'message' =>
-                'Please apply at least one treatment to the tooth chart before saving this appointment.',
-            ], 422);
-        }
 
         $appointmentDate = Carbon::parse($draft['appointment_date'])->toDateString();
         $appointmentTime = $this->normalizeProcedureTime($draft['appointment_time']);
@@ -2191,9 +2132,70 @@ class OdontogramController extends Controller
             $user,
             &$result
         ) {
-            $this->persistExistingAppointmentPatientHistory($patient, $draft);
+            $existingAppointmentId = Appointment::withoutGlobalScope('clinical_patients')
+                ->where('patient_id', $patient->id)
+                ->whereDate('appointment_date', $appointmentPayload['appointment_date'])
+                ->whereTime('appointment_time', $appointmentPayload['appointment_time'])
+                ->value('id');
 
-            $appointment = Appointment::create($appointmentPayload);
+            if ($existingAppointmentId) {
+                // Follow the same lock order used by ProcedureTimingService before locking
+                // the appointment row, so a concurrently edited visit cannot be overwritten.
+                \App\Models\User::whereKey($appointmentPayload['dentist_id'])
+                    ->lockForUpdate()
+                    ->first();
+                Patient::whereKey($patient->id)->lockForUpdate()->firstOrFail();
+
+                $appointment = Appointment::withoutGlobalScope('clinical_patients')
+                    ->whereKey($existingAppointmentId)
+                    ->lockForUpdate()
+                    ->first();
+
+                if (! $appointment) {
+                    $appointment = Appointment::create($appointmentPayload);
+                } elseif ($appointment->status !== 'cancelled') {
+                    throw new HttpResponseException(response()->json([
+                        'message' => 'An appointment already exists for this patient at that date and time. Open the existing appointment instead of adding another.',
+                    ], 409));
+                } else {
+                    $appointment->load(['procedure.timing']);
+
+                    $hasExistingRevision = \App\Models\OdontogramRevision::query()
+                        ->where('appointment_id', $appointment->id)
+                        ->exists();
+
+                    if ($appointment->procedure?->procedure_completed_at || $hasExistingRevision) {
+                        throw new HttpResponseException(response()->json([
+                            'message' => 'This cancelled appointment already has a saved clinical record. Review the existing record instead of saving another one.',
+                        ], 409));
+                    }
+
+                    if ($appointment->procedure) {
+                        foreach (['oral_examination', 'diagnosis', 'prescriptions', 'inventory_notes'] as $field) {
+                            if (! array_key_exists($field, $validated) && $appointment->procedure->{$field} !== null) {
+                                $validated[$field] = $appointment->procedure->{$field};
+                            }
+                        }
+                    }
+
+                    $previousCancellationReason = trim((string) $appointment->cancellation_reason);
+                    $appointment->fill([
+                        ...$appointmentPayload,
+                        'cancellation_reason' => null,
+                    ]);
+                    $appointment->save();
+
+                    AuditLogger::log(
+                        'cancelled_appointment_completed_from_existing',
+                        'Clinical Records',
+                        "Cancelled appointment #{$appointment->id} was recorded as completed through Add Existing. Previous cancellation reason: " . ($previousCancellationReason !== '' ? $previousCancellationReason : 'Not provided') . '.'
+                    );
+                }
+            } else {
+                $appointment = Appointment::create($appointmentPayload);
+            }
+
+            $this->persistExistingAppointmentPatientHistory($patient, $draft);
 
             $result = $this->persistProcedureSnapshot(
                 $appointment,
@@ -2230,11 +2232,4 @@ class OdontogramController extends Controller
         ]);
     }
 
-    private function allowsProcedureCompletionWithoutOdontogramChanges(?string $serviceType): bool
-    {
-        $normalizedServiceType = trim((string) $serviceType);
-
-        return strcasecmp($normalizedServiceType, 'Oral Prophylaxis') === 0 ||
-            strcasecmp($normalizedServiceType, 'Oral Check-Up') === 0;
-    }
 }

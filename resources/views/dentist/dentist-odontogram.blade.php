@@ -63,10 +63,6 @@
             $serviceBadgeClass = 'service-badge-extraction';
         }
 
-        $allowsProcedureCompletionWithoutOdontogramChanges =
-            strcasecmp(trim((string) $currentServiceType), 'Oral Prophylaxis') === 0 ||
-            strcasecmp(trim((string) $currentServiceType), 'Oral Check-Up') === 0;
-
         $entrySource = request()->query('from');
         $isWalkInMode = $entrySource === 'walk-in';
 
@@ -933,8 +929,7 @@
         theme="success" :show-close="false">
         <x-slot:header>
             <div class="modal-heading">
-
-                <div class="modal-icon">
+                <div class="modal-icon" aria-hidden="true">
                     <i id="finishProcedureModalIcon" class="fa-solid fa-clipboard-check"></i>
                 </div>
 
@@ -950,8 +945,6 @@
         </x-slot:header>
 
         <div class="global-confirm-alert">
-            <i class="fa-solid fa-circle-check"></i>
-
             <div>
                 <strong id="finishProcedureModalAlertTitle">
                     Procedure status
@@ -1064,7 +1057,6 @@
             const finishProcedureModalAlertMessage = document.getElementById('finishProcedureModalAlertMessage');
             const existingAppointmentMode = @json($existingAppointmentMode);
             const savedVisitEditMode = @json($savedVisitEditMode);
-            const allowsProcedureCompletionWithoutOdontogramChanges = @json($allowsProcedureCompletionWithoutOdontogramChanges);
             const procedureDiscardForm = document.getElementById('procedureDiscardForm');
             const procedureDiscardDirtyFlag = document.getElementById('procedureDiscardDirtyFlag');
             const discardProcedureUrl = @json($discardProcedureUrl ?? null);
@@ -1138,8 +1130,6 @@
             const selectedTargets = new Map();
             let multiSelectTipToast = null;
             let pendingResetPayload = null;
-            let hasAppliedTreatmentThisSession = false;
-
             let historyStack = [];
             let redoStack = [];
             const HISTORY_LIMIT = 50;
@@ -1946,8 +1936,6 @@
                     (
                         redirectUrl ?
                         'The procedure was completed successfully.' :
-                        title === 'Treatment Required' ?
-                        'A treatment entry is required before this procedure can be completed.' :
                         message
                     );
                 finishProcedureModalIcon.className = `fa-solid ${icon}`;
@@ -1990,8 +1978,6 @@
                     (
                         redirectUrl ?
                         'Appointment completed' :
-                        title === 'Treatment Required' ?
-                        'Add a treatment first' :
                         'Action required'
                     );
 
@@ -3209,8 +3195,6 @@
                     }
                 });
 
-                hasAppliedTreatmentThisSession = true;
-
                 if (targets.length === 1) {
                     if (replacedWholeTooth) {
                         showProcedureToast(
@@ -4386,68 +4370,8 @@
             diagnosisSelect?.addEventListener('change', syncDiagnosisField);
             syncDiagnosisField();
 
-            function validateFollowUpTreatmentRequirement() {
-                if (
-                    allowsProcedureCompletionWithoutOdontogramChanges
-                ) {
-                    return true;
-                }
-
-                updateHiddenInput();
-
-                const cleanOdontogramData =
-                    getCleanOdontogramDataForSave();
-
-                const hasAnySavedTreatment =
-                    cleanOdontogramData.length > 0;
-
-                const hasRequiredTreatment =
-                    hasAnySavedTreatment &&
-                    (
-                        hasAppliedTreatmentThisSession ||
-                        (
-                            savedVisitEditMode &&
-                            hasAnySavedTreatment
-                        )
-                    );
-
-                if (
-                    hasRequiredTreatment
-                ) {
-                    return true;
-                }
-
-                showProcedureToast(
-                    'Apply at least one treatment to the tooth chart before scheduling a follow-up appointment.',
-                    'warning',
-                    'Treatment Required'
-                );
-
-                const odontogramWorkspace =
-                    document.querySelector(
-                        '.odontogram-left-panel'
-                    );
-
-                if (odontogramWorkspace) {
-                    window.setTimeout(() => {
-                        odontogramWorkspace.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }, 80);
-                }
-
-                return false;
-            }
-
             function validateProcedurePrerequisites() {
                 updateHiddenInput();
-
-                const cleanOdontogramData =
-                    getCleanOdontogramDataForSave();
-
-                const hasAnySavedTreatment =
-                    cleanOdontogramData.length > 0;
 
                 const diagnosisValue =
                     syncDiagnosisField();
@@ -4475,36 +4399,6 @@
                     return false;
                 }
 
-                if (
-                    !allowsProcedureCompletionWithoutOdontogramChanges &&
-                    !hasAppliedTreatmentThisSession &&
-                    !(
-                        savedVisitEditMode &&
-                        hasAnySavedTreatment
-                    )
-                ) {
-                    showProcedureToast(
-                        'Apply at least one treatment to the tooth chart before finishing the procedure.',
-                        'warning',
-                        'Treatment Required'
-                    );
-
-                    return false;
-                }
-
-                if (
-                    !allowsProcedureCompletionWithoutOdontogramChanges &&
-                    cleanOdontogramData.length === 0
-                ) {
-                    showProcedureToast(
-                        'Apply at least one treatment to the tooth chart before finishing the procedure.',
-                        'warning',
-                        'Treatment Required'
-                    );
-
-                    return false;
-                }
-
                 return true;
             }
 
@@ -4513,7 +4407,6 @@
 
                 updateHiddenInput();
                 const cleanOdontogramData = getCleanOdontogramDataForSave();
-                const hasAnySavedTreatment = cleanOdontogramData.length > 0;
                 const diagnosisValue = syncDiagnosisField();
 
                 if (diagnosisSelect?.value === 'Others' && !diagnosisValue) {
@@ -4532,29 +4425,6 @@
                 }
 
 
-                if (!allowsProcedureCompletionWithoutOdontogramChanges && !
-                    hasAppliedTreatmentThisSession && !(
-                        savedVisitEditMode && hasAnySavedTreatment)) {
-                    showProcedureToast(
-                        'Apply at least one treatment to the tooth chart before finishing the procedure.',
-                        'warning',
-                        'Treatment Required'
-                    );
-
-                    return;
-                }
-
-                if (!allowsProcedureCompletionWithoutOdontogramChanges && cleanOdontogramData
-                    .length === 0) {
-                    showProcedureToast(
-                        'Apply at least one treatment to the tooth chart before finishing the procedure.',
-                        'warning',
-                        'Treatment Required'
-                    );
-
-                    return;
-                }
-
                 const payload = {
                     odontogram_data: cleanOdontogramData,
                     oral_examination: document.getElementById('oralExaminationNotes').value,
@@ -4562,9 +4432,6 @@
                     prescriptions: document.getElementById('prescriptionsNotes').value,
                     inventory_notes: document.getElementById('inventoryNotes').value,
                     completion_action: completionAction,
-                    has_applied_treatment: allowsProcedureCompletionWithoutOdontogramChanges ||
-                        hasAppliedTreatmentThisSession ||
-                        (savedVisitEditMode && hasAnySavedTreatment),
                     procedure_started_at: getProcedureTime24Hour(procedureTimeInInput),
                     procedure_duration_hms: procedureDurationInput.value,
                 };
@@ -4710,32 +4577,6 @@
                     return;
                 }
 
-                updateHiddenInput();
-
-                const cleanOdontogramData =
-                    getCleanOdontogramDataForSave();
-
-                const hasAnySavedTreatment =
-                    cleanOdontogramData.length > 0;
-
-                if (
-                    !allowsProcedureCompletionWithoutOdontogramChanges &&
-                    (
-                        (!hasAppliedTreatmentThisSession &&
-                            !(savedVisitEditMode && hasAnySavedTreatment)) ||
-                        cleanOdontogramData.length === 0
-                    )
-                ) {
-                    openFinishProcedureModal({
-                        title: 'Treatment Required',
-                        message: 'Select a tooth surface and apply at least one treatment before completing this procedure.',
-                        icon: 'fa-tooth',
-                        buttonText: 'Back to Odontogram',
-                    });
-
-                    return;
-                }
-
                 if (savedVisitEditMode) {
                     openCorrectionReasonModal();
                     return;
@@ -4746,8 +4587,8 @@
                         'Save Existing Appointment?' : 'Finish Procedure?',
 
                     message: existingAppointmentMode ?
-                        'Are you sure you want to save this existing appointment? The old visit details, odontogram, and notes will be stored as a completed appointment.' :
-                        'Are you sure you want to finish this procedure? The odontogram and procedure notes will be saved, and this appointment will be marked as completed.',
+                        'Are you sure you want to save this existing appointment? The old visit details, any tooth chart entries, and notes will be stored as a completed appointment.' :
+                        'Are you sure you want to finish this procedure? Any tooth chart entries and procedure notes will be saved, and this appointment will be marked as completed.',
 
                     icon: 'fa-circle-question',
                     confirmation: true,
@@ -4929,12 +4770,6 @@
                     !validateProcedureTimingFields({
                         focus: true
                     })
-                ) {
-                    return;
-                }
-
-                if (
-                    !validateFollowUpTreatmentRequirement()
                 ) {
                     return;
                 }

@@ -71,16 +71,7 @@
             @if ($isDentistView)
                 <div class="dentist-hero mb-6">
                     <div class="dentist-hero-content">
-                        <div class="dentist-hero-icon">
-                            <i class="fa-solid fa-notes-medical"></i>
-                        </div>
-
                         <div class="min-w-0">
-                            <div class="dentist-hero-eyebrow">
-                                <i class="fa-solid fa-tooth"></i>
-                                Clinical Operations
-                            </div>
-
                             <h2 class="dentist-hero-title">
                                 Dental Records
                             </h2>
@@ -90,8 +81,8 @@
             @else
                 <x-page-banner title="Dental Records" class="mt-2 mb-6" actions-class="admin-banner-actions">
                     <x-slot:actions>
-                        <x-button :href="route($routePrefix . '.reports.ai-generated')" variant="primary" icon="fa-solid fa-chart-column">
-                            View AI Reports
+                        <x-button :href="route($routePrefix . '.reports')" variant="primary" icon="fa-solid fa-chart-column">
+                            View Reports & Analytics
                         </x-button>
                     </x-slot:actions>
                 </x-page-banner>
@@ -473,15 +464,15 @@
 
                         <div class="quick-actions-list">
                             @if (!$isDentistView)
-                                <a href="{{ route($routePrefix . '.reports.ai-generated') }}"
+                                <a href="{{ route($routePrefix . '.reports') }}"
                                     class="quick-action quick-action-card">
                                     <span class="quick-action-icon">
                                         <i class="fa-solid fa-chart-column"></i>
                                     </span>
 
                                     <span class="quick-action-copy">
-                                        <span class="quick-action-title">AI Reports</span>
-                                        <span class="quick-action-sub">View AI-generated analytics and summaries</span>
+                                        <span class="quick-action-title">Analytics</span>
+                                        <span class="quick-action-sub">View clinic statistics and summaries</span>
                                     </span>
 
                                     <i class="fa-solid fa-chevron-right quick-action-arrow"></i>
@@ -508,7 +499,6 @@
             </div>
         </div>
     </main>
-
 
     <x-filter-drawer id="filterModal" title="Filter Records" close-id="dentalRecordFilterCloseBtn"
         close-callback="action-b977f72cb77d" clear-id="dentalRecordFilterClearBtn" clear-callback="action-46ebb44a144d"
@@ -638,10 +628,6 @@
                         <i class="fa-solid fa-notes-medical"></i>
                     </div>
                     <div class="appointment-modal-header-copy">
-                        <span class="appointment-modal-eyebrow">
-                            Patient Clinical Record
-                        </span>
-
                         <h3 id="dentalRecordDetailsModalTitle" class="appointment-modal-title">
                             Dental Record Details
                         </h3>

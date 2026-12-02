@@ -31,6 +31,14 @@ class ServiceTypeSeeder extends Seeder
                 'name' => 'Fluoride Treatment',
                 'description' => 'Fluoride application for cavity prevention',
             ],
+            [
+                'name' => 'Medication',
+                'description' => 'Medication and prescription services',
+            ],
+            [
+                'name' => 'Oral Ulcer Management',
+                'description' => 'Assessment and treatment of oral ulcers',
+            ],
         ];
 
         foreach ($defaults as $service) {
