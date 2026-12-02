@@ -13,7 +13,7 @@ class AppointmentProcedure extends Model
     {
         static::creating(function (self $procedure): void {
             $actor = auth()->user();
-            if ($actor?->hasAnyRole(['dentist', 'dentist_role', 'head_dentist'])) {
+            if ($actor) {
                 $procedure->recorded_by = $actor->id;
             }
         });
