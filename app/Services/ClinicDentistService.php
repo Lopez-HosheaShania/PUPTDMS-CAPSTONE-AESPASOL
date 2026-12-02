@@ -41,7 +41,12 @@ class ClinicDentistService
             }
             $coverage = DentistTransition::where('default_successor_dentist_id', $dentistId)
                 ->where('status', 'active')->where('coverage_type', 'temporary')->latest('id')->first();
-            $assignment->update(['dentist_id' => $dentist->id, 'dentist_transition_id' => $coverage?->id, 'assigned_by' => $actor->id]);
+            $assignment->update([
+                'dentist_id' => $dentist->id,
+                'initial_dentist_id' => $assignment->initial_dentist_id ?: $dentist->id,
+                'dentist_transition_id' => $coverage?->id,
+                'assigned_by' => $actor->id,
+            ]);
             AuditLogger::log('clinic_dentist_assigned', 'Dentist Continuity', "Clinic dentist set to account #{$dentist->id} by administrator #{$actor->id}.");
         });
     }
