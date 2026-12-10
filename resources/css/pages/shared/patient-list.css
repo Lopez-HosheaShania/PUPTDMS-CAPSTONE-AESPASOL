@@ -284,10 +284,6 @@
     display: none;
 }
 
-#mainContent.mode-grid #patientSkeleton .skeleton-list-layout {
-    display: none;
-}
-
 #mainContent.mode-grid #patientSkeleton .skeleton-grid-layout {
     display: grid;
     grid-template-columns: 1fr;
@@ -802,15 +798,6 @@
 
     .patient-toolbar-actions .relative.flex-1 {
         min-width: 0;
-    }
-
-    #searchInput {
-        width: 100%;
-    }
-
-    .page-title-row {
-        flex-direction: column;
-        align-items: flex-start;
     }
 
     #searchInput {

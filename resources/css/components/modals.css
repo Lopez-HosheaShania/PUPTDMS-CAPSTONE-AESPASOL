@@ -108,24 +108,6 @@
     background: rgba(255, 255, 255, .88);
 }
 
-.modal-profile-detail-icon {
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
-    border-radius: 11px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--crimson-light);
-    color: var(--crimson);
-    border: 1px solid var(--crimson-mid);
-}
-
-.modal-profile-detail-icon i {
-    color: currentColor;
-    font-size: 12px;
-}
-
 .modal-profile-value {
     display: block;
     margin-top: 4px;
@@ -188,13 +170,19 @@
 
 .modal-hd {
     flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
     min-height: 84px;
+
     padding: 1.15rem 1.5rem;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+
     border-bottom: 1px solid var(--border);
+    box-sizing: border-box;
 }
 
 .modal-bd {
@@ -217,48 +205,11 @@
     min-height: 68px;
     padding: .85rem 1.25rem;
 
-    background: var(--appointment-header-soft);
+    background: var(--card);
 
-    border-bottom: 1px solid color-mix(
-        in srgb,
-        var(--appointment-header-accent) 18%,
-        var(--border)
-    );
-}
-
-.appointment-modal-header-icon {
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
-
-    border-radius: 15px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    background:
-        linear-gradient(135deg,
-            var(--appointment-header-accent),
-            var(--appointment-header-dark));
-
-    color: #FFFFFF;
-
-    border:
-        1px solid color-mix(in srgb,
-            var(--appointment-header-accent) 70%,
-            #FFFFFF);
-
-    box-shadow:
-        0 12px 24px color-mix(in srgb,
-            var(--appointment-header-accent) 22%,
-            transparent),
-        inset 0 1px 0 rgba(255, 255, 255, .24);
-}
-
-.appointment-modal-header-icon i {
-    color: currentColor;
-    font-size: 17px;
+    border-bottom: 1px solid color-mix(in srgb,
+            var(--appointment-header-accent) 18%,
+            var(--border));
 }
 
 .appointment-modal-header-copy {
@@ -288,10 +239,15 @@
 }
 
 .modal-ft {
+    flex: 0 0 auto;
+
     padding: .75rem 1.5rem 1.3rem;
+
     display: flex;
+    align-items: center;
     justify-content: flex-end;
     gap: .65rem;
+
     background: var(--surface);
     border-top: 1px solid var(--border);
 }
@@ -301,7 +257,9 @@
     height: 38px;
     min-width: 38px;
     min-height: 38px;
+
     padding: 0;
+    margin-inline-start: auto;
 
     border-radius: 13px;
     border: 1px solid var(--border);
@@ -311,13 +269,19 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
+    justify-self: end;
+    align-self: center;
     flex: 0 0 auto;
 
     font-family: inherit;
     font-size: .95rem;
     line-height: 1;
+
     position: relative;
     z-index: 5;
+
+    cursor: pointer;
     pointer-events: auto;
 
     transition:
@@ -347,7 +311,7 @@
 }
 
 .modal-x:focus-visible {
-    outline: 3px solid rgba(139, 0, 0, .12);
+    outline: 3px solid var(--alpha-crimson-14);
     outline-offset: 2px;
 }
 
@@ -648,6 +612,34 @@
     transition:
         opacity 140ms ease,
         transform 140ms ease;
+}
+
+.ui-modal-card>form {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+}
+
+.ui-modal-card>form>.modal-bd {
+    flex: 1 1 auto;
+    min-height: 0;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.ui-modal-card>form>.modal-ft {
+    flex: 0 0 auto;
 }
 
 html.modal-lock,
@@ -961,27 +953,6 @@ body:has([id$="Modal"].opacity-100:not(.pointer-events-none)) .asw-menu {
     margin-bottom: .9rem;
 }
 
-.confirmed-modal-details-icon {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 13px;
-
-    background: var(--crimson-light);
-    border: 1px solid var(--crimson-mid);
-    color: var(--crimson);
-}
-
-.confirmed-modal-details-icon i {
-    color: currentColor;
-    font-size: 14px;
-}
-
 .confirmed-modal-details-eyebrow {
     display: block;
     margin-bottom: 3px;
@@ -1036,28 +1007,6 @@ body:has([id$="Modal"].opacity-100:not(.pointer-events-none)) .asw-menu {
     border-radius: 14px;
 
     background: rgba(255, 255, 255, .82);
-}
-
-.confirmed-modal-schedule-icon {
-    width: 34px;
-    height: 34px;
-    min-width: 34px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 11px;
-
-    background: var(--crimson-light);
-    border: 1px solid var(--crimson-mid);
-
-    color: var(--crimson);
-}
-
-.confirmed-modal-schedule-icon i {
-    color: currentColor;
-    font-size: 12px;
 }
 
 .confirmed-modal-schedule-label {
@@ -1132,19 +1081,6 @@ body:has([id$="Modal"].opacity-100:not(.pointer-events-none)) .asw-menu {
         inset 0 1px 0 rgba(255, 255, 255, .035);
 }
 
-[data-theme="dark"] .ui-modal .confirmed-modal-details-icon,
-.dark .ui-modal .confirmed-modal-details-icon,
-[data-theme="dark"] .ui-modal .confirmed-modal-schedule-icon,
-.dark .ui-modal .confirmed-modal-schedule-icon {
-    background:
-        rgba(139, 0, 0, .20);
-
-    border-color:
-        rgba(252, 165, 165, .18);
-
-    color: #FCA5A5;
-}
-
 [data-theme="dark"] .ui-modal .confirmed-modal-schedule-label,
 .dark .ui-modal .confirmed-modal-schedule-label {
     color: var(--text-3);
@@ -1175,11 +1111,13 @@ body:has([id$="Modal"].opacity-100:not(.pointer-events-none)) .asw-menu {
 .modal-heading {
     display: flex;
     align-items: center;
+    flex: 1 1 auto;
     gap: 12px;
     min-width: 0;
 }
 
 .modal-copy {
+    flex: 1 1 auto;
     min-width: 0;
 }
 
@@ -1314,13 +1252,6 @@ body:has([id$="Modal"].opacity-100:not(.pointer-events-none)) .asw-menu {
         inset 0 1px 0 rgba(255, 255, 255, .12);
 }
 
-[data-theme="dark"] .ui-modal .modal-profile-detail-icon,
-.dark .ui-modal .modal-profile-detail-icon {
-    background: rgba(139, 0, 0, .18);
-    border-color: rgba(252, 165, 165, .20);
-    color: #FCA5A5;
-}
-
 [data-theme="dark"] .ui-modal .modal-profile-main,
 [data-theme="dark"] .ui-modal .modal-profile-detail,
 .dark .ui-modal .modal-profile-main,
@@ -1418,11 +1349,6 @@ body:has([id$="Modal"].opacity-100:not(.pointer-events-none)) .asw-menu {
             .8rem .9rem;
     }
 
-    .ui-modal .modal-ft {
-        padding:
-            .65rem .9rem .8rem;
-    }
-
     .ui-modal .modal-heading {
         gap: .65rem;
     }
@@ -1480,15 +1406,26 @@ body:has([id$="Modal"].opacity-100:not(.pointer-events-none)) .asw-menu {
 
     .ui-modal .modal-ft {
         display: grid;
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+
+        padding: .65rem .9rem .8rem;
 
         gap: .4rem;
     }
 
-    .ui-modal .modal-ft>button,
-    .ui-modal .modal-ft>a {
+    .ui-modal .modal-ft>form {
         width: 100%;
-        min-height: 30px;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .ui-modal .modal-ft>button,
+    .ui-modal .modal-ft>a,
+    .ui-modal .modal-ft>form>.ui-btn {
+        width: 100%;
+        min-width: 0;
+        min-height: 40px;
+
         justify-content: center;
     }
 
@@ -1684,365 +1621,6 @@ body:has([id$="Modal"].opacity-100:not(.pointer-events-none)) .asw-menu {
     color: var(--text-3);
 }
 
-.patient-doc-modal {
-    position: fixed;
-    inset: 0;
-    margin: auto;
-    width: min(92vw, 520px);
-    max-width: 520px;
-    height: fit-content;
-    max-height: min(88dvh, 720px);
-    padding: 0;
-    border: 0;
-    border-radius: 24px;
-    background: transparent;
-    overflow: visible;
-    color: #111827;
-    z-index: 120000;
-}
-
-.patient-doc-modal:not([open]) {
-    display: none;
-}
-
-.patient-doc-modal[open] {
-    display: block;
-}
-
-.patient-doc-modal::backdrop {
-    background:
-        radial-gradient(circle at 18% 18%, rgba(139, 0, 0, .22), transparent 34%),
-        rgba(2, 6, 23, .66);
-    backdrop-filter: blur(8px) saturate(135%);
-    -webkit-backdrop-filter: blur(8px) saturate(135%);
-}
-
-.patient-doc-modal-box {
-    position: relative;
-    width: 100%;
-    max-height: min(88dvh, 720px);
-    display: flex;
-    flex-direction: column;
-    overflow: visible;
-    border-radius: 24px;
-    background: #FFFFFF;
-    border: 1px solid rgba(139, 0, 0, .12);
-    box-shadow: 0 28px 78px rgba(15, 23, 42, .30);
-    animation: overlayPanelIn 220ms cubic-bezier(.22, 1, .36, 1) both;
-}
-
-.patient-doc-modal-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 20px 22px;
-    border-radius: 24px 24px 0 0;
-    background:
-        radial-gradient(circle at top right, rgba(255, 255, 255, .16), transparent 34%),
-        linear-gradient(135deg, #660000, #8B0000 62%, #B91C1C);
-    color: #FFFFFF;
-}
-
-.patient-doc-title-wrap {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    min-width: 0;
-}
-
-.patient-doc-icon {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    border-radius: 16px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, .14);
-    border: 1px solid rgba(255, 255, 255, .22);
-    color: #FFFFFF;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16);
-}
-
-.patient-doc-icon i {
-    font-size: 18px;
-    color: currentColor;
-}
-
-.patient-doc-eyebrow {
-    margin: 0 0 4px;
-    color: rgba(255, 255, 255, .72);
-    font-size: 10px;
-    line-height: 1;
-    font-weight: 900;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-}
-
-.patient-doc-title {
-    margin: 0;
-    color: #FFFFFF;
-    font-size: clamp(18px, 2.2vw, 20px);
-    line-height: 1.1;
-    font-weight: 950;
-    letter-spacing: -0.03em;
-}
-
-.patient-doc-x {
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, .20);
-    background: rgba(255, 255, 255, .12);
-    color: rgba(255, 255, 255, .86);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all .18s ease;
-}
-
-.patient-doc-x:hover {
-    background: rgba(255, 255, 255, .22);
-    color: #FFFFFF;
-    transform: translateY(-1px);
-}
-
-.patient-doc-modal-body {
-    padding: 16px 20px 6px;
-    overflow: visible;
-}
-
-.patient-doc-help {
-    margin: 0 0 16px;
-    padding: 11px 13px;
-    border-radius: 14px;
-    background: #FFF7F7;
-    border: 1px solid #F5D7D7;
-    color: #6B7280;
-    font-size: clamp(12px, 3.2vw, 13px);
-    font-weight: 650;
-    line-height: 1.42;
-}
-
-.patient-doc-field-grid {
-    display: grid;
-    gap: 13px;
-}
-
-.patient-doc-label {
-    display: block;
-    margin: 0 0 8px;
-    color: #8B0000;
-    font-size: 10px;
-    font-weight: 950;
-    letter-spacing: .10em;
-    text-transform: uppercase;
-}
-
-.patient-doc-warning {
-    position: absolute;
-    top: 14px;
-    left: 50%;
-    z-index: 4;
-    transform: translateX(-50%);
-    width: max-content;
-    max-width: calc(100% - 28px);
-    min-height: 34px;
-    padding: 0 14px;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #B91C1C;
-    color: #FFFFFF;
-    font-size: 12px;
-    font-weight: 900;
-    box-shadow: 0 14px 30px rgba(185, 28, 28, .30);
-}
-
-.patient-doc-warning.hidden {
-    display: none;
-}
-
-.doc-dd {
-    position: relative;
-    width: 100%;
-}
-
-.doc-dd-btn {
-    width: 100%;
-    min-height: 42px;
-    padding: 0 13px 0 16px;
-    border-radius: 14px;
-    border: 1px solid #E5E7EB;
-    background: #FAFAFA;
-    color: #6B7280;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 12px;
-    font-weight: 800;
-    text-align: left;
-    cursor: pointer;
-    transition: all .18s ease;
-}
-
-.doc-dd-btn i {
-    color: #8B0000;
-    font-size: 12px;
-    transition: transform .18s ease;
-}
-
-.doc-dd-btn:hover,
-.doc-dd.open .doc-dd-btn {
-    border-color: rgba(139, 0, 0, .35);
-    background: #FFF7F7;
-    box-shadow: 0 0 0 4px rgba(139, 0, 0, .08);
-}
-
-.doc-dd.open .doc-dd-btn i {
-    transform: rotate(180deg);
-}
-
-.doc-dd.has-value .doc-dd-btn {
-    color: #1F2937;
-    background: #FFFFFF;
-}
-
-.doc-dd-menu {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    right: 0;
-    z-index: 120010;
-    max-height: 240px;
-    overflow-y: auto;
-    padding: 8px;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, .98);
-    border: 1px solid rgba(139, 0, 0, .12);
-    box-shadow: 0 22px 48px rgba(15, 23, 42, .18);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(-6px) scale(.98);
-    transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
-}
-
-.doc-dd.open .doc-dd-menu {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0) scale(1);
-}
-
-.doc-dd-option {
-    width: 100%;
-    border: 0;
-    border-radius: 14px;
-    background: transparent;
-    color: #374151;
-    padding: 8px;
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    text-align: left;
-    cursor: pointer;
-    transition: all .16s ease;
-}
-
-.doc-dd-option:hover,
-.doc-dd-option.is-selected {
-    background: #FEF2F2;
-    color: #8B0000;
-}
-
-.doc-dd-option-icon {
-    width: 30px;
-    height: 30px;
-    min-width: 30px;
-    border-radius: 12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: #FFF1F1;
-    color: #8B0000;
-    border: 1px solid rgba(139, 0, 0, .10);
-}
-
-.doc-dd-option strong {
-    display: block;
-    color: inherit;
-    font-size: 12px;
-    font-weight: 850;
-    line-height: 1.15;
-}
-
-.doc-dd-option small {
-    display: block;
-    margin-top: 3px;
-    color: #6B7280;
-    font-size: 10.5px;
-    font-weight: 600;
-    line-height: 1.3;
-}
-
-.patient-doc-modal-footer {
-    padding: 16px 22px 22px;
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    flex-wrap: nowrap;
-}
-
-.patient-doc-btn {
-    min-height: 42px;
-    padding: 0 18px;
-    white-space: nowrap;
-    border-radius: 14px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 950;
-    cursor: pointer;
-    transition: all .18s ease;
-}
-
-.patient-doc-btn-secondary {
-    background: #FFFFFF;
-    color: #4B5563;
-    border: 1px solid #E5E7EB;
-}
-
-.patient-doc-btn-secondary:hover {
-    background: #F9FAFB;
-    border-color: #CBD5E1;
-}
-
-.patient-doc-btn-primary {
-    background: linear-gradient(135deg, #8B0000, #B91C1C);
-    color: #FFFFFF;
-    border: 1px solid #8B0000;
-    box-shadow: 0 12px 22px rgba(139, 0, 0, .20);
-}
-
-.patient-doc-btn-primary:hover {
-    filter: brightness(1.04);
-    transform: translateY(-1px);
-}
-
-.patient-doc-btn:disabled {
-    opacity: .70;
-    cursor: not-allowed;
-    transform: none;
-}
-
 .doc-success-overlay {
     position: fixed;
     inset: 0;
@@ -2086,27 +1664,6 @@ body:has([id$="Modal"].opacity-100:not(.pointer-events-none)) .asw-menu {
 .doc-success-card.is-open {
     transform: translateY(0) scale(1);
     opacity: 1;
-}
-
-.doc-success-icon-wrap {
-    width: 86px;
-    height: 86px;
-    margin: 0 auto 16px;
-    border-radius: 999px;
-    display: grid;
-    place-items: center;
-    background: #DCFCE7;
-}
-
-.doc-success-icon-ring {
-    width: 62px;
-    height: 62px;
-    border-radius: 999px;
-    display: grid;
-    place-items: center;
-    background: #BBF7D0;
-    color: #16A34A;
-    font-size: 28px;
 }
 
 .doc-success-eyebrow {
@@ -2197,126 +1754,18 @@ body:has([id$="Modal"].opacity-100:not(.pointer-events-none)) .asw-menu {
     transform: translateY(-1px);
 }
 
-html.doc-modal-lock .back-to-top,
-body.doc-modal-lock .back-to-top,
-html.doc-modal-lock .chatbot-fab,
-body.doc-modal-lock .chatbot-fab,
-html.doc-modal-lock .ai-help-popover,
-body.doc-modal-lock .ai-help-popover,
-html.doc-modal-lock .asw-container,
-body.doc-modal-lock .asw-container,
-html.doc-modal-lock .asw-widget,
-body.doc-modal-lock .asw-widget,
-html.doc-modal-lock #accessibilityWidget,
-body.doc-modal-lock #accessibilityWidget,
-html.doc-modal-lock .accessibility-widget,
-body.doc-modal-lock .accessibility-widget,
-html.doc-modal-lock .accessibility-fab,
-body.doc-modal-lock .accessibility-fab,
-html.doc-modal-lock .floating-actions,
-body.doc-modal-lock .floating-actions,
-html.doc-modal-lock .floating-action,
-body.doc-modal-lock .floating-action {
+html:has(.ui-modal.open,
+    .ui-modal.closing,
+    .modal-overlay.open,
+    .modal-overlay.closing,
+    dialog[open],
+    [id$="Modal"].opacity-100:not(.pointer-events-none)) :is(.ai-help-popover,
+    #accessibilityWidget,
+    .accessibility-widget,
+    .accessibility-fab) {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: scale(.92);
-}
-
-[data-theme="dark"] .patient-doc-modal-box,
-.dark .patient-doc-modal-box {
-    background:
-        radial-gradient(circle at top left,
-            rgba(139, 0, 0, .18),
-            transparent 36%),
-        var(--card);
-
-    border-color: var(--border);
-}
-
-[data-theme="dark"] .patient-doc-help,
-.dark .patient-doc-help {
-    background: rgba(139, 0, 0, .16);
-    border-color: rgba(252, 165, 165, .18);
-    color: var(--text-3);
-}
-
-[data-theme="dark"] .patient-doc-label,
-.dark .patient-doc-label {
-    color: #FCA5A5;
-}
-
-[data-theme="dark"] .doc-dd-btn,
-.dark .doc-dd-btn {
-    background: var(--surface);
-    border-color: var(--border);
-    color: var(--text-3);
-}
-
-[data-theme="dark"] .doc-dd.has-value .doc-dd-btn,
-.dark .doc-dd.has-value .doc-dd-btn {
-    background: var(--surface);
-    border-color: var(--border);
-    color: #F8FAFC;
-}
-
-[data-theme="dark"] .doc-dd-btn:hover,
-[data-theme="dark"] .doc-dd.open .doc-dd-btn,
-.dark .doc-dd-btn:hover,
-.dark .doc-dd.open .doc-dd-btn {
-    background: rgba(139, 0, 0, .18);
-    border-color: rgba(252, 165, 165, .30);
-    box-shadow: 0 0 0 4px rgba(252, 165, 165, .08);
-}
-
-[data-theme="dark"] .doc-dd-btn i,
-.dark .doc-dd-btn i {
-    color: #FCA5A5;
-}
-
-[data-theme="dark"] .doc-dd-menu,
-.dark .doc-dd-menu {
-    background: var(--surface);
-    border-color: var(--border);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
-}
-
-[data-theme="dark"] .doc-dd-option,
-.dark .doc-dd-option {
-    color: var(--text-1);
-}
-
-[data-theme="dark"] .doc-dd-option:hover,
-[data-theme="dark"] .doc-dd-option.is-selected,
-.dark .doc-dd-option:hover,
-.dark .doc-dd-option.is-selected {
-    background: rgba(139, 0, 0, .24);
-    color: #FCA5A5;
-}
-
-[data-theme="dark"] .doc-dd-option-icon,
-.dark .doc-dd-option-icon {
-    background: rgba(139, 0, 0, .24);
-    border-color: rgba(252, 165, 165, .16);
-    color: #FCA5A5;
-}
-
-[data-theme="dark"] .doc-dd-option small,
-.dark .doc-dd-option small {
-    color: var(--text-3);
-}
-
-[data-theme="dark"] .patient-doc-btn-secondary,
-.dark .patient-doc-btn-secondary {
-    background: rgba(255, 255, 255, .06);
-    border-color: rgba(255, 255, 255, .12);
-    color: var(--text-3);
-}
-
-[data-theme="dark"] .patient-doc-btn-secondary:hover,
-.dark .patient-doc-btn-secondary:hover {
-    background: rgba(255, 255, 255, .09);
-    color: #F8FAFC;
 }
 
 [data-theme="dark"] .doc-success-card,
@@ -2359,26 +1808,6 @@ body.doc-modal-lock .floating-action {
     color: var(--text-3);
 }
 
-@media (min-width: 641px) {
-    .patient-doc-modal-box {
-        max-height: min(84dvh, 680px);
-    }
-
-    .patient-doc-modal-head {
-        padding: 18px 20px;
-    }
-
-    .patient-doc-help {
-        font-size: 12px;
-        padding: 10px 12px;
-        margin-bottom: 14px;
-    }
-
-    .doc-dd-menu {
-        max-height: 210px;
-    }
-}
-
 @media (max-width: 640px) {
     .reason-chip label {
         min-height: 38px;
@@ -2386,84 +1815,9 @@ body.doc-modal-lock .floating-action {
         font-size: 12px;
     }
 
-    .patient-doc-modal {
-        width: 100vw;
-        max-width: 100vw;
-        margin: auto 0 0;
-    }
-
-    .patient-doc-modal-box {
-        max-height: 88dvh;
-        border-radius: 24px 24px 0 0;
-    }
-
-    .patient-doc-modal-head {
-        border-radius: 24px 24px 0 0;
-        padding: 18px;
-    }
-
-    .patient-doc-modal-body {
-        padding: 16px 18px 8px;
-        overflow-y: auto;
-    }
-
-    .patient-doc-modal-footer {
-        padding: 14px 18px 18px;
-    }
-
-    .patient-doc-btn {
-        flex: 1 1 auto;
-        white-space: nowrap;
-    }
-
-    .patient-doc-btn-primary {
-        min-width: 165px;
-    }
-
     .doc-success-card {
         padding: 24px 18px;
         border-radius: 24px;
-    }
-
-    .patient-doc-icon {
-        width: 40px;
-        height: 40px;
-        min-width: 40px;
-        border-radius: 14px;
-    }
-
-    .patient-doc-icon i {
-        font-size: 16px;
-    }
-
-    .patient-doc-eyebrow {
-        font-size: 9px;
-        letter-spacing: .13em;
-    }
-
-    .patient-doc-title {
-        font-size: 19px;
-    }
-
-    .patient-doc-label {
-        font-size: 10px;
-    }
-
-    .doc-dd-btn {
-        min-height: 44px;
-        font-size: 12px;
-    }
-
-    .doc-dd-option {
-        padding: 9px;
-        gap: 9px;
-    }
-
-    .doc-dd-option-icon {
-        width: 30px;
-        height: 30px;
-        min-width: 30px;
-        border-radius: 10px;
     }
 
     #appointmentConfirmedModal .ui-modal-card {
@@ -2759,26 +2113,6 @@ body.session-expired {
     margin-bottom: 0;
 }
 
-.ui-modal .modal-section-icon {
-    width: 38px;
-    height: 38px;
-    min-width: 38px;
-    border-radius: 12px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    background: var(--modal-accent-soft, var(--crimson-light));
-    color: var(--modal-accent, var(--crimson));
-    border: 1px solid var(--modal-accent-border, var(--crimson-mid));
-}
-
-.ui-modal .modal-section-icon i {
-    color: currentColor;
-    font-size: 13px;
-}
-
 .ui-modal .modal-section-heading h4 {
     margin: 0;
     color: var(--text-2);
@@ -2811,29 +2145,6 @@ body.session-expired {
 [data-theme="dark"] .ui-modal .modal-section-heading p,
 .dark .ui-modal .modal-section-heading p {
     color: var(--text-3);
-}
-
-[data-theme="dark"] .ui-modal .modal-section-icon,
-.dark .ui-modal .modal-section-icon {
-    background:
-        color-mix(in srgb,
-            var(--modal-accent) 16%,
-            transparent);
-
-    border-color:
-        color-mix(in srgb,
-            var(--modal-accent) 30%,
-            transparent);
-
-    color: var(--modal-accent);
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .05);
-}
-
-[data-theme="dark"] .ui-modal .modal-section-icon i,
-.dark .ui-modal .modal-section-icon i {
-    color: currentColor;
 }
 
 .global-confirm-alert .global-confirm-value {
@@ -2919,23 +2230,6 @@ body.session-expired {
     body .ui-modal#appointmentConfirmedModal {
         align-items: center;
         justify-content: center;
-        padding: 18px;
-    }
-
-    body .ui-modal#appointmentConfirmedModal .ui-modal-card {
-        margin: auto;
-        width: min(100%, 430px);
-        max-width: 430px;
-        border-radius: 24px;
-    }
-
-}
-
-@media (max-width: 767px) {
-
-    body .ui-modal#appointmentConfirmedModal {
-        align-items: center;
-        justify-content: center;
         padding: 16px;
     }
 
@@ -2949,12 +2243,6 @@ body.session-expired {
     body .ui-modal#appointmentConfirmedModal .appointment-modal-header {
         min-height: 56px;
         padding: .75rem 1rem;
-    }
-
-    body .ui-modal#appointmentConfirmedModal .appointment-modal-header-icon {
-        width: 40px;
-        height: 40px;
-        min-width: 40px;
     }
 
     body .ui-modal#appointmentConfirmedModal .appointment-modal-title {
@@ -2990,6 +2278,18 @@ body.session-expired {
     body .ui-modal#appointmentConfirmedModal .modal-ft button {
         min-height: 38px;
         font-size: .78rem;
+    }
+
+    .ui-modal .modal-ft>form,
+    footer:has([data-terms-continue])>form {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .ui-modal .modal-ft>form>.ui-btn-secondary,
+    footer:has([data-terms-continue])>form>.ui-btn-secondary {
+        width: 100%;
+        justify-content: center;
     }
 }
 

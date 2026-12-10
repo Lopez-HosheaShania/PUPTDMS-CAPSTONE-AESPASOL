@@ -54,63 +54,79 @@
         $reportInventory = $reportInventory ?? [];
 
         /* Admin */
-        $treatments = $canViewPageData ? ($reportStats['treatments'] ?? [
-            'total' => 0,
-            'breakdown' => collect(),
-        ]) : ['total' => 0, 'breakdown' => collect()];
+        $treatments = $canViewPageData
+            ? $reportStats['treatments'] ?? [
+                    'total' => 0,
+                    'breakdown' => collect(),
+                ]
+            : ['total' => 0, 'breakdown' => collect()];
 
-        $appointments = $canViewPageData ? ($reportStats['appointments'] ?? [
-            'total' => 0,
-            'completed' => 0,
-            'cancelled' => 0,
-            'no_show' => 0,
-            'completion_rate' => 0,
-            'cancelled_rate' => 0,
-            'no_show_rate' => 0,
-        ]) : [
-            'total' => 0, 'completed' => 0, 'cancelled' => 0, 'no_show' => 0,
-            'completion_rate' => 0, 'cancelled_rate' => 0, 'no_show_rate' => 0,
-        ];
+        $appointments = $canViewPageData
+            ? $reportStats['appointments'] ?? [
+                    'total' => 0,
+                    'completed' => 0,
+                    'cancelled' => 0,
+                    'no_show' => 0,
+                    'completion_rate' => 0,
+                    'cancelled_rate' => 0,
+                    'no_show_rate' => 0,
+                ]
+            : [
+                'total' => 0,
+                'completed' => 0,
+                'cancelled' => 0,
+                'no_show' => 0,
+                'completion_rate' => 0,
+                'cancelled_rate' => 0,
+                'no_show_rate' => 0,
+            ];
 
-        $documentRequests = $canViewPageData ? ($reportStats['document_requests'] ?? [
-            'total' => 0,
-            'pending' => 0,
-            'approved' => 0,
-            'rejected' => 0,
-            'approval_rate' => 0,
-            'rejection_rate' => 0,
-            'most_requested' => 'No requests yet',
-            'most_requested_count' => 0,
-        ]) : [
-            'total' => 0, 'pending' => 0, 'approved' => 0, 'rejected' => 0,
-            'approval_rate' => 0, 'rejection_rate' => 0, 'most_requested' => 'No requests yet',
-            'most_requested_count' => 0,
-        ];
+        $documentRequests = $canViewPageData
+            ? $reportStats['document_requests'] ?? [
+                    'total' => 0,
+                    'pending' => 0,
+                    'approved' => 0,
+                    'rejected' => 0,
+                    'approval_rate' => 0,
+                    'rejection_rate' => 0,
+                    'most_requested' => 'No requests yet',
+                    'most_requested_count' => 0,
+                ]
+            : [
+                'total' => 0,
+                'pending' => 0,
+                'approved' => 0,
+                'rejected' => 0,
+                'approval_rate' => 0,
+                'rejection_rate' => 0,
+                'most_requested' => 'No requests yet',
+                'most_requested_count' => 0,
+            ];
 
         $inventory = $canViewPageData ? $reportInventory : [];
         $charts = $canViewPageData ? $reportCharts : [];
 
         /* Dentist */
-        $patientsThisMonth = $canViewPageData ? ($reportStats['patients_this_month'] ?? 0) : 0;
-        $patientsDelta = $canViewPageData ? ($reportStats['patients_delta'] ?? null) : null;
+        $patientsThisMonth = $canViewPageData ? $reportStats['patients_this_month'] ?? 0 : 0;
+        $patientsDelta = $canViewPageData ? $reportStats['patients_delta'] ?? null : null;
 
-        $appointmentsToday = $canViewPageData ? ($reportStats['appointments_today'] ?? 0) : 0;
-        $appointmentsDelta = $canViewPageData ? ($reportStats['appointments_delta'] ?? 0) : 0;
+        $appointmentsToday = $canViewPageData ? $reportStats['appointments_today'] ?? 0 : 0;
+        $appointmentsDelta = $canViewPageData ? $reportStats['appointments_delta'] ?? 0 : 0;
 
-        $casesThisMonth = $canViewPageData ? ($reportStats['cases_this_month'] ?? 0) : 0;
+        $casesThisMonth = $canViewPageData ? $reportStats['cases_this_month'] ?? 0 : 0;
 
-        $totalAppointmentsThisMonth = $canViewPageData ? ($reportStats['total_appointments_this_month'] ?? 0) : 0;
-        $completedAppointments = $canViewPageData ? ($reportStats['completed_appointments'] ?? $casesThisMonth) : 0;
-        $cancellationRate = $canViewPageData ? ($reportStats['cancellation_rate'] ?? 0) : 0;
-        $avgPatientsPerDay = $canViewPageData ? ($reportStats['average_patients_per_day'] ?? 0) : 0;
-        $returningPatients = $canViewPageData ? ($reportStats['returning_patients'] ?? 0) : 0;
-        $newPatients = $canViewPageData ? ($reportStats['new_patients'] ?? 0) : 0;
-        $lowStockItems = $canViewPageData ? ($reportStats['low_stock_items'] ?? 0) : 0;
-        $gadLabels = $canViewPageData ? ($reportCharts['gad']['labels'] ?? []) : [];
-        $gadFemale = $canViewPageData ? ($reportCharts['gad']['female'] ?? []) : [];
-        $gadMale = $canViewPageData ? ($reportCharts['gad']['male'] ?? []) : [];
-        $weekLabels = $canViewPageData ? ($reportCharts['weekly']['labels'] ?? []) : [];
-        $weeklyDatasets = $canViewPageData ? ($reportCharts['weekly']['datasets'] ?? []) : [];
+        $totalAppointmentsThisMonth = $canViewPageData ? $reportStats['total_appointments_this_month'] ?? 0 : 0;
+        $completedAppointments = $canViewPageData ? $reportStats['completed_appointments'] ?? $casesThisMonth : 0;
+        $cancellationRate = $canViewPageData ? $reportStats['cancellation_rate'] ?? 0 : 0;
+        $avgPatientsPerDay = $canViewPageData ? $reportStats['average_patients_per_day'] ?? 0 : 0;
+        $returningPatients = $canViewPageData ? $reportStats['returning_patients'] ?? 0 : 0;
+        $newPatients = $canViewPageData ? $reportStats['new_patients'] ?? 0 : 0;
+        $lowStockItems = $canViewPageData ? $reportStats['low_stock_items'] ?? 0 : 0;
+        $gadLabels = $canViewPageData ? $reportCharts['gad']['labels'] ?? [] : [];
+        $gadFemale = $canViewPageData ? $reportCharts['gad']['female'] ?? [] : [];
+        $gadMale = $canViewPageData ? $reportCharts['gad']['male'] ?? [] : [];
+        $weekLabels = $canViewPageData ? $reportCharts['weekly']['labels'] ?? [] : [];
+        $weeklyDatasets = $canViewPageData ? $reportCharts['weekly']['datasets'] ?? [] : [];
         $medicineItems = $canViewPageData ? collect($reportInventory['medicine_items'] ?? []) : collect();
         $suppliesItems = $canViewPageData ? collect($reportInventory['supplies_items'] ?? []) : collect();
         $lowStockMedicine = $canViewPageData ? collect($reportInventory['low_stock_medicine'] ?? []) : collect();
@@ -137,16 +153,14 @@
 
                     <div class="report-hero-actions">
                         @if ($canCreateReportFiles && \App\Services\ReportSignatory::canManage(auth()->user()))
-                            <x-button type="button" variant="secondary" icon="fa-solid fa-signature"
-                                data-open-modal="reportSignatoryModal" aria-haspopup="dialog"
-                                aria-controls="reportSignatoryModal">
+                            <x-button type="button" variant="secondary" data-open-modal="reportSignatoryModal"
+                                aria-haspopup="dialog" aria-controls="reportSignatoryModal">
                                 Report signatory
                             </x-button>
                         @endif
 
                         @if ($canCreateReportFiles)
-                            <x-button type="button" variant="primary" icon="fa-solid fa-plus"
-                                data-ui-click="action-132d158d6401">
+                            <x-button type="button" variant="primary" data-ui-click="action-132d158d6401">
                                 Create Report
                             </x-button>
                         @endif
@@ -156,9 +170,8 @@
                 <x-page-banner title="Reports & Analytics" class="mb-7" actions-class="report-hero-actions">
                     <x-slot:actions>
                         @if ($canCreateReportFiles && \App\Services\ReportSignatory::canManage(auth()->user()))
-                            <x-button type="button" variant="secondary" icon="fa-solid fa-signature"
-                                data-open-modal="reportSignatoryModal" aria-haspopup="dialog"
-                                aria-controls="reportSignatoryModal">
+                            <x-button type="button" variant="secondary" data-open-modal="reportSignatoryModal"
+                                aria-haspopup="dialog" aria-controls="reportSignatoryModal">
                                 Report signatory
                             </x-button>
                         @endif
@@ -670,298 +683,301 @@
 
             @if ($isDentistView)
                 @if ($canViewReports)
-                <div class="stat-grid">
+                    <div class="stat-grid">
 
-                    <a href="{{ route('dentist.dentist.patients') }}" class="stat-card s-crimson stat-card-link">
-                        <div class="stat-card-info">
-                            <div class="stat-label">Patients This Month</div>
+                        <a href="{{ route('dentist.dentist.patients') }}" class="stat-card s-crimson stat-card-link">
+                            <div class="stat-card-info">
+                                <div class="stat-label">Patients This Month</div>
 
-                            <div class="stat-num">
-                                {{ $patientsThisMonth }}
+                                <div class="stat-num">
+                                    {{ $patientsThisMonth }}
+                                </div>
+
+                                <div class="stat-footer">
+                                    @if (!is_null($patientsDelta))
+                                        <span class="{{ $patientsDelta >= 0 ? 'text-green-600' : 'text-red-600' }}">
+                                            <i class="fa-solid fa-arrow-{{ $patientsDelta >= 0 ? 'up' : 'down' }}"></i>
+                                            {{ abs($patientsDelta) }}%
+                                        </span>
+                                    @else
+                                        <span>No data last month</span>
+                                    @endif
+                                </div>
                             </div>
 
-                            <div class="stat-footer">
-                                @if (!is_null($patientsDelta))
-                                    <span class="{{ $patientsDelta >= 0 ? 'text-green-600' : 'text-red-600' }}">
-                                        <i class="fa-solid fa-arrow-{{ $patientsDelta >= 0 ? 'up' : 'down' }}"></i>
-                                        {{ abs($patientsDelta) }}%
-                                    </span>
-                                @else
-                                    <span>No data last month</span>
-                                @endif
-                            </div>
-                        </div>
-
-                        <div class="stat-icon-wrapper">
-                            <i class="fa-solid fa-users"></i>
-                        </div>
-
-                        <span class="stat-card-link-indicator" aria-hidden="true">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </span>
-                    </a>
-
-                    <a href="{{ route('dentist.dentist.appointments') }}" class="stat-card s-amber stat-card-link">
-
-                        <div class="stat-card-info">
-                            <div class="stat-label">Appointments Today</div>
-
-                            <div class="stat-num">
-                                {{ $appointmentsToday }}
+                            <div class="stat-icon-wrapper">
+                                <i class="fa-solid fa-users"></i>
                             </div>
 
-                            <div class="stat-footer">
-                                @if ($appointmentsDelta > 0)
-                                    <span class="text-green-600">
-                                        <i class="fa-solid fa-arrow-up"></i>
-                                        {{ $appointmentsDelta }} more
-                                    </span>
-                                @elseif ($appointmentsDelta < 0)
-                                    <span class="text-red-600">
-                                        <i class="fa-solid fa-arrow-down"></i>
-                                        {{ abs($appointmentsDelta) }} fewer
-                                    </span>
-                                @else
-                                    <span>Same as yesterday</span>
-                                @endif
-                            </div>
-                        </div>
+                            <span class="stat-card-link-indicator" aria-hidden="true">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </span>
+                        </a>
 
-                        <div class="stat-icon-wrapper">
-                            <i class="fa-solid fa-calendar-check"></i>
-                        </div>
+                        <a href="{{ route('dentist.dentist.appointments') }}" class="stat-card s-amber stat-card-link">
 
-                        <span class="stat-card-link-indicator" aria-hidden="true">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </span>
-                    </a>
+                            <div class="stat-card-info">
+                                <div class="stat-label">Appointments Today</div>
 
-                    <button type="button" class="stat-card s-red stat-card-link text-left w-full"
-                        data-open-modal="cancellationBreakdownModal" aria-haspopup="dialog"
-                        aria-controls="cancellationBreakdownModal" aria-label="View cancellation and no-show breakdown">
-                        <div class="stat-card-info">
-                            <div class="stat-label">
-                                Cancellation Rate
+                                <div class="stat-num">
+                                    {{ $appointmentsToday }}
+                                </div>
+
+                                <div class="stat-footer">
+                                    @if ($appointmentsDelta > 0)
+                                        <span class="text-green-600">
+                                            <i class="fa-solid fa-arrow-up"></i>
+                                            {{ $appointmentsDelta }} more
+                                        </span>
+                                    @elseif ($appointmentsDelta < 0)
+                                        <span class="text-red-600">
+                                            <i class="fa-solid fa-arrow-down"></i>
+                                            {{ abs($appointmentsDelta) }} fewer
+                                        </span>
+                                    @else
+                                        <span>Same as yesterday</span>
+                                    @endif
+                                </div>
                             </div>
 
-                            <div class="stat-num">
-                                <span
-                                    data-cancellation-card-rate>{{ $cancellationBreakdown['available'] ?? false ? $cancellationRate . '%' : 'Unavailable' }}</span>
+                            <div class="stat-icon-wrapper">
+                                <i class="fa-solid fa-calendar-check"></i>
                             </div>
 
-                            <div class="stat-footer">
-                                <span
-                                    data-cancellation-card-period>{{ $cancellationBreakdown['period'] ?? 'Current month' }}</span>
-                                &middot; View breakdown
+                            <span class="stat-card-link-indicator" aria-hidden="true">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </span>
+                        </a>
+
+                        <button type="button" class="stat-card s-red stat-card-link text-left w-full"
+                            data-open-modal="cancellationBreakdownModal" aria-haspopup="dialog"
+                            aria-controls="cancellationBreakdownModal"
+                            aria-label="View cancellation and no-show breakdown">
+                            <div class="stat-card-info">
+                                <div class="stat-label">
+                                    Cancellation Rate
+                                </div>
+
+                                <div class="stat-num">
+                                    <span
+                                        data-cancellation-card-rate>{{ $cancellationBreakdown['available'] ?? false ? $cancellationRate . '%' : 'Unavailable' }}</span>
+                                </div>
+
+                                <div class="stat-footer">
+                                    <span
+                                        data-cancellation-card-period>{{ $cancellationBreakdown['period'] ?? 'Current month' }}</span>
+                                    &middot; View breakdown
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="stat-icon-wrapper">
-                            <i class="fa-solid fa-calendar-xmark"></i>
-                        </div>
-                        <span class="stat-card-link-indicator" aria-hidden="true">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </span>
-                    </button>
+                            <div class="stat-icon-wrapper">
+                                <i class="fa-solid fa-calendar-xmark"></i>
+                            </div>
+                            <span class="stat-card-link-indicator" aria-hidden="true">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </span>
+                        </button>
 
-                    <a href="{{ route('dentist.dentist.inventory') }}" class="stat-card s-amber stat-card-link">
-                        <div class="stat-card-info">
-                            <div class="stat-label">
-                                Low Stock Items
+                        <a href="{{ route('dentist.dentist.inventory') }}" class="stat-card s-amber stat-card-link">
+                            <div class="stat-card-info">
+                                <div class="stat-label">
+                                    Low Stock Items
+                                </div>
+
+                                <div class="stat-num">
+                                    {{ $lowStockItems }}
+                                </div>
+
+                                <div class="stat-footer">
+                                    @if ($lowStockItems > 0)
+                                        <span class="text-red-600">
+                                            <i class="fa-solid fa-circle-exclamation"></i>
+                                            Requires reorder
+                                        </span>
+                                    @else
+                                        <span class="text-green-600">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            All stocked up
+                                        </span>
+                                    @endif
+                                </div>
                             </div>
 
-                            <div class="stat-num">
-                                {{ $lowStockItems }}
+                            <div class="stat-icon-wrapper">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
                             </div>
 
-                            <div class="stat-footer">
-                                @if ($lowStockItems > 0)
-                                    <span class="text-red-600">
-                                        <i class="fa-solid fa-circle-exclamation"></i>
-                                        Requires reorder
-                                    </span>
-                                @else
-                                    <span class="text-green-600">
-                                        <i class="fa-solid fa-circle-check"></i>
-                                        All stocked up
-                                    </span>
-                                @endif
-                            </div>
-                        </div>
-
-                        <div class="stat-icon-wrapper">
-                            <i class="fa-solid fa-triangle-exclamation"></i>
-                        </div>
-
-                        <span class="stat-card-link-indicator" aria-hidden="true">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </span>
-                    </a>
-                </div>
-
-                <div class="card mb-6">
-                    <div class="card-header">
-                        <div class="card-header-left">
-                            <div>
-                                <h3 class="card-title">Monthly Clinic Overview</h3>
-                                <p class="card-subtitle">
-                                    Comparison of patient and treatment activity
-                                </p>
-                            </div>
-                        </div>
-
-                        <span class="metric-chip">Current month</span>
+                            <span class="stat-card-link-indicator" aria-hidden="true">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </span>
+                        </a>
                     </div>
 
-                    <div class="card-body">
-                        <div class="relative h-[300px]">
-                            <canvas id="clinicOverviewChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="analytics-main-grid">
-                    @php
-                        $cleanPeriods = collect($periodOptions)
-                            ->unique()
-                            ->sortByDesc(function ($date) {
-                                return \Carbon\Carbon::parse($date);
-                            });
-                    @endphp
-
-                    <div class="card lg:col-span-1">
+                    <div class="card mb-6">
                         <div class="card-header">
                             <div class="card-header-left">
                                 <div>
-                                    <h3 class="card-title">GAD Report</h3>
+                                    <h3 class="card-title">Monthly Clinic Overview</h3>
                                     <p class="card-subtitle">
-                                        Gender-disaggregated clinic records
+                                        Comparison of patient and treatment activity
                                     </p>
                                 </div>
                             </div>
 
-                            <div class="card-header-right">
-                                <select id="gadPeriodSelect" class="js-custom-select" data-placeholder="Select period">
-                                    @foreach ($cleanPeriods as $opt)
-                                        <option value="{{ $opt }}">
-                                            {{ $opt }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
+                            <span class="metric-chip">Current month</span>
                         </div>
+
                         <div class="card-body">
-                            <div class="report-chart-legend"></div>
-                            <div id="gadChartWrap" class="relative flex-1 min-h-[260px]">
-                                <canvas id="gadChart"></canvas>
-                                <div id="gadEmptyState" class="empty-state-host absolute inset-0 pointer-events-none">
-                                </div>
-                                <div id="gadLoadingState"
-                                    class="chart-loading hidden absolute inset-0 pointer-events-none">
-                                    <i class="fa-solid fa-spinner"></i>
-                                </div>
+                            <div class="relative h-[300px]">
+                                <canvas id="clinicOverviewChart"></canvas>
                             </div>
                         </div>
                     </div>
 
-                    <div class="card lg:col-span-1">
-                        <div class="card-header">
-                            <div class="card-header-left">
-                                <div>
-                                    <h3 class="card-title">Weekly Cases</h3>
-                                    <p class="card-subtitle">
-                                        Weekly treatment and appointment activity
-                                    </p>
+                    <div class="analytics-main-grid">
+                        @php
+                            $cleanPeriods = collect($periodOptions)
+                                ->unique()
+                                ->sortByDesc(function ($date) {
+                                    return \Carbon\Carbon::parse($date);
+                                });
+                        @endphp
+
+                        <div class="card lg:col-span-1">
+                            <div class="card-header">
+                                <div class="card-header-left">
+                                    <div>
+                                        <h3 class="card-title">GAD Report</h3>
+                                        <p class="card-subtitle">
+                                            Gender-disaggregated clinic records
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="card-header-right">
+                                    <select id="gadPeriodSelect" class="js-custom-select"
+                                        data-placeholder="Select period">
+                                        @foreach ($cleanPeriods as $opt)
+                                            <option value="{{ $opt }}">
+                                                {{ $opt }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="report-chart-legend"></div>
+                                <div id="gadChartWrap" class="relative flex-1 min-h-[260px]">
+                                    <canvas id="gadChart"></canvas>
+                                    <div id="gadEmptyState" class="empty-state-host absolute inset-0 pointer-events-none">
+                                    </div>
+                                    <div id="gadLoadingState"
+                                        class="chart-loading hidden absolute inset-0 pointer-events-none">
+                                        <i class="fa-solid fa-spinner"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card lg:col-span-1">
+                            <div class="card-header">
+                                <div class="card-header-left">
+                                    <div>
+                                        <h3 class="card-title">Weekly Cases</h3>
+                                        <p class="card-subtitle">
+                                            Weekly treatment and appointment activity
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="card-header-right">
+                                    <x-select id="weeklyPeriodSelect" data-placeholder="Select period">
+                                        @foreach ($cleanPeriods as $opt)
+                                            <option value="{{ $opt }}">
+                                                {{ $opt }}
+                                            </option>
+                                        @endforeach
+                                    </x-select>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div id="weeklyChartWrap" class="relative flex-1 min-h-[260px]">
+                                    <canvas id="weeklyDentalCasesChart"></canvas>
+                                    <div id="weeklyEmptyState"
+                                        class="empty-state-host absolute inset-0 pointer-events-none">
+                                    </div>
+
+                                    <div id="weeklyLoadingState"
+                                        class="chart-loading hidden absolute inset-0 pointer-events-none">
+                                        <i class="fa-solid fa-spinner"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-header-left">
+                                    <div>
+                                        <h3 class="card-title">
+                                            Returning vs New Patients
+                                        </h3>
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="card-header-right">
-                                <x-select id="weeklyPeriodSelect" data-placeholder="Select period">
-                                    @foreach ($cleanPeriods as $opt)
-                                        <option value="{{ $opt }}">
-                                            {{ $opt }}
-                                        </option>
-                                    @endforeach
-                                </x-select>
+                            <div class="card-body">
+                                <div class="relative h-[280px]">
+                                    @if (($returningPatients ?? 0) > 0 || ($newPatients ?? 0) > 0)
+                                        <canvas id="patientSegmentChart"></canvas>
+                                    @else
+                                        <div id="patientSegmentEmptyState" class="empty-state-host"></div>
+                                    @endif
+                                </div>
                             </div>
                         </div>
-                        <div class="card-body">
-                            <div id="weeklyChartWrap" class="relative flex-1 min-h-[260px]">
-                                <canvas id="weeklyDentalCasesChart"></canvas>
-                                <div id="weeklyEmptyState" class="empty-state-host absolute inset-0 pointer-events-none">
-                                </div>
 
-                                <div id="weeklyLoadingState"
-                                    class="chart-loading hidden absolute inset-0 pointer-events-none">
-                                    <i class="fa-solid fa-spinner"></i>
-                                </div>
-                            </div>
-                        </div>
                     </div>
-
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-header-left">
-                                <div>
-                                    <h3 class="card-title">
-                                        Returning vs New Patients
-                                    </h3>
+                    <div class="analytics-secondary-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-header-left">
+                                    <div>
+                                        <h3 class="card-title">
+                                            Top Dental Services
+                                        </h3>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
 
-                        <div class="card-body">
-                            <div class="relative h-[280px]">
-                                @if (($returningPatients ?? 0) > 0 || ($newPatients ?? 0) > 0)
-                                    <canvas id="patientSegmentChart"></canvas>
-                                @else
-                                    <div id="patientSegmentEmptyState" class="empty-state-host"></div>
-                                @endif
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-                <div class="analytics-secondary-grid">
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-header-left">
-                                <div>
-                                    <h3 class="card-title">
-                                        Top Dental Services
-                                    </h3>
+                                <div class="card-header-right">
+                                    <span class="metric-chip">
+                                        Top this month
+                                    </span>
                                 </div>
                             </div>
 
-                            <div class="card-header-right">
-                                <span class="metric-chip">
-                                    Top this month
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="card-body">
-                            @if ($topServices->count() > 0)
-                                <div class="service-list">
-                                    @foreach ($topServices->take(5)->values() as $index => $service)
-                                        <div class="service-row">
-                                            <div class="service-meta">
-                                                <div class="service-rank">{{ $index + 1 }}</div>
-                                                <div class="service-name">
-                                                    {{ $service->name ?? ($service['name'] ?? 'Service') }}
+                            <div class="card-body">
+                                @if ($topServices->count() > 0)
+                                    <div class="service-list">
+                                        @foreach ($topServices->take(5)->values() as $index => $service)
+                                            <div class="service-row">
+                                                <div class="service-meta">
+                                                    <div class="service-rank">{{ $index + 1 }}</div>
+                                                    <div class="service-name">
+                                                        {{ $service->name ?? ($service['name'] ?? 'Service') }}
+                                                    </div>
+                                                </div>
+                                                <div class="service-count">
+                                                    {{ $service->total ?? ($service['total'] ?? 0) }} cases
                                                 </div>
                                             </div>
-                                            <div class="service-count">
-                                                {{ $service->total ?? ($service['total'] ?? 0) }} cases
-                                            </div>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            @else
-                                <div id="topServicesEmptyState" class="empty-state-host"></div>
-                            @endif
+                                        @endforeach
+                                    </div>
+                                @else
+                                    <div id="topServicesEmptyState" class="empty-state-host"></div>
+                                @endif
+                            </div>
                         </div>
-                    </div>
 
                 @endif
 
@@ -1010,222 +1026,219 @@
                             </a>
                         </div>
                     </section>
+        </div>
+
+        <section class="card mb-8">
+            <div class="card-header">
+                <div class="card-header-left">
+                    <div>
+                        <h2 class="card-title">Printable Forms</h2>
+                        <p class="card-subtitle">
+                            Clinic forms and certificates available for printing
+                        </p>
+                    </div>
                 </div>
 
-                <section class="card mb-8">
-                    <div class="card-header">
-                        <div class="card-header-left">
-                            <div>
-                                <h2 class="card-title">Printable Forms</h2>
-                                <p class="card-subtitle">
-                                    Clinic forms and certificates available for printing
-                                </p>
+                <span class="metric-chip">
+                    {{ $documentTemplates->count() }}
+                    active {{ Str::plural('template', $documentTemplates->count()) }}
+                </span>
+            </div>
+
+            <div class="card-body">
+                @if ($documentTemplates->count())
+
+                    <div id="printableFormsCarousel" class="printable-forms-carousel" data-printable-carousel>
+                        <div class="printable-carousel-toolbar" data-printable-toolbar>
+                            <button type="button" class="card-arrow-btn printable-carousel-btn" data-printable-prev
+                                aria-label="Previous printable forms" data-tooltip="Previous forms">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+
+                            <span class="printable-carousel-counter" data-printable-counter>
+                                1 / 1
+                            </span>
+
+                            <button type="button" class="card-arrow-btn printable-carousel-btn" data-printable-next
+                                aria-label="Next printable forms" data-tooltip="Next forms">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+
+                        <div class="printable-template-grid" data-printable-grid>
+                            @foreach ($documentTemplates as $template)
+                                <article class="printable-template-item" data-printable-item>
+                                    <div class="printable-template-main">
+                                        <div class="printable-template-copy">
+                                            <h3 class="printable-template-title">
+                                                {{ $template->name }}
+                                            </h3>
+
+                                            <p class="printable-template-code">
+                                                {{ $template->code ?: 'Template Code N/A' }}
+                                            </p>
+
+                                            <div class="printable-template-meta">
+                                                <span class="status-pill s-active">
+                                                    {{ Str::headline($template->document_type) }}
+                                                </span>
+
+                                                <span class="status-pill s-neutral">
+                                                    {{ $template->category ?: 'General' }}
+                                                </span>
+
+                                                <span class="status-pill s-ongoing">
+                                                    {{ $template->paper_size ?: 'A4' }}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    @if ($canCreateReportFiles)
+                                        <x-button :href="route('dentist.dentist.report.templates.print', $template->id)" variant="primary" size="sm" target="_blank"
+                                            rel="noopener" aria-label="Print {{ $template->name }}">
+                                            <span class="printable-print-label">
+                                                Print
+                                            </span>
+                                        </x-button>
+                                    @endif
+                                </article>
+                            @endforeach
+                        </div>
+                    </div>
+                @else
+                    <div id="printableFormsEmptyState" class="empty-state-host"></div>
+                @endif
+            </div>
+        </section>
+        @endif
+
+        @if ($canViewReports)
+            <div class="card mb-8">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <div>
+                            <h3 class="card-title">
+                                Inventory Analytics
+                            </h3>
+
+                            <p class="card-subtitle">
+                                Current medicine and dental supply stock overview
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="card-header-right">
+                        <x-button :href="route('dentist.dentist.inventory')" variant="secondary" size="sm">
+                            Manage Inventory
+                        </x-button>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="report-inventory-grid grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                        <div class="inventory-chart-panel">
+                            <div class="report-panel-heading">
+                                <div>
+                                    <h3 class="card-title">
+                                        Medicine Stock
+                                    </h3>
+                                </div>
+                            </div>
+
+                            <div class="report-inventory-content">
+                                @if ($medicineItems->count() > 0)
+                                    <canvas id="medicinePieChart"></canvas>
+                                @else
+                                    <div id="medicineInventoryEmptyState" class="empty-state-host"></div>
+                                @endif
                             </div>
                         </div>
 
-                        <span class="metric-chip">
-                            {{ $documentTemplates->count() }}
-                            active {{ Str::plural('template', $documentTemplates->count()) }}
-                        </span>
-                    </div>
-
-                    <div class="card-body">
-                        @if ($documentTemplates->count())
-
-                            <div id="printableFormsCarousel" class="printable-forms-carousel" data-printable-carousel>
-                                <div class="printable-carousel-toolbar" data-printable-toolbar>
-                                    <button type="button" class="card-arrow-btn printable-carousel-btn"
-                                        data-printable-prev aria-label="Previous printable forms"
-                                        data-tooltip="Previous forms">
-                                        <i class="fa-solid fa-chevron-left"></i>
-                                    </button>
-
-                                    <span class="printable-carousel-counter" data-printable-counter>
-                                        1 / 1
-                                    </span>
-
-                                    <button type="button" class="card-arrow-btn printable-carousel-btn"
-                                        data-printable-next aria-label="Next printable forms" data-tooltip="Next forms">
-                                        <i class="fa-solid fa-chevron-right"></i>
-                                    </button>
+                        <div class="report-inventory-panel">
+                            <div class="report-panel-heading">
+                                <div>
+                                    <h3 class="card-title">
+                                        Medical Supplies
+                                    </h3>
                                 </div>
+                            </div>
 
-                                <div class="printable-template-grid" data-printable-grid>
-                                    @foreach ($documentTemplates as $template)
-                                        <article class="printable-template-item" data-printable-item>
-                                            <div class="printable-template-main">
-                                                <div class="printable-template-copy">
-                                                    <h3 class="printable-template-title">
-                                                        {{ $template->name }}
-                                                    </h3>
+                            <div class="report-inventory-content">
+                                @if ($suppliesItems->count() > 0)
+                                    <canvas id="suppliesPieChart"></canvas>
+                                @else
+                                    <div id="medicalSuppliesEmptyState" class="empty-state-host"></div>
+                                @endif
+                            </div>
+                        </div>
 
-                                                    <p class="printable-template-code">
-                                                        {{ $template->code ?: 'Template Code N/A' }}
-                                                    </p>
+                        <div class="low-stock-alert-card">
+                            <div class="report-panel-heading">
+                                <div>
+                                    <h3 class="card-title">
+                                        Low Stock Alerts
+                                    </h3>
+                                </div>
+                            </div>
 
-                                                    <div class="printable-template-meta">
-                                                        <span class="status-pill s-active">
-                                                            {{ Str::headline($template->document_type) }}
-                                                        </span>
+                            @if ($lowStockMedicine->count() > 0 || $lowStockSupplies->count() > 0)
+                                <div class="overflow-y-auto max-h-[190px] pr-2 scroll-smooth">
 
-                                                        <span class="status-pill s-neutral">
-                                                            {{ $template->category ?: 'General' }}
-                                                        </span>
-
-                                                        <span class="status-pill s-ongoing">
-                                                            {{ $template->paper_size ?: 'A4' }}
-                                                        </span>
+                                    @if ($lowStockMedicine->count() > 0)
+                                        @foreach ($lowStockMedicine as $item)
+                                            @php
+                                                $remaining = $item->qty - $item->used;
+                                                $pct = $item->qty > 0 ? round(($remaining / $item->qty) * 100) : 0;
+                                            $barClass = $pct <= 15 ? 'bg-red-500' : 'bg-orange-400'; @endphp <div class="stock-row">
+                                                <div class="stock-name">
+                                                    <span class="truncate pr-2">{{ $item->name }}</span>
+                                                    <span
+                                                        class="text-red-600 font-bold text-[10px] whitespace-nowrap">{{ $remaining }}
+                                                        left</span>
+                                                </div>
+                                                <div class="stock-bar-bg">
+                                                    <div class="stock-bar-fill {{ $barClass }}"
+                                                        data-ui-style="width:{{ $pct }}%">
                                                     </div>
                                                 </div>
                                             </div>
-
-                                            @if ($canCreateReportFiles)
-                                                <x-button :href="route('dentist.dentist.report.templates.print', $template->id)" variant="primary" size="sm"
-                                                    icon="fa-solid fa-print" target="_blank" rel="noopener"
-                                                    aria-label="Print {{ $template->name }}">
-                                                    <span class="printable-print-label">
-                                                        Print
-                                                    </span>
-                                                </x-button>
-                                            @endif
-                                        </article>
-                                    @endforeach
-                                </div>
-                            </div>
-                        @else
-                            <div id="printableFormsEmptyState" class="empty-state-host"></div>
-                        @endif
-                    </div>
-                </section>
-                @endif
-
-                @if ($canViewReports)
-                <div class="card mb-8">
-                    <div class="card-header">
-                        <div class="card-header-left">
-                            <div>
-                                <h3 class="card-title">
-                                    Inventory Analytics
-                                </h3>
-
-                                <p class="card-subtitle">
-                                    Current medicine and dental supply stock overview
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="card-header-right">
-                            <x-button :href="route('dentist.dentist.inventory')" variant="secondary" size="sm"
-                                icon="fa-solid fa-boxes-stacked">
-                                Manage Inventory
-                            </x-button>
-                        </div>
-                    </div>
-
-                    <div class="card-body">
-                        <div class="report-inventory-grid grid grid-cols-1 md:grid-cols-3 gap-8">
-
-                            <div class="inventory-chart-panel">
-                                <div class="report-panel-heading">
-                                    <div>
-                                        <h3 class="card-title">
-                                            Medicine Stock
-                                        </h3>
-                                    </div>
-                                </div>
-
-                                <div class="report-inventory-content">
-                                    @if ($medicineItems->count() > 0)
-                                        <canvas id="medicinePieChart"></canvas>
-                                    @else
-                                        <div id="medicineInventoryEmptyState" class="empty-state-host"></div>
+                                        @endforeach
                                     @endif
-                                </div>
-                            </div>
 
-                            <div class="report-inventory-panel">
-                                <div class="report-panel-heading">
-                                    <div>
-                                        <h3 class="card-title">
-                                            Medical Supplies
-                                        </h3>
-                                    </div>
-                                </div>
-
-                                <div class="report-inventory-content">
-                                    @if ($suppliesItems->count() > 0)
-                                        <canvas id="suppliesPieChart"></canvas>
-                                    @else
-                                        <div id="medicalSuppliesEmptyState" class="empty-state-host"></div>
-                                    @endif
-                                </div>
-                            </div>
-
-                            <div class="low-stock-alert-card">
-                                <div class="report-panel-heading">
-                                    <div>
-                                        <h3 class="card-title">
-                                            Low Stock Alerts
-                                        </h3>
-                                    </div>
-                                </div>
-
-                                @if ($lowStockMedicine->count() > 0 || $lowStockSupplies->count() > 0)
-                                    <div class="overflow-y-auto max-h-[190px] pr-2 scroll-smooth">
-
-                                        @if ($lowStockMedicine->count() > 0)
-                                            @foreach ($lowStockMedicine as $item)
-                                                @php
-                                                    $remaining = $item->qty - $item->used;
-                                                    $pct = $item->qty > 0 ? round(($remaining / $item->qty) * 100) : 0;
-                                                $barClass = $pct <= 15 ? 'bg-red-500' : 'bg-orange-400'; @endphp <div class="stock-row">
-                                                    <div class="stock-name">
-                                                        <span class="truncate pr-2">{{ $item->name }}</span>
-                                                        <span
-                                                            class="text-red-600 font-bold text-[10px] whitespace-nowrap">{{ $remaining }}
-                                                            left</span>
-                                                    </div>
-                                                    <div class="stock-bar-bg">
-                                                        <div class="stock-bar-fill {{ $barClass }}"
-                                                            data-ui-style="width:{{ $pct }}%">
-                                                        </div>
+                                    @if ($lowStockSupplies->count() > 0)
+                                        @foreach ($lowStockSupplies as $item)
+                                            @php
+                                                $remaining = $item->qty - $item->used;
+                                                $pct = $item->qty > 0 ? round(($remaining / $item->qty) * 100) : 0;
+                                            $barClass = $pct <= 15 ? 'bg-red-500' : 'bg-orange-400'; @endphp <div class="stock-row">
+                                                <div class="stock-name">
+                                                    <span class="truncate pr-2">{{ $item->name }}</span>
+                                                    <span
+                                                        class="text-red-600 font-bold text-[10px] whitespace-nowrap">{{ $remaining }}
+                                                        left</span>
+                                                </div>
+                                                <div class="stock-bar-bg">
+                                                    <div class="stock-bar-fill {{ $barClass }}"
+                                                        data-ui-style="width:{{ $pct }}%">
                                                     </div>
                                                 </div>
-                                            @endforeach
-                                        @endif
+                                        @endforeach
+                                    @endif
+                                </div>
+                        </div>
+                    @else
+                        @php
+                            $hasAnyInventoryData = $medicineItems->count() > 0 || $suppliesItems->count() > 0;
+                        @endphp
 
-                                        @if ($lowStockSupplies->count() > 0)
-                                            @foreach ($lowStockSupplies as $item)
-                                                @php
-                                                    $remaining = $item->qty - $item->used;
-                                                    $pct = $item->qty > 0 ? round(($remaining / $item->qty) * 100) : 0;
-                                                $barClass = $pct <= 15 ? 'bg-red-500' : 'bg-orange-400'; @endphp <div class="stock-row">
-                                                    <div class="stock-name">
-                                                        <span class="truncate pr-2">{{ $item->name }}</span>
-                                                        <span
-                                                            class="text-red-600 font-bold text-[10px] whitespace-nowrap">{{ $remaining }}
-                                                            left</span>
-                                                    </div>
-                                                    <div class="stock-bar-bg">
-                                                        <div class="stock-bar-fill {{ $barClass }}"
-                                                            data-ui-style="width:{{ $pct }}%">
-                                                        </div>
-                                                    </div>
-                                            @endforeach
-                                        @endif
-                                    </div>
-                            </div>
+                        @if ($hasAnyInventoryData)
+                            <div id="inventoryHealthyState" class="empty-state-host"></div>
                         @else
-                            @php
-                                $hasAnyInventoryData = $medicineItems->count() > 0 || $suppliesItems->count() > 0;
-                            @endphp
-
-                            @if ($hasAnyInventoryData)
-                                <div id="inventoryHealthyState" class="empty-state-host"></div>
-                            @else
-                                <div id="inventoryRecordsEmptyState" class="empty-state-host"></div>
-                            @endif
-            @endif
+                            <div id="inventoryRecordsEmptyState" class="empty-state-host"></div>
+                        @endif
+        @endif
         </div>
 
         @endif
@@ -1244,7 +1257,6 @@
             <div class="ui-modal-card modal-lg">
                 <header class="modal-hd">
                     <div class="modal-heading">
-                        <div class="modal-icon" aria-hidden="true"><i class="fa-solid fa-calendar-xmark"></i></div>
                         <div class="modal-copy">
                             <h2 id="cancellationBreakdownTitle" class="modal-title" tabindex="-1"
                                 data-modal-initial-focus>Cancellation Breakdown</h2>
@@ -1334,9 +1346,6 @@
                     novalidate>
                     <div class="modal-hd">
                         <div class="modal-heading">
-                            <span class="modal-icon">
-                                <i class="fa-solid fa-file-circle-plus"></i>
-                            </span>
 
                             <div class="modal-copy">
                                 <h2 id="createReportTitle" class="modal-title">
@@ -1358,7 +1367,7 @@
                     <div class="modal-bd">
                         <div class="modal-form-grid">
                             <div class="modal-error-banner hidden" id="formErrorBanner">
-                                <i class="fa-solid fa-triangle-exclamation"></i>
+
                                 <span>
                                     Please complete all required fields before downloading.
                                 </span>
@@ -1456,7 +1465,7 @@
                                                     data-required-message="Please select a start date."
                                                     data-validation-rule="notFutureDate" readonly required>
 
-                                                <i class="fa-regular fa-calendar fp-date-icon" aria-hidden="true"></i>
+
                                             </div>
 
                                             <div id="dateFromErr" class="global-field-error" data-error-for="dateFrom"
@@ -1478,7 +1487,7 @@
                                                     data-required-message="Please select an end date."
                                                     data-validation-rule="notFutureDate" readonly>
 
-                                                <i class="fa-regular fa-calendar fp-date-icon" aria-hidden="true"></i>
+
                                             </div>
 
                                             <div id="dateToErr" class="global-field-error" data-error-for="dateTo"
@@ -1543,9 +1552,6 @@
 
                 <div class="modal-hd">
                     <div class="modal-heading">
-                        <span class="modal-icon">
-                            <i class="fa-solid fa-circle-check"></i>
-                        </span>
 
                         <div class="modal-copy">
                             <h2 id="downloadCompleteTitle" class="modal-title">
@@ -1566,7 +1572,7 @@
 
                 <div class="modal-bd">
                     <div class="global-confirm-alert">
-                        <i class="fa-solid fa-file-circle-check"></i>
+
 
                         <div>
                             <p>Your report is ready.</p>
@@ -1578,7 +1584,7 @@
                 </div>
 
                 <div class="modal-ft">
-                    <x-button id="downloadCompleteDoneBtn" type="button" variant="success" icon="fa-solid fa-check"
+                    <x-button id="downloadCompleteDoneBtn" type="button" variant="success"
                         data-ui-click="action-927eb715f561">
                         Done
                     </x-button>
@@ -2190,8 +2196,6 @@
                 );
             });
         </script>
-
-
     @endif
 
     @if ($isDentistView)
@@ -3135,7 +3139,7 @@
                 class="ui-btn ui-btn-primary ui-btn-sm"
                 data-ui-click="action-4e1de46b4c89" data-ui-click-arg-0="{{ route('dentist.dentist.inventory') }}"
             >
-                <i class="fa-solid fa-plus"></i>
+                
                 Add Item
             </button>
         `
@@ -3170,7 +3174,7 @@
                 class="ui-btn ui-btn-primary ui-btn-sm"
                 data-ui-click="action-4e1de46b4c89" data-ui-click-arg-0="{{ route('dentist.dentist.inventory') }}"
             >
-                <i class="fa-solid fa-plus"></i>
+                
                 Add Medicine
             </button>
         `
@@ -3198,7 +3202,7 @@
                 class="ui-btn ui-btn-primary ui-btn-sm"
                 data-ui-click="action-4e1de46b4c89" data-ui-click-arg-0="{{ route('dentist.dentist.inventory') }}"
             >
-                <i class="fa-solid fa-plus"></i>
+                
                 Add Supply
             </button>
         `
@@ -3659,7 +3663,7 @@
                         !window.MonthlyDentalReportForm?.ready()) {
                         showReportBanner(
                             'Load and review the monthly counts for the selected dates before downloading.'
-                            );
+                        );
                         return;
                     }
                     const validation =

@@ -98,15 +98,6 @@
     color: var(--crimson-1);
 }
 
-.global-accordion:not([open]) .global-accordion-chevron,
-.global-accordion.is-closing .global-accordion-chevron {
-    transform: rotate(0deg);
-}
-
-.global-accordion[open]:not(.is-closing) .global-accordion-chevron {
-    transform: rotate(180deg);
-}
-
 .global-accordion-body {
     overflow: hidden;
     transform-origin: top;

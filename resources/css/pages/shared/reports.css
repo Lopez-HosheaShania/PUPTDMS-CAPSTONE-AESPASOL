@@ -1955,20 +1955,17 @@ hr.section-divider {
     }
 
     .printable-template-item>.ui-btn {
-        width: 36px;
-        min-width: 36px;
+        width: auto;
+        min-width: 0;
 
         height: 36px;
         min-height: 36px;
 
-        padding: 0;
+        padding: 0 .55rem;
 
         border-radius: 11px;
     }
 
-    .printable-print-label {
-        display: none;
-    }
 }
 
 .report-inventory-content {
@@ -2351,7 +2348,7 @@ hr.section-divider {
     gap: .4rem;
 }
 
-#createReportModal .monthly-report-counts > .modal-helper-text {
+#createReportModal .monthly-report-counts>.modal-helper-text {
     margin: 0;
     font-size: .74rem;
     font-style: normal;
@@ -2370,11 +2367,11 @@ hr.section-divider {
     min-width: 0;
 }
 
-#createReportModal [data-monthly-count-group] > .global-field-error {
+#createReportModal [data-monthly-count-group]>.global-field-error {
     white-space: normal;
 }
 
-#createReportModal [data-monthly-count-group] > .global-field-error.show {
+#createReportModal [data-monthly-count-group]>.global-field-error.show {
     margin-bottom: .625rem;
 }
 

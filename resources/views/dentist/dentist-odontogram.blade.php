@@ -180,8 +180,7 @@
 
                                 </div>
 
-                                <x-button type="button" id="cancelProcedureBtn" :variant="$savedVisitEditMode ? 'primary' : 'danger'"
-                                    icon="fa-solid fa-arrow-left">
+                                <x-button type="button" id="cancelProcedureBtn" :variant="$savedVisitEditMode ? 'primary' : 'danger'">
                                     Cancel Odontogram
                                 </x-button>
 
@@ -624,12 +623,11 @@
                         </div>
 
                         <div class="odontogram-target-scope" role="group" aria-label="Treatment target scope">
-                            <x-button type="button" id="wholeToothScopeBtn" variant="secondary"
-                                icon="fa-solid fa-tooth" aria-pressed="false">
+                            <x-button type="button" id="wholeToothScopeBtn" variant="secondary" aria-pressed="false">
                                 Whole Tooth
                             </x-button>
-                            <x-button type="button" id="toothSurfaceScopeBtn" variant="secondary"
-                                icon="fa-solid fa-border-all" class="active" aria-pressed="true">
+                            <x-button type="button" id="toothSurfaceScopeBtn" variant="secondary" class="active"
+                                aria-pressed="true">
                                 Tooth Surface
                             </x-button>
                         </div>
@@ -792,7 +790,7 @@
             </div>
 
             <x-slot:footer>
-                <x-button type="button" id="followUpSuccessBackBtn" variant="primary" icon="fa-solid fa-arrow-left">
+                <x-button type="button" id="followUpSuccessBackBtn" variant="primary">
                     Back to Appointments
                 </x-button>
             </x-slot:footer>
@@ -803,7 +801,6 @@
         subtitle="Remove the treatment currently assigned to this target." icon="fa-solid fa-triangle-exclamation"
         size="md" theme="danger" :show-close="false">
         <div class="global-confirm-alert">
-            <i class="fa-solid fa-eraser"></i>
 
             <div>
                 <strong>Reset selected treatment?</strong>
@@ -830,7 +827,6 @@
         : 'Unsaved changes in this procedure session may be lost.'"
         icon="fa-solid fa-circle-xmark" size="md" theme="danger" :show-close="false">
         <div class="global-confirm-alert">
-            <i class="fa-solid fa-triangle-exclamation"></i>
 
             <div>
                 <strong>
@@ -846,11 +842,11 @@
         </div>
 
         <x-slot:footer>
-            <x-button id="dismissCancelProcedureBtn" type="button" variant="secondary" icon="fa-solid fa-arrow-left">
+            <x-button id="dismissCancelProcedureBtn" type="button" variant="secondary">
                 {{ $savedVisitEditMode ? 'Continue Editing' : 'Continue Procedure' }}
             </x-button>
 
-            <x-button id="confirmCancelProcedureBtn" type="button" :variant="$savedVisitEditMode ? 'primary' : 'danger'" icon="fa-solid fa-ban">
+            <x-button id="confirmCancelProcedureBtn" type="button" :variant="$savedVisitEditMode ? 'primary' : 'danger'">
                 {{ $savedVisitEditMode ? 'Cancel Edit' : 'Cancel Procedure' }}
             </x-button>
         </x-slot:footer>
@@ -861,7 +857,6 @@
             subtitle="Document why this previously saved odontogram is being corrected." icon="fa-solid fa-pen-to-square"
             size="md" theme="warning" :show-close="false">
             <div class="global-confirm-alert">
-                <i class="fa-solid fa-triangle-exclamation"></i>
 
                 <div>
                     <strong>Correction will be recorded</strong>
@@ -917,8 +912,7 @@
                     Continue Editing
                 </x-button>
 
-                <x-button id="confirmCorrectionReasonBtn" type="button" variant="warning"
-                    icon="fa-solid fa-floppy-disk">
+                <x-button id="confirmCorrectionReasonBtn" type="button" variant="warning">
                     Save Correction
                 </x-button>
             </x-slot:footer>
@@ -929,9 +923,6 @@
         theme="success" :show-close="false">
         <x-slot:header>
             <div class="modal-heading">
-                <div class="modal-icon" aria-hidden="true">
-                    <i id="finishProcedureModalIcon" class="fa-solid fa-clipboard-check"></i>
-                </div>
 
                 <div class="modal-copy">
                     <h2 id="finishProcedureModalTitle" class="modal-title">
@@ -1986,9 +1977,8 @@
                 finishProcedureConfirmActions.classList.toggle('hidden', !confirmation);
                 finishProcedureResultActions.classList.toggle('hidden', confirmation);
 
-                const actionLabel = finishProcedureModalActionBtn?.querySelector('span');
-                if (actionLabel) {
-                    actionLabel.textContent = buttonText;
+                if (finishProcedureModalActionBtn) {
+                    finishProcedureModalActionBtn.textContent = buttonText;
                 }
 
                 openUiModal(finishProcedureModal);

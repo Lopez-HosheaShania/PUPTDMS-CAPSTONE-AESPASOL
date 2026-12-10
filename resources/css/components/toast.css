@@ -279,21 +279,6 @@
     color: currentColor;
 }
 
-.toast-item.success .toast-progress,
-.toast-item.toast-success .toast-progress {
-    background: linear-gradient(90deg, #15803D, #22C55E);
-}
-
-.toast-item.error .toast-progress,
-.toast-item.toast-error .toast-progress {
-    background: linear-gradient(90deg, #B91C1C, #EF4444);
-}
-
-.toast-item.warning .toast-progress,
-.toast-item.toast-warning .toast-progress {
-    background: linear-gradient(90deg, #92400E, #F59E0B);
-}
-
 .toast-item.success .toast-icon-wrap,
 .toast-item.toast-success .toast-icon-wrap {
     background: #BBF7D0;

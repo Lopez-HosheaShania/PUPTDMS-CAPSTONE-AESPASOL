@@ -2,9 +2,6 @@
     <div class="discard-modal-shell" role="dialog" aria-modal="true" aria-labelledby="globalDiscardTitle">
         <div class="discard-modal-header">
             <div class="discard-modal-title-wrap">
-                <div class="discard-modal-icon">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                </div>
 
                 <div>
                     <h3 id="globalDiscardTitle" class="discard-modal-title">Discard changes</h3>

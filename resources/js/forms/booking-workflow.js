@@ -290,30 +290,12 @@
             }
         }
 
-        function setNextButton({
-            label = 'Next',
-            icon = 'fa-chevron-right',
-            iconPosition = 'right',
-        } = {}) {
+        function setNextButton({ label = 'Next' } = {}) {
             if (!nextButton) {
                 return api;
             }
 
-            const iconHtml =
-                icon
-                    ? `<i class="fa-solid ${icon}"></i>`
-                    : '';
-
-            nextButton.innerHTML =
-                iconPosition === 'left'
-                    ? `
-                ${iconHtml}
-                <span>${label}</span>
-            `
-                    : `
-                <span>${label}</span>
-                ${iconHtml}
-            `;
+            nextButton.textContent = label;
 
             return api;
         }

@@ -6,18 +6,16 @@
 
 <div id="navBtns" class="booking-navigation">
 
-    <x-button id="prevBtn" type="button" variant="secondary" size="sm" icon="fa-solid fa-chevron-left">
+    <x-button id="prevBtn" type="button" variant="secondary" size="sm">
         Previous
     </x-button>
 
-    <x-button id="nextBtn" type="button" variant="primary" size="sm" icon="fa-solid fa-chevron-right"
-        icon-position="right">
+    <x-button id="nextBtn" type="button" variant="primary" size="sm">
         Next
     </x-button>
 
     @if ($showSubmit)
-        <x-button id="submitBtn" type="submit" variant="primary" size="sm" :icon="$submitIcon" icon-position="right"
-            class="hidden">
+        <x-button id="submitBtn" type="submit" variant="primary" size="sm" class="hidden">
             {{ $submitLabel }}
         </x-button>
     @endif

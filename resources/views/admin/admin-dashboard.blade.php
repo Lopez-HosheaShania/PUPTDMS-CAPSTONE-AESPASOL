@@ -53,7 +53,7 @@
                         </span>
                     </div>
                     <a href="{{ route('admin.academic_periods') }}" class="manage-btn">
-                        <i class="fa-solid fa-gear"></i> Manage
+                        Manage
                     </a>
                 </div>
 
@@ -381,7 +381,7 @@
                     <div class="card quick-actions-card">
                         <x-card-header title="Quick Actions" subtitle="Frequently used admin shortcuts"
                             icon="fa-solid fa-bolt" />
-                            
+
                         <div class="quick-actions-list">
                             <a href="{{ route('admin.reports') }}" class="quick-action quick-action-card">
                                 <span class="quick-action-icon">

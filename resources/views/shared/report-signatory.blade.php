@@ -43,7 +43,7 @@
 
             @if ($errors->reportSignatory->any())
                 <div role="alert" class="modal-error-banner">
-                    <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+
 
                     <ul>
                         @foreach ($errors->reportSignatory->all() as $error)
@@ -85,9 +85,7 @@
                     <input id="signatorySignature" name="signature" type="file" accept="image/png,image/jpeg"
                         @required(!$signatory) aria-describedby="signatureFileStatus signatureUploadError">
 
-                    <span class="report-signature-upload-icon" aria-hidden="true">
-                        <i class="fa-solid fa-arrow-up-from-bracket"></i>
-                    </span>
+
 
                     <div class="report-signature-upload-copy">
                         <strong>Upload your signature</strong>
@@ -105,7 +103,7 @@
 
                 <details data-report-signature-drawing>
                     <summary class="ui-btn ui-btn-secondary ui-btn-sm">
-                        <i class="fa-solid fa-pen" aria-hidden="true"></i>
+
                         Draw signature
                     </summary>
 
@@ -146,7 +144,7 @@
                 Cancel
             </x-button>
 
-            <x-button type="submit" variant="primary" icon="fa-solid fa-check">
+            <x-button type="submit" variant="primary">
                 <span data-signatory-save-label>
                     Save
                 </span>

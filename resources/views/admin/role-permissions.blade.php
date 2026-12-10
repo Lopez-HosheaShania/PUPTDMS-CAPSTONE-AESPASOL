@@ -37,7 +37,6 @@
                     <div class="page-banner-actions">
                         @if ($canCreateRoles)
                             <button type="button" class="ui-btn ui-btn-primary" data-ui-click="action-39518fccd42a">
-                                <i class="fa-solid fa-plus"></i>
                                 <span>New Role</span>
                             </button>
                         @endif
@@ -184,12 +183,12 @@
                                     @endif
 
                                     <x-button id="collapseBtn" type="button" variant="secondary" size="sm"
-                                        icon="fa-solid fa-angles-up" data-ui-click="action-b1ec55a9368e">
+                                        data-ui-click="action-b1ec55a9368e">
                                         Collapse All
                                     </x-button>
 
                                     <x-button id="resetDefaultsBtn" type="button" variant="warning" size="sm"
-                                        icon="fa-solid fa-rotate-left" data-ui-click="action-93a40e63c926">
+                                        data-ui-click="action-93a40e63c926">
                                         Reset Defaults
                                     </x-button>
 
@@ -396,8 +395,7 @@
                                         </x-button>
 
                                         <x-button id="save-btn-{{ $role->id }}" type="button" variant="primary"
-                                            icon="fa-solid fa-floppy-disk" class="btn-save-float"
-                                            data-ui-click="action-e15c3c78bc8e"
+                                            class="btn-save-float" data-ui-click="action-e15c3c78bc8e"
                                             data-ui-click-arg-0="{{ $role->id }}">
                                             Save
                                         </x-button>
@@ -457,9 +455,9 @@
 
                                 <div class="global-control-wrap">
                                     <input type="text" id="newRoleName" name="name" class="form-input-custom"
-                                        placeholder="e.g. Dental Intern" data-field-label="Role Name"
-                                        minlength="3" maxlength="50" pattern="[A-Za-z]+(?: [A-Za-z]+)*"
-                                        data-validation-rule="roleName" data-normalize-spaces="true" data-capitalize-words="true"
+                                        placeholder="e.g. Dental Intern" data-field-label="Role Name" minlength="3"
+                                        maxlength="50" pattern="[A-Za-z]+(?: [A-Za-z]+)*" data-validation-rule="roleName"
+                                        data-normalize-spaces="true" data-capitalize-words="true"
                                         data-pattern-message="Role Name may only contain letters and single spaces between words."
                                         data-required-message="Please enter a role name." required autocomplete="off">
                                 </div>
@@ -503,102 +501,47 @@
             helper="This role will be permanently removed." close-callback="action-6acb9f0eb412" />
     @endif
 
-    <div id="resetConfirmModal" class="ui-modal modal-theme-warning" aria-hidden="true">
-        <div class="ui-modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="resetConfirmTitle"
-            data-ui-click="action-22499e15f3ee">
+    <x-modal id="resetConfirmModal" title="Reset to Defaults?" subtitle="Restore the original role permissions."
+        icon="fa-solid fa-rotate-left" theme="warning" size="sm" title-id="resetConfirmTitle" :show-close="false"
+        :card-attributes="['data-ui-click' => 'action-22499e15f3ee']">
+        <div class="global-confirm-alert">
+            <div>
 
-            <div class="modal-hd">
+                <p>
+                    Reset permissions for
+                    <strong>
+                        Admin, Dentist, and Patient?
+                    </strong>
+                </p>
 
-                <div class="modal-heading">
+                <span>
+                    Custom permission changes will be lost.
+                    This action cannot be undone.
+                </span>
 
-                    <div class="modal-copy">
-
-                        <h3 id="resetConfirmTitle" class="modal-title">
-                            Reset to Defaults?
-                        </h3>
-
-                        <p class="modal-subtitle">
-                            Restore the original role permissions.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="modal-bd">
-
-                <div class="global-confirm-alert">
-                    <div>
-
-                        <p>
-                            Reset permissions for
-                            <strong>
-                                Admin, Dentist, and Patient?
-                            </strong>
-                        </p>
-
-                        <span>
-                            Custom permission changes will be lost.
-                            This action cannot be undone.
-                        </span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="modal-ft">
-                <x-button type="button" variant="secondary" data-ui-click="action-394b0354d213">
-                    Cancel
-                </x-button>
-
-                <x-button id="resetConfirmBtn" type="button" variant="warning" data-ui-click="action-3fbd142ad2bd">
-                    Reset
-                </x-button>
             </div>
 
         </div>
-    </div>
+        <x-slot:footer>
+            <x-button type="button" variant="secondary" data-ui-click="action-394b0354d213">
+                Cancel
+            </x-button>
 
-    <div id="vaOverlay" class="ui-modal modal-theme-primary" aria-hidden="true">
-        <div class="ui-modal-card modal-lg">
+            <x-button id="resetConfirmBtn" type="button" variant="warning" data-ui-click="action-3fbd142ad2bd">
+                Reset
+            </x-button>
+        </x-slot:footer>
+    </x-modal>
 
-            <div class="modal-hd">
-                <div class="modal-heading">
-
-                    <div class="modal-copy">
-                        <h3 class="modal-title">
-                            View As Role
-                        </h3>
-
-                        <p class="modal-subtitle">
-                            Preview the dashboard access assigned to each role.
-                        </p>
-                    </div>
-
-                </div>
-
-                <button type="button" class="modal-x" data-modal-close="vaOverlay"
-                    aria-label="Close role preview modal">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="modal-bd">
-                <div id="vaRoleList" class="modal-form-grid"></div>
-            </div>
-
-            <div class="modal-ft">
-                <x-button type="button" variant="secondary" data-modal-close="vaOverlay">
-                    Close
-                </x-button>
-            </div>
-
-        </div>
-    </div>
+    <x-modal id="vaOverlay" title="View As Role" subtitle="Preview the dashboard access assigned to each role."
+        icon="fa-solid fa-user-shield" theme="primary" size="lg" close-label="Close role preview modal">
+        <div id="vaRoleList" class="modal-form-grid"></div>
+        <x-slot:footer>
+            <x-button type="button" variant="secondary" data-modal-close="vaOverlay">
+                Close
+            </x-button>
+        </x-slot:footer>
+    </x-modal>
 @endsection
 
 @section('scripts')
@@ -1632,7 +1575,7 @@
                 })
                 .finally(() => {
                     btn.disabled = false;
-                    btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save';
+                    btn.innerHTML = 'Save';
                 });
         }
 
@@ -1933,7 +1876,6 @@
                                 }
                                 btn.disabled = false;
                                 btn.innerHTML = `
-                                <i class="fa-solid fa-plus"></i>
                                 <span>Create Role</span>
                             `;
                             });
@@ -1950,7 +1892,6 @@
                         btn.disabled = false;
 
                         btn.innerHTML = `
-        <i class="fa-solid fa-plus"></i>
         <span>Create Role</span>
     `;
                     });
@@ -2054,7 +1995,7 @@
                                 if (firstRole) selectRole(firstRole);
                             }
                             btn.disabled = false;
-                            btn.innerHTML = '<i class="fa-solid fa-trash-can"></i> Delete';
+                            btn.innerHTML = 'Delete';
                         });
                 })
                 .catch(err => {
@@ -2063,7 +2004,7 @@
                         showToast('Error', err.message, 'error');
                     }
                     btn.disabled = false;
-                    btn.innerHTML = '<i class="fa-solid fa-trash-can"></i> Delete';
+                    btn.innerHTML = 'Delete';
                 });
         });
 
@@ -2232,8 +2173,7 @@
                             }
                             confirmBtn.disabled = false;
                             confirmBtn.innerHTML = `
-    <i class="fa-solid fa-rotate-left"></i>
-    <span>Yes, Reset</span>
+    <span>Reset</span>
 `;
                         });
                 })
@@ -2244,7 +2184,6 @@
                     }
                     confirmBtn.disabled = false;
                     confirmBtn.innerHTML = `
-    <i class="fa-solid fa-rotate-left"></i>
     <span>Yes, Reset</span>
 `;
                 });
@@ -2587,11 +2526,6 @@
                         })
                         .join('');
 
-                    const roleIcon =
-                        roleSlug === 'dentist' ?
-                        'fa-user-doctor' :
-                        'fa-user';
-
                     list.insertAdjacentHTML(
                         'beforeend',
                         `
@@ -2617,18 +2551,6 @@
                         <div
                             class="modal-section-heading"
                         >
-                            <div
-                                class="modal-section-icon"
-                            >
-                                <i
-                                    class="
-                                        fa-solid
-                                        ${roleIcon}
-                                    "
-                                    aria-hidden="true"
-                                ></i>
-                            </div>
-
                             <div>
                                 <h4>
                                     ${escapeHtml(
@@ -2669,14 +2591,6 @@
                         data-va-preview
                         data-accordion-ignore
                     >
-                        <i
-                            class="
-                                fa-solid
-                                fa-eye
-                            "
-                            aria-hidden="true"
-                        ></i>
-
                         <span>
                             Preview dashboard
                         </span>

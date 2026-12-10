@@ -60,7 +60,7 @@
         $heroActions =
             '<a href="' .
             route($routeNames['create']) .
-            '" class="ui-btn ui-btn-primary"><i class="fa-solid fa-plus"></i><span>Create Transition</span></a>';
+            '" class="ui-btn ui-btn-primary"><span>Create Transition</span></a>';
     } elseif ($pageMode === 'show') {
         $pageTitle = 'Dentist Transition Details';
         $heroTitle = $transition->dentist->name ?? 'Unknown dentist';
@@ -125,9 +125,13 @@
             @endif
 
             @if ($errors->any())
-                <div class="dt-alert dt-alert-error" role="alert"><ul>
-                    @foreach ($errors->all() as $message)<li>{{ $message }}</li>@endforeach
-                </ul></div>
+                <div class="dt-alert dt-alert-error" role="alert">
+                    <ul>
+                        @foreach ($errors->all() as $message)
+                            <li>{{ $message }}</li>
+                        @endforeach
+                    </ul>
+                </div>
             @endif
 
             @if (session('error'))
@@ -357,7 +361,8 @@
                                             <div class="dt-grid-progress">
                                                 <div class="dt-progress">
                                                     <div class="dt-progress-bar"
-                                                        data-ui-style="width: {{ $transition->progress_percentage }}%;"></div>
+                                                        data-ui-style="width: {{ $transition->progress_percentage }}%;">
+                                                    </div>
                                                 </div>
                                                 <span>{{ $transition->progress_percentage }}% complete</span>
                                             </div>
@@ -443,43 +448,76 @@
                 </div>
             @elseif ($pageMode === 'show')
                 <div class="admin-page-body dt-show-layout">
-                    <section class="dt-panel table-card dt-show-panel dt-review-panel" aria-labelledby="continuity-review-title">
+                    <section class="dt-panel table-card dt-show-panel dt-review-panel"
+                        aria-labelledby="continuity-review-title">
                         <div class="dt-section-head">
                             <div class="dt-show-head">
-                                <div class="card-header-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-check"></i></div>
+                                <div class="card-header-icon" aria-hidden="true"><i
+                                        class="fa-solid fa-clipboard-check"></i></div>
                                 <div>
                                     <h2 id="continuity-review-title">Continuity scope and access review</h2>
-                                    <p>{{ ucfirst($transition->coverage_type) }} coverage from {{ $transition->effective_date?->format('M d, Y') ?? 'Legacy handover' }}@if($transition->end_date) through {{ $transition->end_date->format('M d, Y') }}@endif.</p>
+                                    <p>{{ ucfirst($transition->coverage_type) }} coverage from
+                                        {{ $transition->effective_date?->format('M d, Y') ?? 'Legacy handover' }}
+                                        @if ($transition->end_date)
+                                            through {{ $transition->end_date->format('M d, Y') }}
+                                        @endif.
+                                    </p>
                                 </div>
                             </div>
                         </div>
-                        @if($transition->status === 'scheduled' && $transition->effective_date?->lte(today()))
-                            <p class="dt-alert dt-alert-error" role="status">This handover is awaiting activation. Review the audit logs for conflicts or unavailable replacements. Cancel and replace the plan if its details need to change.</p>
+                        @if ($transition->status === 'scheduled' && $transition->effective_date?->lte(today()))
+                            <p class="dt-alert dt-alert-error" role="status">This handover is awaiting activation. Review
+                                the audit logs for conflicts or unavailable replacements. Cancel and replace the plan if its
+                                details need to change.</p>
                         @elseif($transition->status === 'active' && $transition->end_date?->lt(today()))
-                            <p class="dt-alert dt-alert-error" role="status">Temporary coverage remains active pending a safe return. Review the original dentist availability and unfinished work before ending coverage.</p>
+                            <p class="dt-alert dt-alert-error" role="status">Temporary coverage remains active pending a
+                                safe return. Review the original dentist availability and unfinished work before ending
+                                coverage.</p>
                         @endif
                         @if (array_sum($unreviewedResponsibilities))
                             <div class="global-confirm-alert" role="status" data-unreviewed-responsibilities>
                                 <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
                                 <div>
                                     <p>New responsibilities since the last review</p>
-                                    <span>{{ $unreviewedResponsibilities['patients'] }} patients, {{ $unreviewedResponsibilities['appointments'] }} appointments, and {{ $unreviewedResponsibilities['documents'] }} documents need review.
+                                    <span>{{ $unreviewedResponsibilities['patients'] }} patients,
+                                        {{ $unreviewedResponsibilities['appointments'] }} appointments, and
+                                        {{ $unreviewedResponsibilities['documents'] }} documents need review.
                                         @if ($transition->status === 'scheduled')
-                                            Eligible work is rechecked when the handover takes effect. Conflicts will block the transfer.
+                                            Eligible work is rechecked when the handover takes effect. Conflicts will block
+                                            the transfer.
                                         @else
-                                            Use Refresh Impact Summary to include them in the responsibility table before approval.
+                                            Use Refresh Impact Summary to include them in the responsibility table before
+                                            approval.
                                         @endif
                                     </span>
                                 </div>
                             </div>
                         @endif
                         <dl class="dt-review-metrics">
-                            <div><dt>Patients with care relationships</dt><dd>{{ $summary['active_patients'] }}</dd></div>
-                            <div><dt>Upcoming appointments</dt><dd>{{ $summary['future_appointments'] }}</dd></div>
-                            <div><dt>Pending documents</dt><dd>{{ $summary['pending_documents'] }}</dd></div>
-                            <div><dt>Ready To Transfer</dt><dd>{{ $summary['ready_to_transfer'] }}</dd></div>
-                            <div><dt>Transferred</dt><dd>{{ $summary['transferred_items'] }}</dd></div>
-                            <div><dt>Critical Unresolved</dt><dd>{{ $summary['critical_unresolved_items'] }}</dd></div>
+                            <div>
+                                <dt>Patients with care relationships</dt>
+                                <dd>{{ $summary['active_patients'] }}</dd>
+                            </div>
+                            <div>
+                                <dt>Upcoming appointments</dt>
+                                <dd>{{ $summary['future_appointments'] }}</dd>
+                            </div>
+                            <div>
+                                <dt>Pending documents</dt>
+                                <dd>{{ $summary['pending_documents'] }}</dd>
+                            </div>
+                            <div>
+                                <dt>Ready To Transfer</dt>
+                                <dd>{{ $summary['ready_to_transfer'] }}</dd>
+                            </div>
+                            <div>
+                                <dt>Transferred</dt>
+                                <dd>{{ $summary['transferred_items'] }}</dd>
+                            </div>
+                            <div>
+                                <dt>Critical Unresolved</dt>
+                                <dd>{{ $summary['critical_unresolved_items'] }}</dd>
+                            </div>
                         </dl>
                     </section>
                     <div class="dt-page-grid">
@@ -636,50 +674,46 @@
                     </div>
 
                     @php
-                        $canEditAssignments = in_array($transition->status, ['draft', 'pending_review', 'handover_in_progress'], true)
-                            && auth()->user()?->hasAnyPermission(['assign_dentist_successors', 'manage_dentist_accounts']);
+                        $canEditAssignments =
+                            in_array($transition->status, ['draft', 'pending_review', 'handover_in_progress'], true) &&
+                            auth()
+                                ->user()
+                                ?->hasAnyPermission(['assign_dentist_successors', 'manage_dentist_accounts']);
                     @endphp
                     <section class="table-card dt-responsibilities" aria-labelledby="dtResponsibilitiesHeading">
-                        <div class="card-header">
-                            <div class="card-header-left">
-                                <div class="card-header-icon">
-                                    <i class="fa-solid fa-people-arrows-left-right" aria-hidden="true"></i>
-                                </div>
+                        <x-card-header title="Active Responsibility Table" title-id="dtResponsibilitiesHeading"
+                            subtitle="Select records and choose a replacement dentist before saving assignments."
+                            icon="fa-solid fa-people-arrows-left-right" />
 
-                                <div>
-                                    <h2 id="dtResponsibilitiesHeading" class="card-title">Active Responsibility Table</h2>
-                                    <p class="card-subtitle">Select records and choose a replacement dentist before saving assignments.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <form id="dtAssignmentsForm" action="{{ route($routeNames['assignments'], $transition) }}" method="POST" data-global-selects>
+                        <form id="dtAssignmentsForm" action="{{ route($routeNames['assignments'], $transition) }}"
+                            method="POST" data-global-selects>
                             @csrf
                             @method('PUT')
 
                             <div class="table-toolbar dt-responsibility-toolbar">
-                                    <div class="global-form-group dt-responsibility-default" data-global-field>
-                                        <label class="global-form-label"
-                                            for="default_successor_dentist_id">Default successor</label>
-                                        <select id="default_successor_dentist_id" name="default_successor_dentist_id"
-                                            class="form-select-custom js-custom-select" data-custom-select-floating @disabled(!$canEditAssignments)>
-                                            <option value="">Select a dentist...</option>
-                                            @foreach ($dentists as $dentist)
-                                                @continue($dentist->id === $transition->dentist_id || $dentist->status !== 'active')
-                                                <option value="{{ $dentist->id }}" @selected(old('default_successor_dentist_id', $transition->default_successor_dentist_id) == $dentist->id)>
-                                                    {{ $dentist->name }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                    </div>
+                                <div class="global-form-group dt-responsibility-default" data-global-field>
+                                    <label class="global-form-label" for="default_successor_dentist_id">Default
+                                        successor</label>
+                                    <select id="default_successor_dentist_id" name="default_successor_dentist_id"
+                                        class="form-select-custom js-custom-select" data-custom-select-floating
+                                        @disabled(!$canEditAssignments)>
+                                        <option value="">Select a dentist...</option>
+                                        @foreach ($dentists as $dentist)
+                                            @continue($dentist->id === $transition->dentist_id || $dentist->status !== 'active')
+                                            <option value="{{ $dentist->id }}" @selected(old('default_successor_dentist_id', $transition->default_successor_dentist_id) == $dentist->id)>
+                                                {{ $dentist->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
 
-                                    <button type="submit" class="ui-btn ui-btn-primary" @disabled(!$canEditAssignments)>
-                                        <i class="fa-regular fa-floppy-disk" aria-hidden="true"></i>
-                                        <span>Save Assignments</span>
-                                    </button>
+                                <button type="submit" class="ui-btn ui-btn-primary" @disabled(!$canEditAssignments)>
+                                    <span>Save Assignments</span>
+                                </button>
                             </div>
 
-                            <div class="table-scroll" role="region" aria-label="Active continuity responsibilities" tabindex="0">
+                            <div class="table-scroll" role="region" aria-label="Active continuity responsibilities"
+                                tabindex="0">
                                 <table class="data-table dt-responsibilities-table">
                                     <thead>
                                         <tr>
@@ -706,11 +740,14 @@
                                                     'appointment' => 'Transfer upcoming appointment.',
                                                     default => 'Transfer patient care and record access.',
                                                 };
-                                                $isSelectedForTransfer = (bool) old('items.'.$item->id.'.selected_for_transfer', !in_array(
-                                                    $item->transfer_status,
-                                                    ['excluded', 'manually_resolved'],
-                                                    true,
-                                                ));
+                                                $isSelectedForTransfer = (bool) old(
+                                                    'items.' . $item->id . '.selected_for_transfer',
+                                                    !in_array(
+                                                        $item->transfer_status,
+                                                        ['excluded', 'manually_resolved'],
+                                                        true,
+                                                    ),
+                                                );
                                             @endphp
                                             <tr>
                                                 <td>
@@ -718,12 +755,13 @@
                                                         <input type="hidden"
                                                             name="items[{{ $item->id }}][selected_for_transfer]"
                                                             value="0">
-                                                        <label class="dt-responsibility-record" for="transfer-item-{{ $item->id }}">
+                                                        <label class="dt-responsibility-record"
+                                                            for="transfer-item-{{ $item->id }}">
                                                             <input type="checkbox" id="transfer-item-{{ $item->id }}"
                                                                 class="global-checkbox-input"
                                                                 name="items[{{ $item->id }}][selected_for_transfer]"
-                                                                value="1" data-transfer-toggle @checked($isSelectedForTransfer)
-                                                                @disabled(!$canEditAssignments)>
+                                                                value="1" data-transfer-toggle
+                                                                @checked($isSelectedForTransfer) @disabled(!$canEditAssignments)>
                                                             <span class="dt-responsibility-copy">
                                                                 <span
                                                                     class="global-info-value">{{ str_replace('_', ' ', ucfirst($item->item_type)) }}</span>
@@ -736,17 +774,24 @@
                                                 <td>
                                                     <div class="dt-responsibility-patient">
                                                         <span class="patient-avatar patient-avatar-sm" data-patient-avatar
-                                                            data-patient-name="{{ $item->patient->name ?? 'Unknown patient' }}" aria-hidden="true">
+                                                            data-patient-name="{{ $item->patient->name ?? 'Unknown patient' }}"
+                                                            aria-hidden="true">
                                                             {{ mb_substr($item->patient->name ?? 'Patient', 0, 1) }}
                                                         </span>
-                                                        <span class="global-info-value">{{ $item->patient->name ?? 'Unknown patient' }}</span>
+                                                        <span
+                                                            class="global-info-value">{{ $item->patient->name ?? 'Unknown patient' }}</span>
                                                     </div>
                                                 </td>
                                                 <td>
                                                     <div class="global-form-group">
-                                                        <span class="global-info-value" @if($canEditAssignments) data-default-successor-name @endif>{{ $canEditAssignments ? ($transition->defaultSuccessor?->name ?? 'Choose a default successor') : ($item->successorDentist?->name ?? 'Not assigned') }}</span>
-                                                        @if($canEditAssignments)<span class="global-info-subvalue">Uses the clinic's default successor.</span>@endif
-                                                        <p class="global-info-subvalue dt-responsibility-hint">{{ $taskLabel }}</p>
+                                                        <span class="global-info-value"
+                                                            @if ($canEditAssignments) data-default-successor-name @endif>{{ $canEditAssignments ? $transition->defaultSuccessor?->name ?? 'Choose a default successor' : $item->successorDentist?->name ?? 'Not assigned' }}</span>
+                                                        @if ($canEditAssignments)
+                                                            <span class="global-info-subvalue">Uses the clinic's default
+                                                                successor.</span>
+                                                        @endif
+                                                        <p class="global-info-subvalue dt-responsibility-hint">
+                                                            {{ $taskLabel }}</p>
                                                     </div>
                                                 </td>
                                                 <td>
@@ -756,10 +801,11 @@
                                                     <input type="hidden"
                                                         name="items[{{ $item->id }}][resolution_type]"
                                                         value="{{ $item->resolution_type }}">
-                                                    <label class="sr-only" for="remarks-{{ $item->id }}">Remarks for {{ $item->reference_label }}</label>
-                                                    <input id="remarks-{{ $item->id }}" class="form-input-custom" type="text"
-                                                        name="items[{{ $item->id }}][remarks]"
-                                                        value="{{ old('items.'.$item->id.'.remarks', $item->remarks) }}"
+                                                    <label class="sr-only" for="remarks-{{ $item->id }}">Remarks for
+                                                        {{ $item->reference_label }}</label>
+                                                    <input id="remarks-{{ $item->id }}" class="form-input-custom"
+                                                        type="text" name="items[{{ $item->id }}][remarks]"
+                                                        value="{{ old('items.' . $item->id . '.remarks', $item->remarks) }}"
                                                         placeholder="Add a handover note" @disabled(!$canEditAssignments)>
                                                 </td>
                                             </tr>
@@ -768,7 +814,8 @@
                                                 <td colspan="4">
                                                     <div class="empty-state empty-state-compact">
                                                         <div class="empty-state-icon">
-                                                            <i class="fa-regular fa-clipboard-check" aria-hidden="true"></i>
+                                                            <i class="fa-regular fa-clipboard-check"
+                                                                aria-hidden="true"></i>
                                                         </div>
                                                         <h3 class="empty-state-title">No responsibilities to transfer</h3>
                                                         <p class="empty-state-sub">There are currently no active
@@ -803,12 +850,18 @@
 
                             <article class="dt-handover-control-card">
                                 <div class="dt-handover-card-header">
-                                    <div class="dt-handover-card-icon" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></div>
-                                    <div><h3>Revising a plan</h3><p>Keep care responsibility and access changes together.</p></div>
+                                    <div class="dt-handover-card-icon" aria-hidden="true"><i
+                                            class="fa-solid fa-calendar-check"></i></div>
+                                    <div>
+                                        <h3>Revising a plan</h3>
+                                        <p>Keep care responsibility and access changes together.</p>
+                                    </div>
                                 </div>
                                 <div class="dt-review-copy">
-                                    <p>Edit an unapproved draft to update its details. To revise an approved scheduled plan, cancel it and create a new plan.</p>
-                                    <p>Once a handover takes effect, create an onward transition to transfer care again. Historical treatment records remain unchanged.</p>
+                                    <p>Edit an unapproved draft to update its details. To revise an approved scheduled plan,
+                                        cancel it and create a new plan.</p>
+                                    <p>Once a handover takes effect, create an onward transition to transfer care again.
+                                        Historical treatment records remain unchanged.</p>
                                 </div>
                             </article>
 
@@ -825,7 +878,8 @@
                                     <div>
                                         <h3>Cancel Handover</h3>
                                         <p>
-                                            Cancel a handover before it takes effect. Separately suspended or deactivated accounts stay restricted.
+                                            Cancel a handover before it takes effect. Separately suspended or deactivated
+                                            accounts stay restricted.
                                         </p>
                                     </div>
                                 </div>
@@ -839,33 +893,44 @@
                                         rows="5" placeholder="Explain why this handover is being cancelled..." required></textarea>
                                 </div>
 
-                                <button type="submit" class="dt-btn dt-handover-cancel-btn" @disabled($transition->activated_at || !in_array($transition->status, ['draft', 'pending_review', 'handover_in_progress', 'scheduled'], true))>
+                                <button type="submit" class="dt-btn dt-handover-cancel-btn" @disabled(
+                                    $transition->activated_at ||
+                                        !in_array($transition->status, ['draft', 'pending_review', 'handover_in_progress', 'scheduled'], true))>
                                     Cancel Handover
                                 </button>
                             </form>
 
                         </div>
-                        @if($transition->status === 'active' && $transition->coverage_type === 'temporary')
-                            <form class="dt-review-approval" method="POST" action="{{ route('admin.dentist-transitions.end-temporary', $transition) }}">
+                        @if ($transition->status === 'active' && $transition->coverage_type === 'temporary')
+                            <form class="dt-review-approval" method="POST"
+                                action="{{ route('admin.dentist-transitions.end-temporary', $transition) }}">
                                 @csrf
                                 <label class="dt-review-check" for="return-confirmed">
-                                    <input id="return-confirmed" name="confirmed" type="checkbox" value="1" required>
-                                    <span>I confirm the original dentist can resume care and unfinished work has been reviewed.</span>
+                                    <input id="return-confirmed" name="confirmed" type="checkbox" value="1"
+                                        required>
+                                    <span>I confirm the original dentist can resume care and unfinished work has been
+                                        reviewed.</span>
                                 </label>
-                                <div class="dt-review-actions"><button type="submit" class="dt-btn dt-btn-primary">End Temporary Coverage and Return Care</button></div>
+                                <div class="dt-review-actions"><button type="submit" class="dt-btn dt-btn-primary">End
+                                        Temporary Coverage and Return Care</button></div>
                             </form>
                         @endif
-                        @if(in_array($transition->status, ['draft', 'pending_review', 'handover_in_progress'], true))
-                            <form class="dt-review-approval" method="POST" action="{{ route($routeNames['finalize'], $transition) }}">
+                        @if (in_array($transition->status, ['draft', 'pending_review', 'handover_in_progress'], true))
+                            <form class="dt-review-approval" method="POST"
+                                action="{{ route($routeNames['finalize'], $transition) }}">
                                 @csrf
                                 <div class="dt-review-actions flex-wrap gap-3">
-                                    @if(auth()->user()?->hasAnyPermission(['update_dentist_transitions', 'manage_dentist_accounts']))
-                                        <a href="{{ route($routeNames['edit'], $transition) }}" class="ui-btn ui-btn-secondary mr-auto" aria-label="Back to Update Transition Plan">
+                                    @if (auth()->user()
+                                            ?->hasAnyPermission(['update_dentist_transitions', 'manage_dentist_accounts']))
+                                        <a href="{{ route($routeNames['edit'], $transition) }}"
+                                            class="ui-btn ui-btn-secondary mr-auto"
+                                            aria-label="Back to Update Transition Plan">
                                             <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
                                             <span>Back</span>
                                         </a>
                                     @endif
-                                    <button class="dt-btn dt-btn-primary" type="submit">Approve and Schedule Reassignment</button>
+                                    <button class="dt-btn dt-btn-primary" type="submit">Approve and Schedule
+                                        Reassignment</button>
                                 </div>
                             </form>
                         @endif
@@ -904,7 +969,7 @@
                                                         <option value="">Select dentist</option>
                                                         @foreach ($dentists as $dentist)
                                                             <option value="{{ $dentist->id }}"
-                                                                @selected(old('dentist_id', $transition->dentist_id ?? $selectedDentistId ?? null) == $dentist->id)>
+                                                                @selected(old('dentist_id', $transition->dentist_id ?? ($selectedDentistId ?? null)) == $dentist->id)>
                                                                 {{ $dentist->name }}
                                                             </option>
                                                         @endforeach
@@ -941,7 +1006,7 @@
                                                         data-required-message="Please select a default successor dentist.">
                                                         <option value="">Select successor dentist</option>
                                                         @foreach ($dentists as $dentist)
-                                                            @continue($dentist->id === ($transition->dentist_id ?? $selectedDentistId ?? null) || $dentist->status !== 'active')
+                                                            @continue($dentist->id === ($transition->dentist_id ?? ($selectedDentistId ?? null)) || $dentist->status !== 'active')
                                                             <option value="{{ $dentist->id }}"
                                                                 @selected(old('default_successor_dentist_id', $transition->default_successor_dentist_id) == $dentist->id)>
                                                                 {{ $dentist->name }}
@@ -1027,7 +1092,8 @@
                                                     <div class="dt-form-stage-note">
                                                         <i class="fa-regular fa-clock"></i>
                                                         <span>
-                                                            The effective date below controls when responsibilities and record access change.
+                                                            The effective date below controls when responsibilities and
+                                                            record access change.
                                                         </span>
                                                     </div>
 
@@ -1050,33 +1116,44 @@
                                     <div class="dt-form-stage-grid dt-form-stage-grid-details">
                                         <div class="dt-form-stage-field">
                                             <div data-global-field>
-                                                <label class="dt-label" for="coverage_type">Coverage type <span class="required-mark">*</span></label>
-                                                <select id="coverage_type" name="coverage_type" class="dt-select js-custom-select" required>
-                                                    <option value="permanent" @selected(old('coverage_type', $transition->coverage_type) === 'permanent')>Permanent</option>
-                                                    <option value="temporary" @selected(old('coverage_type', $transition->coverage_type) === 'temporary')>Temporary</option>
+                                                <label class="dt-label" for="coverage_type">Coverage type <span
+                                                        class="required-mark">*</span></label>
+                                                <select id="coverage_type" name="coverage_type"
+                                                    class="dt-select js-custom-select" required>
+                                                    <option value="permanent" @selected(old('coverage_type', $transition->coverage_type) === 'permanent')>Permanent
+                                                    </option>
+                                                    <option value="temporary" @selected(old('coverage_type', $transition->coverage_type) === 'temporary')>Temporary
+                                                    </option>
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="dt-form-stage-field">
                                             <div data-global-field>
-                                                <label class="dt-label" for="effective_date">Effective date <span class="required-mark">*</span></label>
-                                                <input id="effective_date" name="effective_date" type="text" class="dt-input form-input-custom js-flatpickr-date"
-                                                    placeholder="Select date" data-field-label="Effective Date" readonly required
-                                                    min="{{ today()->toDateString() }}" value="{{ old('effective_date', $transition->effective_date?->toDateString()) }}">
+                                                <label class="dt-label" for="effective_date">Effective date <span
+                                                        class="required-mark">*</span></label>
+                                                <input id="effective_date" name="effective_date" type="text"
+                                                    class="dt-input form-input-custom js-flatpickr-date"
+                                                    placeholder="Select date" data-field-label="Effective Date" readonly
+                                                    required min="{{ today()->toDateString() }}"
+                                                    value="{{ old('effective_date', $transition->effective_date?->toDateString()) }}">
                                             </div>
                                         </div>
                                         <div class="dt-form-stage-field">
                                             <div data-global-field>
-                                                <label class="dt-label" for="end_date">Temporary end date (optional)</label>
-                                                <input id="end_date" name="end_date" type="text" class="dt-input form-input-custom js-flatpickr-date"
-                                                    placeholder="Select date" data-field-label="Temporary End Date" readonly
+                                                <label class="dt-label" for="end_date">Temporary end date
+                                                    (optional)</label>
+                                                <input id="end_date" name="end_date" type="text"
+                                                    class="dt-input form-input-custom js-flatpickr-date"
+                                                    placeholder="Select date" data-field-label="Temporary End Date"
+                                                    readonly
                                                     min="{{ old('effective_date', $transition->effective_date?->toDateString()) ?: today()->toDateString() }}"
                                                     aria-describedby="coverage-end-help"
                                                     value="{{ old('end_date', $transition->end_date?->toDateString()) }}">
                                             </div>
                                             <div id="coverage-end-help" class="dt-form-stage-note">
                                                 <i class="fa-regular fa-circle-info" aria-hidden="true"></i>
-                                                <span>For temporary coverage only. Includes this date; leave blank for a manual return.</span>
+                                                <span>For temporary coverage only. Includes this date; leave blank for a
+                                                    manual return.</span>
                                             </div>
                                         </div>
                                     </div>
@@ -1260,9 +1337,9 @@
             const defaultSuccessorSelect = document.getElementById('default_successor_dentist_id');
             if (defaultSuccessorSelect) {
                 const syncSuccessorNames = () => {
-                    const name = defaultSuccessorSelect.value
-                        ? defaultSuccessorSelect.selectedOptions[0]?.textContent.trim()
-                        : 'Choose a default successor';
+                    const name = defaultSuccessorSelect.value ?
+                        defaultSuccessorSelect.selectedOptions[0]?.textContent.trim() :
+                        'Choose a default successor';
                     document.querySelectorAll('[data-default-successor-name]').forEach(label => {
                         label.textContent = name;
                     });
@@ -1447,10 +1524,10 @@
                     <td class="table-cell-center table-action-cell">
                         <div class="ui-action-group dt-table-actions">
                             ${transition.edit_url ? `
-                                                                                                            <a href="${escapeHtml(transition.edit_url)}" class="ui-action-btn ui-action-edit" data-tooltip="Edit transition" aria-label="Edit transition">
-                                                                                                                <i class="fa-solid fa-pen"></i>
-                                                                                                            </a>
-                                                                                                        ` : ''}
+                                                                                                                    <a href="${escapeHtml(transition.edit_url)}" class="ui-action-btn ui-action-edit" data-tooltip="Edit transition" aria-label="Edit transition">
+                                                                                                                        <i class="fa-solid fa-pen"></i>
+                                                                                                                    </a>
+                                                                                                                ` : ''}
                             <a href="${escapeHtml(transition.show_url)}" class="ui-action-btn ui-action-view" data-tooltip="View transition" aria-label="View transition">
                                 <i class="fa-solid fa-eye"></i>
                             </a>
@@ -1501,10 +1578,10 @@
 
                     <div class="ui-action-group dt-grid-actions">
                         ${transition.edit_url ? `
-                                                                                                        <a href="${escapeHtml(transition.edit_url)}" class="ui-action-btn ui-action-edit" data-tooltip="Edit transition" aria-label="Edit transition">
-                                                                                                            <i class="fa-solid fa-pen"></i>
-                                                                                                        </a>
-                                                                                                    ` : ''}
+                                                                                                                <a href="${escapeHtml(transition.edit_url)}" class="ui-action-btn ui-action-edit" data-tooltip="Edit transition" aria-label="Edit transition">
+                                                                                                                    <i class="fa-solid fa-pen"></i>
+                                                                                                                </a>
+                                                                                                            ` : ''}
                         <a href="${escapeHtml(transition.show_url)}" class="ui-action-btn ui-action-view" data-tooltip="View transition" aria-label="View transition">
                             <i class="fa-solid fa-eye"></i>
                         </a>

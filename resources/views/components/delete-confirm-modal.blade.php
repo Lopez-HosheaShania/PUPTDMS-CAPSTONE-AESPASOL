@@ -10,8 +10,8 @@
 ])
 
 <div id="{{ $id }}" class="ui-modal modal-theme-danger global-delete-modal" aria-hidden="true">
-    <form id="{{ $formId }}" method="POST" action="" class="ui-modal-card global-delete-card"
-        role="dialog" aria-modal="true" aria-labelledby="{{ $id }}Title" data-ui-click="action-22499e15f3ee">
+    <form id="{{ $formId }}" method="POST" action="" class="ui-modal-card global-delete-card" role="dialog"
+        aria-modal="true" aria-labelledby="{{ $id }}Title" data-ui-click="action-22499e15f3ee">
         @csrf
         @method('DELETE')
 

@@ -225,6 +225,30 @@ Route::post('/login', [BackupLoginController::class, 'store'])->name('login.stor
 // Logout (all roles)
 Route::post('/logout', [LogoutController::class, 'logout'])->name('logout');
 
+Route::post('/terms/accept', function (Request $request) {
+    $request->validate([
+        'accepted' => ['required', 'accepted'],
+    ]);
+
+    if ($request->session()->get('show_terms_modal', false)) {
+        AuditLogger::log(
+            'accept',
+            'authentication',
+            'User accepted the Terms and Conditions'
+        );
+
+        $request->session()->forget([
+            'show_terms_modal',
+            'terms_landing_route',
+        ]);
+    }
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Terms and Conditions accepted successfully.',
+    ]);
+})->middleware('auth')->name('terms.accept');
+
 Route::post('/session/expire', [SessionManagementController::class, 'expire',])
     ->name('session.expire');
 

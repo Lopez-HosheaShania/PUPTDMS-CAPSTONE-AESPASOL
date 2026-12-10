@@ -263,8 +263,8 @@
                         </div>
 
                         <div class="greeting-banner-actions">
-                            <x-button href="{{ route('patient.book.appointment') }}" variant="primary"
-                                icon="fa-solid fa-calendar-plus" :shimmer="true" data-ui-click="action-fa43d7668e58">
+                            <x-button href="{{ route('patient.book.appointment') }}" variant="primary" :shimmer="true"
+                                data-ui-click="action-fa43d7668e58">
                                 Book Appointment
                             </x-button>
 
@@ -359,8 +359,7 @@
                                     </div>
 
                                     <x-button href="{{ route('book.appointment.reserved', $reservedPeriod) }}"
-                                        variant="primary" icon="fa-solid fa-arrow-right" icon-position="right"
-                                        class="w-full lg:w-auto">
+                                        variant="primary" class="w-full lg:w-auto">
                                         Book Reserved Appointment
                                     </x-button>
 
@@ -541,30 +540,16 @@
             </div>
     </main>
 
-
     <template id="dashboardRequestDocsTemplate">
         <section class="card dashboard-service-card">
-            <div class="card-header">
-                <div class="card-header-left">
-                    <span class="card-header-icon">
-                        <i class="fa-solid fa-folder-open"></i>
-                    </span>
 
-                    <div class="min-w-0">
-                        <h2 class="card-title">Request Documents</h2>
-                        <p class="card-subtitle">
-                            Choose a clinic document to request.
-                        </p>
-                    </div>
-                </div>
-
-                <span class="card-header-badge">2 Services</span>
-            </div>
+            <x-card-header title="Request Documents" />
 
             <div class="card-body dashboard-service-body">
                 <div class="flex flex-col gap-3 w-full">
 
                     <div class="info-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+
                         <div class="min-w-0 flex-1">
                             <h3 class="card-title">
                                 Dental Health Record
@@ -577,12 +562,14 @@
                         </div>
 
                         <x-button type="button" variant="secondary" size="compact" class="w-full sm:w-auto shrink-0"
-                            data-doc-open="dentalHealthRecordModal" aria-label="Request Dental Health Record">
+                            data-open-modal="dentalHealthRecordModal" aria-label="Request Dental Health Record">
                             Request
                         </x-button>
+
                     </div>
 
                     <div class="info-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+
                         <div class="min-w-0 flex-1">
                             <h3 class="card-title">
                                 Dental Clearance
@@ -595,16 +582,17 @@
                         </div>
 
                         <x-button type="button" variant="secondary" size="compact" class="w-full sm:w-auto shrink-0"
-                            data-doc-open="dentalClearanceModal" aria-label="Request Dental Clearance">
+                            data-open-modal="dentalClearanceModal" aria-label="Request Dental Clearance">
                             Request
                         </x-button>
+
                     </div>
 
                 </div>
             </div>
+
         </section>
     </template>
-
 
     <template id="dashboardRecordCardsTemplate">
         <div class="space-y-3">
@@ -616,18 +604,13 @@
 
             <div class="pt-2">
                 <x-button href="{{ route('patient.record') }}" variant="primary" class="w-full">
-                    <i class="fa-solid fa-folder-open"></i>
-
-                    <span>
-                        View All Records
-                    </span>
-
-                    <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                    View All Records
                 </x-button>
             </div>
 
         </div>
     </template>
+
     @if ($appointmentConfirmation)
         <x-booking.confirmed-modal id="appointmentConfirmedModal" eyebrow="Appointment Booking"
             title="Appointment Confirmed" subtitle="Your appointment has been successfully scheduled."
@@ -639,9 +622,6 @@
             <div class="confirmed-modal-schedule-grid">
 
                 <div class="confirmed-modal-schedule-item">
-                    <span class="confirmed-modal-schedule-icon">
-                        <i class="fa-regular fa-calendar"></i>
-                    </span>
 
                     <div>
                         <span class="confirmed-modal-schedule-label">
@@ -655,9 +635,6 @@
                 </div>
 
                 <div class="confirmed-modal-schedule-item">
-                    <span class="confirmed-modal-schedule-icon">
-                        <i class="fa-regular fa-clock"></i>
-                    </span>
 
                     <div>
                         <span class="confirmed-modal-schedule-label">
@@ -673,8 +650,6 @@
             </div>
 
             <div class="confirmed-modal-schedule-note">
-                <i class="fa-solid fa-circle-info"></i>
-
                 <span>
                     Please arrive on time and bring your
                     school or office ID.
@@ -682,7 +657,7 @@
             </div>
 
             <x-slot:footer>
-                <x-button id="appointmentConfirmedDoneBtn" type="button" variant="primary" icon="fa-solid fa-check">
+                <x-button id="appointmentConfirmedDoneBtn" type="button" variant="primary">
                     Done
                 </x-button>
             </x-slot:footer>
@@ -690,29 +665,11 @@
         </x-booking.confirmed-modal>
     @endif
 
-    <x-modal id="privateInformationModal" size="sm" class="modal-theme-warning" :show-close="false"
-        aria-labelledby="privateInformationModalTitle" aria-describedby="privateInformationModalDescription">
-        <x-slot:header>
-            <div class="modal-heading">
-                <div class="modal-icon" aria-hidden="true">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-
-                <div class="modal-copy">
-                    <h2 id="privateInformationModalTitle" class="modal-title" tabindex="-1" data-modal-initial-focus>
-                        Show Private Information?
-                    </h2>
-
-                    <p id="privateInformationModalDescription" class="modal-subtitle">
-                        Your contact and identification details will be shown.
-                    </p>
-                </div>
-            </div>
-        </x-slot:header>
-
+    <x-modal id="privateInformationModal" title="Show Private Information"
+        subtitle="Your contact and identification details will be shown." icon="fa-solid fa-shield-halved" size="sm"
+        :show-close="false" :initial-focus-title="true" subtitle-id="privateInformationModalDescription"
+        description-id="privateInformationModalDescription">
         <div class="global-confirm-alert">
-            <i class="fa-solid fa-eye" aria-hidden="true"></i>
-
             <p>
                 Make sure no one else can see your screen before continuing.
             </p>
@@ -723,7 +680,7 @@
                 Cancel
             </x-button>
 
-            <x-button type="button" variant="primary" icon="fa-regular fa-eye" data-ui-click="action-573f9113de2d">
+            <x-button type="button" variant="primary" data-ui-click="action-573f9113de2d">
                 Show Information
             </x-button>
         </x-slot:footer>
@@ -1137,17 +1094,13 @@
 
             if (quickAction === 'record') {
                 setTimeout(() => {
-                    window.openDocModal ?
-                        window.openDocModal('dentalHealthRecordModal') :
-                        document.getElementById('dentalHealthRecordModal')?.showModal();
+                    window.openModal('dentalHealthRecordModal');
                 }, 150);
             }
 
             if (quickAction === 'clearance') {
                 setTimeout(() => {
-                    window.openDocModal ?
-                        window.openDocModal('dentalClearanceModal') :
-                        document.getElementById('dentalClearanceModal')?.showModal();
+                    window.openModal('dentalClearanceModal');
                 }, 150);
             }
 
@@ -1514,7 +1467,6 @@
                     '" class="ui-btn ui-btn-primary">' +
 
                     '<span>Manage Appointment</span>' +
-                    '<i class="fa-solid fa-arrow-right"></i>' +
 
                     '</a>' +
 
@@ -1885,7 +1837,6 @@
             );
         }
 
-
         function renderRequestDocs() {
             const container = document.getElementById('requestDocsContainer');
             const template = document.getElementById('dashboardRequestDocsTemplate');
@@ -1899,7 +1850,6 @@
                 template.innerHTML
             );
         }
-
 
         function openDashboardRecordModal(encodedRecord) {
             try {
@@ -1993,10 +1943,6 @@
 
                     '</div>' +
 
-                    '<span class="card-header-badge">' +
-                    'Patient Summary' +
-                    '</span>' +
-
                     '</div>' +
 
                     '<div class="dental-summary-overview">' +
@@ -2043,7 +1989,6 @@
                     '</p>' +
 
                     '<a href="' + ROUTE_BOOK + '" class="ui-btn ui-btn-primary">' +
-                    '<i class="fa-solid fa-calendar-plus"></i>' +
                     '<span>Book First Appointment</span>' +
                     '</a>' +
 
@@ -2077,27 +2022,15 @@
 
                 '<div class="card-header-left">' +
 
-                '<span class="card-header-icon">' +
-                '<i class="fa-solid fa-chart-line"></i>' +
-                '</span>' +
-
                 '<div class="min-w-0">' +
 
                 '<h2 class="card-title">' +
                 'Dental Activity Overview' +
                 '</h2>' +
 
-                '<p class="card-subtitle">' +
-                'Latest records from your dental activity.' +
-                '</p>' +
-
                 '</div>' +
 
                 '</div>' +
-
-                '<span class="card-header-badge">' +
-                'Patient Summary' +
-                '</span>' +
 
                 '</div>' +
 

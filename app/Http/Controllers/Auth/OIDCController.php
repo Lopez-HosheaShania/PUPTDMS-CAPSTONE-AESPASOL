@@ -417,9 +417,10 @@ class OIDCController extends Controller
 
             AuditLogger::log('login', 'authentication', 'Patient logged in via OIDC');
 
+            $request->session()->put('show_terms_modal', true);
+
             $redirect = redirect()->route('homepage')
-                ->with('login_as', $patient?->name)
-                ->with('show_terms_modal', true);
+                ->with('login_as', $patient?->name);
 
             if (($sessionResult['terminated_sessions'] ?? 0) > 0) {
                 $redirect->with(
@@ -444,9 +445,10 @@ class OIDCController extends Controller
 
             AuditLogger::log('login', 'authentication', 'Admin logged in via OIDC');
 
+            $request->session()->put('show_terms_modal', true);
+
             $redirect = redirect()->route('admin.admin.dashboard')
-                ->with('login_as', $user->name ?: $name ?: $email)
-                ->with('show_terms_modal', true);
+                ->with('login_as', $user->name ?: $name ?: $email);
 
             if (($sessionResult['terminated_sessions'] ?? 0) > 0) {
                 $redirect->with(
@@ -468,11 +470,19 @@ class OIDCController extends Controller
 
             session()->save();
 
-            AuditLogger::log('login', 'authentication', "Clinical user ({$actualRoleSlug}) logged in via OIDC");
+            AuditLogger::log(
+                'login',
+                'authentication',
+                "Clinical user ({$actualRoleSlug}) logged in via OIDC"
+            );
+
+            $request->session()->put([
+                'show_terms_modal' => true,
+                'terms_landing_route' => $clinicalLandingRoute,
+            ]);
 
             $redirect = redirect()->route($clinicalLandingRoute)
-                ->with('login_as', $user->name ?: $name ?: $email)
-                ->with('show_terms_modal', true);
+                ->with('login_as', $user->name ?: $name ?: $email);
 
             if (($sessionResult['terminated_sessions'] ?? 0) > 0) {
                 $redirect->with(
@@ -610,7 +620,7 @@ class OIDCController extends Controller
             ]);
         }
 
- 
+
 
         $resolvedStudentAddress =
             $this->formatStudentAddress(
@@ -666,9 +676,11 @@ class OIDCController extends Controller
                     $address = $cmsProfile['address'] ?: $address;
 
                     // Repair only an existing assignment's identity; a directory match grants no access.
-                    if ($assignedAccess?->profile && $assignedAccess->external_admin_id !== $cmsProfile['admin_id']
+                    if (
+                        $assignedAccess?->profile && $assignedAccess->external_admin_id !== $cmsProfile['admin_id']
                         && ! ExternalAdminProfile::whereKeyNot($assignedAccess->profile->id)
-                            ->where('external_admin_id', $cmsProfile['admin_id'])->exists()) {
+                            ->where('external_admin_id', $cmsProfile['admin_id'])->exists()
+                    ) {
                         $assignedAccess->profile->update(['external_admin_id' => $cmsProfile['admin_id']]);
                     }
                 }
@@ -798,7 +810,7 @@ class OIDCController extends Controller
         $classification = 'dependent_alumni';
         // OIDC categories describe the patient; local roles still control access.
         $incomingRoles = array_map(
-            fn ($role) => strtolower(trim((string) $role)),
+            fn($role) => strtolower(trim((string) $role)),
             $incomingRoles
         );
 
@@ -812,7 +824,9 @@ class OIDCController extends Controller
         } elseif (filled($studentNo) || $studentData !== [] || in_array('student', $incomingRoles, true)) {
             $classification = 'student';
         } elseif ($assignedAccess || ($cmsProfile !== null && in_array(
-            $existingClassification, ['', 'patient', 'dependent', 'dependent_alumni', 'administrative'], true
+            $existingClassification,
+            ['', 'patient', 'dependent', 'dependent_alumni', 'administrative'],
+            true
         ))) {
             $classification = 'administrative';
         } elseif (

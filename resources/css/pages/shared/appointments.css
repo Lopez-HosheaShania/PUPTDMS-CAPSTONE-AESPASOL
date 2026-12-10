@@ -1391,11 +1391,6 @@
     color: var(--red-300);
 }
 
-#mainContent.shared-appointments-page .appointment-static-empty.hidden,
-#mainContent.shared-appointments-page .appointment-static-empty.is-hidden {
-    display: none;
-}
-
 #mainContent.shared-appointments-page .empty-state-controlled.hidden:not(.show):not(.is-visible),
 #mainContent.shared-appointments-page .empty-state-controlled.is-hidden:not(.show):not(.is-visible) {
     display: none;

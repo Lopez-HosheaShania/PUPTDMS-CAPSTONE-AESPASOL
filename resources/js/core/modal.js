@@ -25,15 +25,39 @@ function getTopOpenModal() {
 }
 
 function getFocusableElements(modal) {
-    return [...modal.querySelectorAll(focusableSelector)]
-        .filter(element => {
-            return (
-                !element.closest('[inert], [aria-hidden="true"]') &&
-                element.tabIndex >= 0 &&
-                element.getClientRects().length > 0 &&
-                getComputedStyle(element).visibility !== 'hidden'
-            );
+    const elements = [
+        ...modal.querySelectorAll(focusableSelector)
+    ];
+
+    modal.querySelectorAll('.custom-select.is-open')
+        .forEach(wrapper => {
+            const menu = wrapper.customSelectMenu;
+
+            if (menu?.classList.contains('is-portaled')) {
+                const button =
+                    wrapper.querySelector('.custom-select-button');
+
+                const index = elements.indexOf(button);
+
+                const options = [
+                    ...menu.querySelectorAll(focusableSelector)
+                ];
+
+                if (index >= 0) {
+                    elements.splice(index + 1, 0, ...options);
+                }
+            }
         });
+
+    return elements.filter(element => {
+        return (
+            !element.closest('[inert], [aria-hidden="true"]') &&
+            !element.matches('.custom-select-native') &&
+            element.tabIndex >= 0 &&
+            element.getClientRects().length > 0 &&
+            getComputedStyle(element).visibility !== 'hidden'
+        );
+    });
 }
 
 function focusModal(modal) {

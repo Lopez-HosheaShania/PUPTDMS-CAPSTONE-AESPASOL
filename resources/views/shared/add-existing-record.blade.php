@@ -794,8 +794,7 @@
 
                 renderedPatients =
                     Array.isArray(patients) ?
-                    patients :
-                    [];
+                    patients : [];
 
                 if (!renderedPatients.length) {
                     const query =
@@ -885,18 +884,18 @@
                 <span class="patient-avatar patient-avatar-md">
                     ${avatarUrl
                     ? `
-                                        <img
-                                            src="${escapeHtml(avatarUrl)}"
-                                            alt="${escapeHtml(patientName)}"
-                                            loading="lazy"
-                                            data-ui-error="action-65226e9bb18e" data-ui-error-arg-0="&lt;span&gt;${window.uiAttribute(escapeHtml(patientInitials))}&lt;/span&gt;"
-                                        >
-                                    `
+                                            <img
+                                                src="${escapeHtml(avatarUrl)}"
+                                                alt="${escapeHtml(patientName)}"
+                                                loading="lazy"
+                                                data-ui-error="action-65226e9bb18e" data-ui-error-arg-0="&lt;span&gt;${window.uiAttribute(escapeHtml(patientInitials))}&lt;/span&gt;"
+                                            >
+                                        `
                     : `
-                                        <span>
-                                            ${escapeHtml(patientInitials)}
-                                        </span>
-                                    `
+                                            <span>
+                                                ${escapeHtml(patientInitials)}
+                                            </span>
+                                        `
                 }
                 </span>
 
@@ -916,13 +915,13 @@
 
                     ${patientEmail
                     ? `
-                                    <div class="global-record-subline">
-                                        <span class="ui-muted-text">
-                                            <i class="fa-regular fa-envelope"></i>
-                                            ${escapeHtml(patientEmail)}
-                                        </span>
-                                    </div>
-                                `
+                                        <div class="global-record-subline">
+                                            <span class="ui-muted-text">
+                                                <i class="fa-regular fa-envelope"></i>
+                                                ${escapeHtml(patientEmail)}
+                                            </span>
+                                        </div>
+                                    `
                     : ''
                 }
 
@@ -932,10 +931,10 @@
 
             ${tags.length
                     ? `
-                                <div class="global-record-subline">
-                                    ${tags.join('')}
-                                </div>
-                            `
+                                    <div class="global-record-subline">
+                                        ${tags.join('')}
+                                    </div>
+                                `
                     : ''
                 }
 

@@ -592,7 +592,7 @@
                 </span>
 
                 <x-button id="clearAllChipsBtn" type="button" variant="secondary" size="sm"
-                    icon="fa-solid fa-rotate-left" class="filter-clear-all">
+                    class="filter-clear-all">
                     Clear All
                 </x-button>
 
@@ -695,7 +695,7 @@
             'BSME',
             'BSBA - MM',
             'BSED
-                                                            - MATH',
+                                                                - MATH',
             'DOMT',
         ] as $course)
                     <label class="choice-chip">
@@ -2034,7 +2034,7 @@
                         class="empty-state-btn"
                         data-patient-clear-filters
                     >
-                        <i class="fa-solid fa-rotate-left"></i>
+                        
                         Clear filters
                     </button>
                 ` : '',

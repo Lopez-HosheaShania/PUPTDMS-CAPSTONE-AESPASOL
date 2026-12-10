@@ -30,7 +30,7 @@
 
             <x-page-banner title="System Settings" subtitle="Manage notification preferences, backups, and system behavior.">
                 <x-slot:actions>
-                    <x-button id="settingsBannerSaveBtn" type="button" variant="secondary" icon="fa-solid fa-floppy-disk"
+                    <x-button id="settingsBannerSaveBtn" type="button" variant="secondary"
                         class="settings-banner-save" data-settings-save data-ui-click="action-57cd63974b29">
                         Save Changes
                     </x-button>
@@ -264,85 +264,6 @@
                                     </div>
                                 </div>
                             @endif
-
-                            {{-- Temporarily hidden: Clinic Info
-                        <div id="tab-clinic" class="settings-section">
-                            <div class="section-card">
-                                <div class="section-card-hdr">
-                                    <div class="section-card-hdr-left">
-                                        <i class="fa-solid fa-hospital text-[#8B0000]"></i>
-                                        <h2 class="font-bold text-gray-800 text-sm">Clinic Information</h2>
-                                    </div>
-                                </div>
-                                <div class="section-card-body">
-                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                                        <div class="md:col-span-2">
-                                            <label class="form-label">Clinic Name</label>
-                                            <input type="text" name="clinic_name" class="form-ctrl"
-                                                placeholder="Clinic name"
-                                                value="{{ old('clinic_name', $settings['clinic_name']->value ?? 'PUP Taguig Dental Clinic') }}"
-                                                disabled>
-                                            <div class="setting-note">This setting is locked for now.</div>
-                                        </div>
-
-                                        <div>
-                                            <label class="form-label">Contact Number</label>
-                                            <input type="text" name="contact_number" class="form-ctrl"
-                                                placeholder="+63 ..."
-                                                value="{{ old('contact_number', $settings['contact_number']->value ?? '') }}"
-                                                disabled>
-                                            <div class="setting-note">This setting is locked for now.</div>
-                                        </div>
-
-                                        <div>
-                                            <label class="form-label">Email Address</label>
-                                            <input type="email" name="email_address" class="form-ctrl"
-                                                placeholder="email@example.com"
-                                                value="{{ old('email_address', $settings['email_address']->value ?? '') }}"
-                                                disabled>
-                                            <div class="setting-note">This setting is locked for now.</div>
-                                        </div>
-
-                                        <div class="md:col-span-2">
-                                            <label class="form-label">Address</label>
-                                            <input type="text" name="address" class="form-ctrl"
-                                                placeholder="Full address"
-                                                value="{{ old('address', $settings['address']->value ?? '') }}"
-                                                disabled>
-                                            <div class="setting-note">This setting is locked for now.</div>
-                                        </div>
-
-                                        <div>
-                                            <label class="form-label">Operating Since</label>
-                                            <input type="text" name="operating_since" class="form-ctrl"
-                                                placeholder="Year"
-                                                value="{{ old('operating_since', $settings['operating_since']->value ?? '1998') }}"
-                                                disabled>
-                                            <div class="setting-note">This setting is locked for now.</div>
-                                        </div>
-
-                                        <div>
-                                            <label class="form-label">Accreditation No.</label>
-                                            <input type="text" name="accreditation_no" class="form-ctrl"
-                                                placeholder="License / accreditation number"
-                                                value="{{ old('accreditation_no', $settings['accreditation_no']->value ?? '') }}"
-                                                disabled>
-                                            <div class="setting-note">This setting is locked for now.</div>
-                                        </div>
-                                    </div>
-
-                                    <div>
-                                        <label class="form-label">Clinic Description</label>
-                                        <textarea name="description" class="form-ctrl resize-none" rows="3"
-                                            placeholder="Short description shown on patient portal…"
-                                            disabled>{{ old('description', $settings['description']->value ?? 'The PUP Taguig Dental Clinic provides free dental services to PUP students, faculty, and staff.') }}</textarea>
-                                        <div class="setting-note">This setting is locked for now.</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        --}}
 
                             @if ($canManageNotificationSettings)
                                 <div id="tab-notifications"
@@ -692,7 +613,6 @@
 
                                     <button type="button" id="settingsResetDefaultsBtn" class="btn-reset-defaults"
                                         data-ui-click="action-96e8179179ff">
-                                        <i class="fa-solid fa-rotate-left"></i>
                                         <span>Reset Defaults</span>
                                     </button>
 
@@ -703,7 +623,6 @@
 
                                     <button type="button" id="settingsSaveFloatBtn" class="btn-save-float"
                                         data-settings-save data-ui-click="action-57cd63974b29">
-                                        <i class="fa-solid fa-floppy-disk"></i>
                                         <span>Save Changes</span>
                                     </button>
 
@@ -718,61 +637,48 @@
     </main>
 
     @if ($canManageRetention)
-        <div id="retentionPasswordDialog" class="ui-modal modal-theme-primary" aria-hidden="true">
-            <div class="ui-modal-card modal-sm" role="dialog" aria-modal="true"
-                aria-labelledby="retentionPasswordTitle" aria-describedby="retentionPasswordDescription">
-                <div class="modal-hd">
-                    <div class="modal-heading">
-                        <div class="modal-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></div>
-                        <div class="modal-copy">
-                            <h2 id="retentionPasswordTitle" class="modal-title">Confirm retention change</h2>
-                            <p id="retentionPasswordDescription" class="modal-subtitle">Enter your current admin password
-                                to confirm this retention change.</p>
-                        </div>
-                    </div>
-                    <button type="button" class="modal-x" data-modal-close="retentionPasswordDialog"
-                        aria-label="Close password confirmation">
-                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-                    </button>
+        <x-modal id="retentionPasswordDialog" title="Confirm retention change"
+            subtitle="Enter your current admin password to confirm this retention change."
+            icon="fa-solid fa-lock"
+            theme="primary" size="sm"
+            title-id="retentionPasswordTitle"
+            body-class="modal-form-grid"
+            subtitle-id="retentionPasswordDescription"
+            description-id="retentionPasswordDescription"
+            close-label="Close password confirmation">
+            <div class="global-confirm-alert">
+                <div>
+                    <p>Policy change</p><strong id="retentionPasswordSummary"></strong>
                 </div>
-                <div class="modal-bd modal-form-grid">
-                    <div class="global-confirm-alert">
-                        <i class="fa-solid fa-clock" aria-hidden="true"></i>
-                        <div>
-                            <p>Policy change</p><strong id="retentionPasswordSummary"></strong>
-                        </div>
-                    </div>
-                    <div class="global-form-group">
-                        <label for="retentionPassword" class="global-form-label">Your admin password <span
-                                class="required-mark">*</span></label>
-                        <div class="global-control-wrap">
-                            <i class="fa-solid fa-lock global-control-icon" aria-hidden="true"></i>
-                            <input id="retentionPassword" name="password" type="password"
-                                class="form-input-custom global-form-icon" autocomplete="current-password" required
-                                maxlength="1024" data-modal-initial-focus>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-ft">
-    <x-button
-        id="retentionPasswordCancel"
-        type="button"
-        variant="secondary"
-        data-modal-close="retentionPasswordDialog"
-    >
-        Cancel
-    </x-button>
-
-    <x-button
-        id="retentionPasswordConfirm"
-        type="button"
-        variant="primary"
-    >
-        Confirm and save
-    </x-button>
-</div>
             </div>
-        </div>
+            <div class="global-form-group">
+                <label for="retentionPassword" class="global-form-label">Your admin password <span
+                        class="required-mark">*</span></label>
+                <div class="global-control-wrap">
+                    <input id="retentionPassword" name="password" type="password"
+                        class="form-input-custom" autocomplete="current-password" required
+                        maxlength="1024" data-modal-initial-focus>
+                </div>
+            </div>
+            <x-slot:footer>
+                <x-button
+                    id="retentionPasswordCancel"
+                    type="button"
+                    variant="secondary"
+                    data-modal-close="retentionPasswordDialog"
+                >
+                    Cancel
+                </x-button>
+
+                <x-button
+                    id="retentionPasswordConfirm"
+                    type="button"
+                    variant="primary"
+                >
+                    Confirm and save
+                </x-button>
+            </x-slot:footer>
+        </x-modal>
         @foreach ($retentionPolicies as $policy)
             <form id="retention-period-{{ $policy->id }}" action="{{ route('admin.retention.update', $policy) }}"
                 method="POST" hidden data-global-validation
@@ -1404,3 +1310,4 @@
         });
     </script>
 @endsection
+

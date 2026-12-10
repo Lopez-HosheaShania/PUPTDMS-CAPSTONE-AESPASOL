@@ -63,8 +63,7 @@
                     <span>View Only</span>
                 </span>
             @else
-                <x-button id="editExistingSignatureBtn" type="button" variant="secondary" size="sm"
-                    icon="fa-solid fa-pen">
+                <x-button id="editExistingSignatureBtn" type="button" variant="secondary" size="sm">
                     Edit Signature
                 </x-button>
             @endif
@@ -271,10 +270,6 @@
 
                             <div class="modal-heading">
 
-                                <span class="modal-icon">
-                                    <i class="fa-solid fa-signature"></i>
-                                </span>
-
                                 <div class="modal-copy">
 
                                     <h3 id="signatureExpandedTitle" class="modal-title">
@@ -299,13 +294,9 @@
 
                         </div>
 
-
                         <div class="modal-bd modal-preview-body" data-signature-modal-body>
 
-                            {{-- Modal-local validation message --}}
                             <p class="global-field-error hidden" data-signature-modal-error>
-
-                                <i class="fa-solid fa-circle-exclamation"></i>
 
                                 <span data-signature-modal-error-text></span>
 
