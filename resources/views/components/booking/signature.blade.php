@@ -21,60 +21,67 @@
         $drawTitle ?? ($isDrawOnly ? "Draw the patient's signature here" : 'Or draw your signature here');
 
     $resolvedDrawHelp = 'Draw the signature using a mouse, finger, or stylus.';
-@endphp
 
+    $isReport = $mode === 'report';
+
+    $signatureMaxSize = $isReport ? 2 : 25;
+@endphp
 
 <div class="booking-section-card signature-booking-section-card" data-global-field data-booking-signature
     data-signature-mode="{{ $isDrawOnly ? 'draw-only' : $mode }}"
+    data-signature-required="{{ $required ? 'true' : 'false' }}"
     data-has-existing-signature="{{ $hasExistingSignature ? 'true' : 'false' }}"
     data-signature-validation-url="{{ $mode === 'patient' ? route('book.appointment.validate-signature') : '' }}"
-    data-signature-drawn-prefix="{{ $drawnFilePrefix ?? ($mode === 'draw-only' ? 'walk-in-signature' : 'drawn-signature') }}">
+    data-signature-drawn-prefix="{{ $drawnFilePrefix ?? ($mode === 'draw-only' ? 'walk-in-signature' : 'drawn-signature') }}"
+    @if ($isReport) data-discard-track
+        data-discard-key="reportSignatureDrawing"
+        data-discard-value="0" @endif>
 
     <div class="signature-full-row">
+        @unless ($isReport)
+            <div class="signature-existing-card {{ $hasExistingSignature ? '' : 'hidden' }}" data-existing-signature-card>
 
-        <div class="signature-existing-card {{ $hasExistingSignature ? '' : 'hidden' }}" data-existing-signature-card>
+                <div class="signature-existing-header">
+                    <i class="fa-solid fa-circle-check"></i>
 
-            <div class="signature-existing-header">
-                <i class="fa-solid fa-circle-check"></i>
-
-                <div>
-                    <p class="signature-existing-title">
-                        Existing signature on file
-                    </p>
+                    <div>
+                        <p class="signature-existing-title">
+                            Existing signature on file
+                        </p>
+                    </div>
                 </div>
-            </div>
 
-            <div class="signature-existing-preview {{ $existingSignatureUrl ? '' : 'hidden' }}"
-                data-existing-signature-preview>
-                <img src="{{ $existingSignatureUrl ?? '' }}" alt="Existing signature" data-existing-signature-image>
-            </div>
+                <div class="signature-existing-preview {{ $existingSignatureUrl ? '' : 'hidden' }}"
+                    data-existing-signature-preview>
+                    <img src="{{ $existingSignatureUrl ?? '' }}" alt="Existing signature" data-existing-signature-image>
+                </div>
 
-            <p class="signature-existing-help">
+                <p class="signature-existing-help">
+                    @if ($isReadOnly)
+                        The patient's previously saved signature is shown for reference and cannot be edited here.
+                    @else
+                        Your previously verified signature will be reused.
+                    @endif
+                </p>
+
                 @if ($isReadOnly)
-                    The patient's previously saved signature is shown for reference and cannot be edited here.
+                    <span class="booking-summary-view-only">
+                        <i class="fa-regular fa-eye"></i>
+                        <span>View Only</span>
+                    </span>
                 @else
-                    Your previously verified signature will be reused.
+                    <x-button id="editExistingSignatureBtn" type="button" variant="secondary" size="sm">
+                        Edit Signature
+                    </x-button>
                 @endif
-            </p>
 
-            @if ($isReadOnly)
-                <span class="booking-summary-view-only">
-                    <i class="fa-regular fa-eye"></i>
-                    <span>View Only</span>
-                </span>
-            @else
-                <x-button id="editExistingSignatureBtn" type="button" variant="secondary" size="sm"
-                    icon="fa-solid fa-pen">
-                    Edit Signature
-                </x-button>
+            </div>
+
+            @if (!$isReadOnly)
+                <input type="hidden" @if ($inputName) name="reuse_existing_signature" @endif
+                    id="reuse_existing_signature" value="{{ $hasExistingSignature ? '1' : '0' }}">
             @endif
-
-        </div>
-
-        @if (!$isReadOnly)
-            <input type="hidden" @if ($inputName) name="reuse_existing_signature" @endif
-                id="reuse_existing_signature" value="{{ $hasExistingSignature ? '1' : '0' }}">
-        @endif
+        @endunless
 
         @if (!$isReadOnly)
 
@@ -131,21 +138,21 @@
                                 <div class="signature-pad-actions">
 
                                     <x-button id="signatureUndoBtn" type="button" variant="secondary" size="sm"
-                                        icon="fa-solid fa-rotate-left" data-signature-undo data-tooltip="Undo"
-                                        data-tooltip-tone="neutral" aria-label="Undo signature stroke">
-                                        <span class="signature-action-label">Undo</span>
+                                        data-signature-undo data-tooltip="Undo" data-tooltip-tone="neutral"
+                                        aria-label="Undo signature stroke">
+                                        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
                                     </x-button>
 
                                     <x-button id="signatureRedoBtn" type="button" variant="secondary" size="sm"
-                                        icon="fa-solid fa-rotate-right" data-signature-redo data-tooltip="Redo"
-                                        data-tooltip-tone="neutral" aria-label="Redo signature stroke">
-                                        <span class="signature-action-label">Redo</span>
+                                        data-signature-redo data-tooltip="Redo" data-tooltip-tone="neutral"
+                                        aria-label="Redo signature stroke">
+                                        <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
                                     </x-button>
 
                                     <x-button id="signatureClearBtn" type="button" variant="secondary" size="sm"
-                                        icon="fa-solid fa-eraser" data-signature-clear data-tooltip="Clear"
-                                        data-tooltip-tone="neutral" aria-label="Clear signature">
-                                        <span class="signature-action-label">Clear</span>
+                                        data-signature-clear data-tooltip="Clear" data-tooltip-tone="neutral"
+                                        aria-label="Clear signature">
+                                        <i class="fa-solid fa-eraser" aria-hidden="true"></i>
                                     </x-button>
 
                                     <x-button id="signatureUseDrawnBtn" type="button" variant="primary" size="sm"
@@ -162,37 +169,41 @@
                     <div class="signature-methods-grid">
 
                         <div class="file-upload-zone signature-upload-card">
-
                             <p class="signature-method-title">
                                 Upload your signature
                             </p>
 
                             <div class="signature-upload-content">
 
-                                <span class="signature-upload-icon">
-                                    <i class="fa-regular fa-image"></i>
-                                </span>
+                                @unless ($isReport)
+                                    <span class="signature-upload-icon">
+                                        <i class="fa-regular fa-image"></i>
+                                    </span>
+                                @endunless
 
                                 <p class="signature-upload-title" data-signature-upload-title
-                                    data-default-title="Select your file or drag and drop">
-                                    Select your file or drag and drop
+                                    data-default-title="{{ $isReport ? 'Select your file' : 'Select your file or drag and drop' }}">
+
+                                    {{ $isReport ? 'Select your file' : 'Select your file or drag and drop' }}
                                 </p>
 
                                 <small class="signature-upload-help">
-                                    JPG, PNG, up to 25 MB
+                                    JPG, PNG, up to {{ $signatureMaxSize }} MB
                                 </small>
 
                                 <label class="ui-btn ui-btn-primary ui-btn-sm cursor-pointer">
-                                    <i class="fa-solid fa-upload"></i>
                                     Browse
+
                                     <input type="file"
                                         @if ($inputName) name="{{ $inputName }}" @endif
-                                        id="{{ $inputId }}" data-signature-input class="hidden"
-                                        accept=".jpg,.jpeg,.png">
-                                    <input type="hidden"
-                                        @if ($inputName) name="signature_source" @endif
-                                        id="signature_source" value="">
+                                        id="{{ $inputId }}" data-signature-input
+                                        class="{{ $isReport ? 'sr-only' : 'hidden' }}" accept=".jpg,.jpeg,.png"
+                                        @if ($isReport) aria-describedby="signatureFileStatus signatureUploadError" @endif>
                                 </label>
+
+                                <input type="hidden" @if ($inputName) name="signature_source" @endif
+                                    id="{{ $isReport ? 'reportSignatureSource' : 'signature_source' }}"
+                                    data-signature-source value="{{ $isReport ? 'upload' : '' }}">
 
                             </div>
                         </div>
@@ -230,24 +241,21 @@
                                 <div class="signature-pad-actions">
 
                                     <x-button id="signatureUndoBtn" type="button" variant="secondary"
-                                        size="sm" icon="fa-solid fa-rotate-left" data-signature-undo
-                                        data-tooltip="Undo" data-tooltip-tone="neutral"
-                                        aria-label="Undo signature stroke">
-                                        <span class="signature-action-label">Undo</span>
+                                        size="sm" data-signature-undo data-tooltip="Undo"
+                                        data-tooltip-tone="neutral" aria-label="Undo signature stroke">
+                                        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
                                     </x-button>
 
                                     <x-button id="signatureRedoBtn" type="button" variant="secondary"
-                                        size="sm" icon="fa-solid fa-rotate-right" data-signature-redo
-                                        data-tooltip="Redo" data-tooltip-tone="neutral"
-                                        aria-label="Redo signature stroke">
-                                        <span class="signature-action-label">Redo</span>
+                                        size="sm" data-signature-redo data-tooltip="Redo"
+                                        data-tooltip-tone="neutral" aria-label="Redo signature stroke">
+                                        <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
                                     </x-button>
 
                                     <x-button id="signatureClearBtn" type="button" variant="secondary"
-                                        size="sm" icon="fa-solid fa-eraser" data-signature-clear
-                                        data-tooltip="Clear" data-tooltip-tone="neutral"
-                                        aria-label="Clear signature">
-                                        <span class="signature-action-label">Clear</span>
+                                        size="sm" data-signature-clear data-tooltip="Clear"
+                                        data-tooltip-tone="neutral" aria-label="Clear signature">
+                                        <i class="fa-solid fa-eraser" aria-hidden="true"></i>
                                     </x-button>
 
                                     <x-button id="signatureUseDrawnBtn" type="button" variant="primary"
@@ -270,10 +278,6 @@
                         <div class="modal-hd">
 
                             <div class="modal-heading">
-
-                                <span class="modal-icon">
-                                    <i class="fa-solid fa-signature"></i>
-                                </span>
 
                                 <div class="modal-copy">
 
@@ -299,13 +303,9 @@
 
                         </div>
 
-
                         <div class="modal-bd modal-preview-body" data-signature-modal-body>
 
-                            {{-- Modal-local validation message --}}
                             <p class="global-field-error hidden" data-signature-modal-error>
-
-                                <i class="fa-solid fa-circle-exclamation"></i>
 
                                 <span data-signature-modal-error-text></span>
 
@@ -326,13 +326,17 @@
 
             </div>
         @endif
-        @if ($inputName)
+
+        @if ($inputName && !$isReport)
             @error($inputName)
                 <p class="global-field-error show">
-                    <i class="fa-solid fa-circle-exclamation"></i>
                     {{ $message }}
                 </p>
             @enderror
+        @endif
+
+        @if ($isReport)
+            {{ $slot }}
         @endif
 
     </div>

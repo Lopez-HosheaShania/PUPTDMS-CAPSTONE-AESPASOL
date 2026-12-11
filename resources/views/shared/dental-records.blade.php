@@ -81,7 +81,7 @@
             @else
                 <x-page-banner title="Dental Records" class="mt-2 mb-6" actions-class="admin-banner-actions">
                     <x-slot:actions>
-                        <x-button :href="route($routePrefix . '.reports')" variant="primary" icon="fa-solid fa-chart-column">
+                        <x-button :href="route($routePrefix . '.reports')" variant="primary">
                             View Reports & Analytics
                         </x-button>
                     </x-slot:actions>
@@ -118,10 +118,10 @@
                             </div>
 
                             <div class="table-toolbar-actions">
-                                <button id="dentalRecordFilterBtn" type="button" class="global-filter-btn"
+                                <button id="dentalRecordFilterBtn" type="button" class="global-filter-btn ui-text-control"
                                     aria-pressed="false" data-ui-click="action-5916d2256d78" data-tooltip="Filter"
                                     data-tooltip-tone="neutral">
-                                    <i class="fa-solid fa-sliders"></i>
+
                                     <span>Filters</span>
                                     <span id="dentalRecordFilterBadge" class="filter-badge"></span>
                                 </button>
@@ -131,11 +131,9 @@
                                     grid-view="#dentalRecordGridView" list-label="List" grid-label="Grid" />
 
                                 <button id="dentalRecordFilterResetBtn" type="button"
-                                    class="global-filter-reset-btn hidden" title="Reset filters"
+                                    class="global-filter-reset-btn ui-text-control hidden" title="Reset filters"
                                     aria-label="Reset dental record filters" data-ui-click="action-451e2fc88763"
-                                    data-tooltip="Reset filters" data-tooltip-tone="neutral">
-                                    <i class="fa-solid fa-rotate-left"></i>
-                                </button>
+                                    data-tooltip="Reset filters" data-tooltip-tone="neutral">Reset</button>
                             </div>
                         </div>
                     </div>
@@ -191,13 +189,13 @@
 
                                                 $dentistName = trim((string) $dentistName);
 
-                                                if ($dentistName === '' || in_array($dentistName, ['—', '-'], true)) {
+                                                if ($dentistName === '' || in_array($dentistName, ['â€”', '-'], true)) {
                                                     $dentistName = 'Unassigned';
                                                 }
 
                                                 $procedure = trim((string) ($record->procedure ?? ''));
 
-                                                if ($procedure === '' || in_array($procedure, ['—', '-'], true)) {
+                                                if ($procedure === '' || in_array($procedure, ['â€”', '-'], true)) {
                                                     $procedure = 'Unassigned';
                                                 }
                                                 $recordDate = null;
@@ -464,8 +462,7 @@
 
                         <div class="quick-actions-list">
                             @if (!$isDentistView)
-                                <a href="{{ route($routePrefix . '.reports') }}"
-                                    class="quick-action quick-action-card">
+                                <a href="{{ route($routePrefix . '.reports') }}" class="quick-action quick-action-card">
                                     <span class="quick-action-icon">
                                         <i class="fa-solid fa-chart-column"></i>
                                     </span>
@@ -510,8 +507,8 @@
             <div class="filter-active-header">
                 <span class="filter-active-title">Active Filters</span>
 
-                <x-button type="button" variant="secondary" size="sm" icon="fa-solid fa-rotate-left"
-                    class="filter-clear-all" data-ui-click="action-46ebb44a144d">
+                <x-button type="button" variant="secondary" size="sm" class="filter-clear-all"
+                    data-ui-click="action-46ebb44a144d">
                     Clear All
                 </x-button>
             </div>
@@ -624,9 +621,6 @@
         <div class="ui-modal-card record-modal-wide">
             <div class="modal-hd appointment-modal-header">
                 <div class="modal-heading">
-                    <div class="appointment-modal-header-icon">
-                        <i class="fa-solid fa-notes-medical"></i>
-                    </div>
                     <div class="appointment-modal-header-copy">
                         <h3 id="dentalRecordDetailsModalTitle" class="appointment-modal-title">
                             Dental Record Details
@@ -641,9 +635,7 @@
 
             <div id="dentalRecordDetailsModalBody" class="modal-bd">
                 <div class="text-center py-8">
-                    <div class="empty-state-icon !w-[64px] !h-[64px] !rounded-2xl !mb-4">
-                        <i class="fa-solid fa-notes-medical !text-[26px]"></i>
-                    </div>
+
                     <h3 class="empty-state-title !text-[15px]">Select a dental record</h3>
                     <p class="empty-state-sub !text-[13px] !mt-2">The full answered patient form will appear here.</p>
                 </div>
@@ -661,7 +653,6 @@
         <section class="booking-summary-card">
             <div class="booking-summary-card-header flex items-center justify-between gap-4 w-full">
                 <div class="flex items-center gap-2 min-w-0">
-                    <i class="fa-solid fa-tooth"></i>
                     <span>Odontogram</span>
                 </div>
             </div>
@@ -772,7 +763,6 @@
             <section class="booking-summary-card">
                 <div class="booking-summary-card-header flex items-center justify-between gap-4 w-full">
                     <div class="flex items-center gap-2 min-w-0">
-                        <i class="fa-solid ${escapeHtml(icon)}"></i>
                         <span>${escapeHtml(title)}</span>
                     </div>
                 </div>
@@ -880,9 +870,7 @@
                     'fa-tooth',
                     `
                     <div class="empty-state empty-state-compact">
-                        <div class="empty-state-icon">
-                            <i class="fa-solid fa-tooth"></i>
-                        </div>
+                        
                         <h3 class="empty-state-title">No odontogram recorded</h3>
                         <p class="empty-state-sub">No odontogram was recorded for this appointment.</p>
                     </div>
@@ -937,12 +925,12 @@
             'Emergency Contact',
             'fa-phone',
             `
-                                                                                                    <div class="grid grid-cols-1 gap-y-1 sm:grid-cols-3 sm:gap-x-8">
-                                                                                                        ${reviewRow('Name', emergencyContact.name || 'N/A')}
-                                                                                                        ${reviewRow('Number', emergencyContact.number || 'N/A')}
-                                                                                                        ${reviewRow('Relation', emergencyContact.relation || 'N/A')}
-                                                                                                    </div>
-                                                                                                `
+                                                                                                        <div class="grid grid-cols-1 gap-y-1 sm:grid-cols-3 sm:gap-x-8">
+                                                                                                            ${reviewRow('Name', emergencyContact.name || 'N/A')}
+                                                                                                            ${reviewRow('Number', emergencyContact.number || 'N/A')}
+                                                                                                            ${reviewRow('Relation', emergencyContact.relation || 'N/A')}
+                                                                                                        </div>
+                                                                                                    `
         )}
 
                 ${sections
@@ -990,7 +978,7 @@
             modalTitle.textContent = 'Loading record...';
             modalBody.innerHTML = `
             <div class="text-center py-10 text-gray-300">
-                <i class="fa-solid fa-spinner fa-spin text-2xl"></i>
+                Loading record details...
             </div>`;
             openDentalRecordDetailsModal();
 
@@ -1014,9 +1002,7 @@
                 modalTitle.textContent = 'Unable to load record';
                 modalBody.innerHTML = `
                 <div class="text-center py-8">
-                    <div class="empty-state-icon !w-[64px] !h-[64px] !rounded-2xl !mb-4">
-                        <i class="fa-solid fa-triangle-exclamation !text-[26px]"></i>
-                    </div>
+                    
                     <h3 class="empty-state-title !text-[15px]">Failed to load details</h3>
                     <p class="empty-state-sub !text-[13px] !mt-2">Please try opening the record again.</p>
                 </div>`;
@@ -1587,7 +1573,7 @@
                         class="empty-state-btn"
                         data-empty-action="clear-filters"
                     >
-                        <i class="fa-solid fa-rotate-left"></i>
+                        
                         Clear filters
                     </button>
                 `,

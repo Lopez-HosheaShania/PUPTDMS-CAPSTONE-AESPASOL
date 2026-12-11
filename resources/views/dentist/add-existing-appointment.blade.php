@@ -216,15 +216,14 @@
         title="Appointment Details Confirmed" subtitle="The existing appointment information has been saved successfully."
         header-icon="fa-check" section-icon="fa-file-circle-check" section-eyebrow="Record Status"
         section-title="Ready for odontogram"
-        section-message="The appointment intake has been recorded and is ready for clinical charting."
-        detail-label="Status" result-title="Recorded" message-title="Appointment details"
-        message-id="existingAppointmentConfirmMessage">
+        section-message="The appointment intake has been recorded and is ready for clinical charting." detail-label="Status"
+        result-title="Recorded" message-title="Appointment details" message-id="existingAppointmentConfirmMessage">
         <p class="confirmed-modal-message">
             The existing appointment was recorded successfully.
         </p>
 
         <x-slot:footer>
-            <x-button id="continueToOdontogramBtn" type="button" variant="primary" icon="fa-solid fa-arrow-right">
+            <x-button id="continueToOdontogramBtn" type="button" variant="primary">
                 Continue to Odontogram
             </x-button>
         </x-slot:footer>
@@ -659,8 +658,6 @@
                 bookingWorkflow
                     ?.setNextButton({
                         label: 'Confirm Appointment',
-
-                        icon: 'fa-chevron-right',
                     });
             }
 
@@ -681,8 +678,6 @@
                 bookingWorkflow
                     ?.setNextButton({
                         label: 'Continue to Odontogram',
-
-                        icon: 'fa-arrow-right',
                     });
             }
 
@@ -869,10 +864,10 @@
                 ${diseaseLabels
                         .map(
                             label => `
-                                                                                        <span class="booking-summary-tag">
-                                                                                            ${label}
-                                                                                        </span>
-                                                                                    `
+                                                                                            <span class="booking-summary-tag">
+                                                                                                ${label}
+                                                                                            </span>
+                                                                                        `
                         )
                         .join('')}
 
@@ -952,11 +947,11 @@
 
             ${viewOnly
                     ? `
-                            <span class="booking-summary-view-only ml-auto">
-                                <i class="fa-regular fa-eye"></i>
-                                <span>View Only</span>
-                            </span>
-                        `
+                                <span class="booking-summary-view-only ml-auto">
+                                    <i class="fa-regular fa-eye"></i>
+                                    <span>View Only</span>
+                                </span>
+                            `
                     : ''
                 }
 
@@ -1017,78 +1012,78 @@
 
                 const dentalHistoryBody = `
             ${subSection("Basic Info", `
-                                                                                    ${row("Last Dental Visit", get("last_dental_visit"))}
-                                                                                    ${row("Previous Dentist", get("previous_dentist"))}
-                                                                                `)}
+                                                                                        ${row("Last Dental Visit", get("last_dental_visit"))}
+                                                                                        ${row("Previous Dentist", get("previous_dentist"))}
+                                                                                    `)}
 
             ${subSection("Dental Symptoms", `
-                                                                                    ${row("Bleeding Gums", get("dental_answers[bleeding_gums]"))}
-                                                                                    ${row("Sensitive (Hot/Cold)", get("dental_answers[sensitive_temp]"))}
-                                                                                    ${row("Sensitive (Sweets/Sour)", get("dental_answers[sensitive_taste]"))}
-                                                                                    ${row("Tooth Pain", get("dental_answers[tooth_pain]"))}
-                                                                                    ${row("Sores/Lumps", get("dental_answers[sores]"))}
-                                                                                    ${row("Jaw Injuries", get("dental_answers[injuries]"))}
-                                                                                `)}
+                                                                                        ${row("Bleeding Gums", get("dental_answers[bleeding_gums]"))}
+                                                                                        ${row("Sensitive (Hot/Cold)", get("dental_answers[sensitive_temp]"))}
+                                                                                        ${row("Sensitive (Sweets/Sour)", get("dental_answers[sensitive_taste]"))}
+                                                                                        ${row("Tooth Pain", get("dental_answers[tooth_pain]"))}
+                                                                                        ${row("Sores/Lumps", get("dental_answers[sores]"))}
+                                                                                        ${row("Jaw Injuries", get("dental_answers[injuries]"))}
+                                                                                    `)}
 
             ${subSection("Jaw & Bite Symptoms", `
-                                                                                    ${row("Clicking", get("dental_answers[clicking]"))}
-                                                                                    ${row("Joint Pain", get("dental_answers[joint_pain]"))}
-                                                                                    ${row("Difficulty Moving", get("dental_answers[difficulty_moving]"))}
-                                                                                    ${row("Difficulty Chewing", get("dental_answers[difficulty_chewing]"))}
-                                                                                    ${row("Frequent Headaches", get("dental_answers[jaw_headaches]"))}
-                                                                                    ${row("Grinding/Clenching", get("dental_answers[clench_grind]"))}
-                                                                                    ${row("Lips/Cheek Biting", get("dental_answers[biting]"))}
-                                                                                    ${row("Teeth Loosening", get("dental_answers[teeth_loosening]"))}
-                                                                                    ${row("Food Caught Between Teeth", get("dental_answers[food_teeth]"))}
-                                                                                    ${row("Medicine Reaction", get("dental_answers[med_reaction]"))}
-                                                                                `)}
+                                                                                        ${row("Clicking", get("dental_answers[clicking]"))}
+                                                                                        ${row("Joint Pain", get("dental_answers[joint_pain]"))}
+                                                                                        ${row("Difficulty Moving", get("dental_answers[difficulty_moving]"))}
+                                                                                        ${row("Difficulty Chewing", get("dental_answers[difficulty_chewing]"))}
+                                                                                        ${row("Frequent Headaches", get("dental_answers[jaw_headaches]"))}
+                                                                                        ${row("Grinding/Clenching", get("dental_answers[clench_grind]"))}
+                                                                                        ${row("Lips/Cheek Biting", get("dental_answers[biting]"))}
+                                                                                        ${row("Teeth Loosening", get("dental_answers[teeth_loosening]"))}
+                                                                                        ${row("Food Caught Between Teeth", get("dental_answers[food_teeth]"))}
+                                                                                        ${row("Medicine Reaction", get("dental_answers[med_reaction]"))}
+                                                                                    `)}
 
             ${subSection("Dental Procedures", `
-                                                                                    ${row("Periodontal Treatment", get("dental_answers[periodontal]"))}
-                                                                                    ${row("Difficult Extraction", get("dental_answers[difficult_extraction]"))}
-                                                                                    ${get("dental_answers[difficult_extraction]") === "YES" ? row("Extraction Date", get("extraction_date")) : ""}
-                                                                                    ${row("Prolonged Bleeding", get("dental_answers[prolonged_bleeding]"))}
-                                                                                    ${row("Dentures", get("dental_answers[dentures]"))}
-                                                                                    ${get("dental_answers[dentures]") === "YES" ? row("Dentures Placement Date", get("dentures_date")) : ""}
-                                                                                    ${row("Orthodontic Treatment", get("dental_answers[ortho_treatment]"))}
-                                                                                    ${get("dental_answers[ortho_treatment]") === "YES" ? row("Orthodontic Completion Date", get("ortho_date")) : ""}
-                                                                                `)}
+                                                                                        ${row("Periodontal Treatment", get("dental_answers[periodontal]"))}
+                                                                                        ${row("Difficult Extraction", get("dental_answers[difficult_extraction]"))}
+                                                                                        ${get("dental_answers[difficult_extraction]") === "YES" ? row("Extraction Date", get("extraction_date")) : ""}
+                                                                                        ${row("Prolonged Bleeding", get("dental_answers[prolonged_bleeding]"))}
+                                                                                        ${row("Dentures", get("dental_answers[dentures]"))}
+                                                                                        ${get("dental_answers[dentures]") === "YES" ? row("Dentures Placement Date", get("dentures_date")) : ""}
+                                                                                        ${row("Orthodontic Treatment", get("dental_answers[ortho_treatment]"))}
+                                                                                        ${get("dental_answers[ortho_treatment]") === "YES" ? row("Orthodontic Completion Date", get("ortho_date")) : ""}
+                                                                                    `)}
 
             ${fullWidthSection("Additional Concerns", `
-                                                                                    ${get("additional_concerns") !== "N/A" && String(get("additional_concerns")).trim() !== ""
-                                ? get("additional_concerns")
-                                : '<span class="text-[#9e9690] italic">No additional concerns provided.</span>'}
-                                                                                `)}
+                                                                                        ${get("additional_concerns") !== "N/A" && String(get("additional_concerns")).trim() !== ""
+                                    ? get("additional_concerns")
+                                    : '<span class="text-[#9e9690] italic">No additional concerns provided.</span>'}
+                                                                                    `)}
         `;
 
                 const medicalHistoryBody = `
             ${subSection("General Health", `
-                                                                                    ${row("Good Health", get("medical_answers[good_health]"))}
-                                                                                    ${get("medical_answers[good_health]") === "NO" ? row("Health Details", get("medical_answers[good_health_details]")) : ""}
-                                                                                    ${row("Had Medical Exam", get("medical_answers[had_medical_exam]"))}
-                                                                                    ${get("medical_answers[had_medical_exam]") === "YES" ? row("Medical Exam Date", get("medical_answers[medical_exam_date]")) : ""}
-                                                                                    ${row("Under Treatment", get("medical_answers[under_treatment]"))}
-                                                                                    ${get("medical_answers[under_treatment]") === "YES" ? row("Treatment Details", get("medical_answers[treatment_details]")) : ""}
-                                                                                    ${row("Hospitalized", get("medical_answers[hospitalized]"))}
-                                                                                    ${get("medical_answers[hospitalized]") === "YES" ? row("Hospital Details", get("medical_answers[hospital_details]")) : ""}
-                                                                                `)}
+                                                                                        ${row("Good Health", get("medical_answers[good_health]"))}
+                                                                                        ${get("medical_answers[good_health]") === "NO" ? row("Health Details", get("medical_answers[good_health_details]")) : ""}
+                                                                                        ${row("Had Medical Exam", get("medical_answers[had_medical_exam]"))}
+                                                                                        ${get("medical_answers[had_medical_exam]") === "YES" ? row("Medical Exam Date", get("medical_answers[medical_exam_date]")) : ""}
+                                                                                        ${row("Under Treatment", get("medical_answers[under_treatment]"))}
+                                                                                        ${get("medical_answers[under_treatment]") === "YES" ? row("Treatment Details", get("medical_answers[treatment_details]")) : ""}
+                                                                                        ${row("Hospitalized", get("medical_answers[hospitalized]"))}
+                                                                                        ${get("medical_answers[hospitalized]") === "YES" ? row("Hospital Details", get("medical_answers[hospital_details]")) : ""}
+                                                                                    `)}
 
             ${subSection("Allergies", `
-                                                                                    ${row("Allergy (Medicine)", get("medical_answers[allergy_medicine]"))}
-                                                                                    ${row("Allergy (Food)", get("medical_answers[allergy_food]"))}
-                                                                                    ${optionalRow("Allergy (Others)", get("medical_answers[allergy_others]"))}
-                                                                                `)}
+                                                                                        ${row("Allergy (Medicine)", get("medical_answers[allergy_medicine]"))}
+                                                                                        ${row("Allergy (Food)", get("medical_answers[allergy_food]"))}
+                                                                                        ${optionalRow("Allergy (Others)", get("medical_answers[allergy_others]"))}
+                                                                                    `)}
 
             ${subSection("Medications", `
-                                                                                    ${row("Medication", get("medical_answers[medication]"))}
-                                                                                    ${get("medical_answers[medication]") === "YES" ? row("Medication Details", get("medical_answers[medication_details]")) : ""}
-                                                                                `)}
+                                                                                        ${row("Medication", get("medical_answers[medication]"))}
+                                                                                        ${get("medical_answers[medication]") === "YES" ? row("Medication Details", get("medical_answers[medication_details]")) : ""}
+                                                                                    `)}
 
             ${isFemalePatient ? subSection("For Women Only", `
-                                                                                    ${row("Pregnant", get("medical_answers[pregnant]"))}
-                                                                                    ${row("Nursing", get("medical_answers[nursing]"))}
-                                                                                    ${row("Birth Control Pills", get("medical_answers[birth_control]"))}
-                                                                                `) : ""}
+                                                                                        ${row("Pregnant", get("medical_answers[pregnant]"))}
+                                                                                        ${row("Nursing", get("medical_answers[nursing]"))}
+                                                                                        ${row("Birth Control Pills", get("medical_answers[birth_control]"))}
+                                                                                    `) : ""}
 
             ${fullWidthSection(
                 "Medical Conditions",
@@ -1096,16 +1091,16 @@
             )}
 
             ${subSection("Tobacco Use", `
-                                                                                    ${row("Tobacco Use", get("medical_answers[tobacco_use]"))}
-                                                                                    ${get("medical_answers[tobacco_use]") === "YES" ? row("Amount Per Day", get("medical_answers[tobacco_per_day]")) : ""}
-                                                                                    ${get("medical_answers[tobacco_use]") === "YES" ? row("Amount Per Week", get("medical_answers[tobacco_per_week]")) : ""}
-                                                                                `)}
+                                                                                        ${row("Tobacco Use", get("medical_answers[tobacco_use]"))}
+                                                                                        ${get("medical_answers[tobacco_use]") === "YES" ? row("Amount Per Day", get("medical_answers[tobacco_per_day]")) : ""}
+                                                                                        ${get("medical_answers[tobacco_use]") === "YES" ? row("Amount Per Week", get("medical_answers[tobacco_per_week]")) : ""}
+                                                                                    `)}
 
             ${subSection("Do You Suffer From", `
-                                                                                    ${row("Headaches", get("medical_answers[headaches]"))}
-                                                                                    ${row("Earaches", get("medical_answers[earaches]"))}
-                                                                                    ${row("Neck Aches", get("medical_answers[neck_aches]"))}
-                                                                                `)}
+                                                                                        ${row("Headaches", get("medical_answers[headaches]"))}
+                                                                                        ${row("Earaches", get("medical_answers[earaches]"))}
+                                                                                        ${row("Neck Aches", get("medical_answers[neck_aches]"))}
+                                                                                    `)}
         `;
 
                 const hasExistingSignature =
@@ -1151,12 +1146,12 @@
 
                 reviewGrid.innerHTML = `
             ${summaryCard("Appointment Details", "fa-calendar-check", `
-                                                                                    <div class="grid grid-cols-1 gap-y-1">
-                                                                                        ${row("Service", get("service_type"))}
-                                                                                        ${row("Date", get("appointment_date"))}
-                                                                                        ${row("Time", toDisplayTime(get("appointment_time")) || 'N/A')}
-                                                                                    </div>
-                                                                                `)}
+                                                                                        <div class="grid grid-cols-1 gap-y-1">
+                                                                                            ${row("Service", get("service_type"))}
+                                                                                            ${row("Date", get("appointment_date"))}
+                                                                                            ${row("Time", toDisplayTime(get("appointment_time")) || 'N/A')}
+                                                                                        </div>
+                                                                                    `)}
           ${summaryCard(
                 "Dental History",
                 "fa-tooth",
@@ -1177,23 +1172,23 @@ ${summaryCard(
                 "Emergency Contact",
                 "fa-phone",
                 `
-                            <div class="grid grid-cols-1 gap-y-1">
-                                ${row(
-                                "Name",
-                                get("emergency_person")
-                            )}
+                                <div class="grid grid-cols-1 gap-y-1">
+                                    ${row(
+                                    "Name",
+                                    get("emergency_person")
+                                )}
 
-                                ${row(
-                                "Number",
-                                get("emergency_number")
-                            )}
+                                    ${row(
+                                    "Number",
+                                    get("emergency_number")
+                                )}
 
-                                ${row(
-                                "Relation",
-                                get("emergency_relation")
-                            )}
-                            </div>
-                        `
+                                    ${row(
+                                    "Relation",
+                                    get("emergency_relation")
+                                )}
+                                </div>
+                            `
             )}
 
     ${summaryCard(
@@ -1517,8 +1512,6 @@ ${summaryCard(
                 bookingWorkflow
                     ?.setNextButton({
                         label: 'Continue to Odontogram',
-
-                        icon: 'fa-arrow-right',
                     });
             }
 
@@ -1601,9 +1594,6 @@ ${summaryCard(
         <div class="confirmed-modal-schedule-grid">
 
             <div class="confirmed-modal-schedule-item">
-                <div class="confirmed-modal-schedule-icon">
-                    <i class="fa-solid fa-user"></i>
-                </div>
 
                 <div>
                     <span class="confirmed-modal-schedule-label">
@@ -1617,9 +1607,6 @@ ${summaryCard(
             </div>
 
             <div class="confirmed-modal-schedule-item">
-                <div class="confirmed-modal-schedule-icon">
-                    <i class="fa-solid fa-tooth"></i>
-                </div>
 
                 <div>
                     <span class="confirmed-modal-schedule-label">
@@ -1633,9 +1620,6 @@ ${summaryCard(
             </div>
 
             <div class="confirmed-modal-schedule-item">
-                <div class="confirmed-modal-schedule-icon">
-                    <i class="fa-regular fa-calendar"></i>
-                </div>
 
                 <div>
                     <span class="confirmed-modal-schedule-label">
@@ -1653,7 +1637,6 @@ ${summaryCard(
         </div>
 
         <div class="confirmed-modal-schedule-note">
-            <i class="fa-solid fa-circle-info"></i>
 
             <span>
                 The appointment details are saved.

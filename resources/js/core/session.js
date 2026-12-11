@@ -114,11 +114,6 @@ function initSessionTimeoutModal() {
         button.disabled = true;
 
         button.innerHTML = `
-            <i
-                class="fa-solid fa-spinner fa-spin"
-                aria-hidden="true">
-            </i>
-
             <span>${label}</span>
         `;
     };
@@ -1105,64 +1100,181 @@ function initSessionTimeoutModal() {
     });
 }
 
-function acceptTerms() {
-    window.closeModal?.(
-        'termsModal'
+async function acceptTerms() {
+    const modal = document.getElementById('termsModal');
+
+    if (!modal || modal.dataset.showTerms !== 'true') return;
+
+    const checkbox = modal.querySelector(
+        '[data-terms-checkbox]'
     );
+
+    const continueBtn = modal.querySelector(
+        '[data-terms-continue]'
+    );
+
+    const errorEl = document.getElementById(
+        'termsCheckboxError'
+    );
+
+    if (!checkbox || !continueBtn || continueBtn.disabled) {
+        return;
+    }
+
+    if (!checkbox.checked) {
+        errorEl?.classList.add('show');
+
+        checkbox.setAttribute('aria-invalid', 'true');
+
+        checkbox.focus({
+            preventScroll: true,
+        });
+
+        return;
+    }
+
+    errorEl?.classList.remove('show');
+
+    checkbox.setAttribute('aria-invalid', 'false');
+
+    const acceptUrl = modal.dataset.termsAcceptUrl;
+
+    const csrfToken = document.querySelector(
+        'meta[name="csrf-token"]'
+    )?.content;
+
+    const originalContent = continueBtn.innerHTML;
+
+    continueBtn.disabled = true;
+    checkbox.disabled = true;
+
+    continueBtn.textContent = 'Processing...';
+
+    try {
+        const response = await fetch(acceptUrl, {
+            method: 'POST',
+            credentials: 'same-origin',
+            cache: 'no-store',
+
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRF-TOKEN': csrfToken || '',
+            },
+
+            body: JSON.stringify({
+                accepted: checkbox.checked,
+            }),
+        });
+
+        if (
+            response.status === 401 ||
+            response.status === 419
+        ) {
+            await window.handleInvalidSessionResponse?.(
+                {},
+                response.status
+            );
+
+            throw new Error(
+                'Your session could not be verified.'
+            );
+        }
+
+        const data = await response.json();
+
+        if (!response.ok || data.success !== true) {
+            throw new Error(
+                data.message ||
+                'Unable to accept Terms and Conditions.'
+            );
+        }
+
+        window.queueLoginToastAfterTerms?.();
+
+        modal.dataset.showTerms = 'false';
+
+        window.location.reload();
+
+    } catch (error) {
+        checkbox.disabled = false;
+        continueBtn.disabled = false;
+
+        continueBtn.innerHTML = originalContent;
+
+        if (typeof window.showToast === 'function') {
+            window.showToast(
+                'Acceptance Failed',
+                error.message ||
+                'Unable to continue. Please try again.',
+                'error'
+            );
+        } else {
+            window.alert(
+                error.message ||
+                'Unable to continue. Please try again.'
+            );
+        }
+    }
 }
 
+
 function initTermsModal() {
-    const modal =
-        document.getElementById(
-            'termsModal'
-        );
-
-    if (!modal) return;
-
-    const checkbox =
-        modal.querySelector(
-            '#termsCheckbox, [data-terms-checkbox]'
-        );
-
-    const continueBtn =
-        modal.querySelector(
-            '#termsContinueBtn, [data-terms-continue]'
-        );
+    const modal = document.getElementById('termsModal');
 
     if (
-        checkbox &&
-        continueBtn
+        !modal ||
+        modal.dataset.termsInitialized === 'true' ||
+        modal.dataset.showTerms !== 'true'
     ) {
-        checkbox.checked = false;
-        continueBtn.disabled = true;
-
-        checkbox.addEventListener(
-            'change',
-            () => {
-                continueBtn.disabled =
-                    !checkbox.checked;
-            }
-        );
-
-        continueBtn.addEventListener(
-            'click',
-            acceptTerms
-        );
+        return;
     }
 
-    const shouldShow =
-        modal.dataset.showTerms ===
-        'true';
+    const checkbox = modal.querySelector(
+        '[data-terms-checkbox]'
+    );
 
-    if (shouldShow) {
-        requestAnimationFrame(
-            () => {
-                window.openModal?.(
-                    'termsModal'
-                );
-            }
-        );
-    }
+    const continueBtn = modal.querySelector(
+        '[data-terms-continue]'
+    );
+
+    const errorEl = document.getElementById(
+        'termsCheckboxError'
+    );
+
+    if (!checkbox || !continueBtn) return;
+
+    modal.dataset.termsInitialized = 'true';
+
+    checkbox.checked = false;
+    checkbox.disabled = false;
+
+    continueBtn.disabled = false;
+
+    errorEl?.classList.remove('show');
+
+    checkbox.setAttribute('aria-invalid', 'false');
+
+    checkbox.addEventListener('change', () => {
+        if (checkbox.checked) {
+            errorEl?.classList.remove('show');
+
+            checkbox.setAttribute(
+                'aria-invalid',
+                'false'
+            );
+        }
+    });
+
+    continueBtn.addEventListener(
+        'click',
+        acceptTerms
+    );
+
+    requestAnimationFrame(() => {
+        window.openModal?.('termsModal');
+    });
 }
 
 document.addEventListener(

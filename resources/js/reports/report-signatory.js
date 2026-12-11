@@ -19,7 +19,6 @@ function initReportSignatory() {
     const clear = form.querySelector('#clearSignatureSelection');
     const save = form.querySelector('[type="submit"]');
     const saveLabel = save.querySelector('[data-signatory-save-label]');
-    const saveIcon = save.querySelector('i');
     const savedSource = image.getAttribute('src');
     let objectUrl;
     let controller;
@@ -38,39 +37,35 @@ function initReportSignatory() {
         saveLabel.textContent = checking
             ? (signatureOrigin === 'drawn' ? 'Preparing signature...' : 'Checking signature...')
             : submitting ? 'Saving...' : 'Save';
-        saveIcon?.classList.toggle('fa-check', !busy);
-        saveIcon?.classList.toggle('fa-spinner', busy);
-        saveIcon?.classList.toggle('fa-spin', busy);
     }
 
     window.bindFormInputValidation(form.parentElement);
     window.BookingSignature.init(modal);
-    const drawing = form.querySelector('[data-report-signature-drawing]');
-    const drawingRoot = drawing.querySelector('[data-booking-signature]');
+
+    const drawingRoot = form.querySelector(
+        '[data-booking-signature][data-signature-mode="report"]'
+    );
+
     const drawingController = window.BookingSignature.get(drawingRoot);
 
-    drawing.addEventListener('toggle', () => {
-        if (drawing.open) requestAnimationFrame(() => drawingController.resize());
-    });
+    const signatureRequired =
+        drawingRoot.dataset.signatureRequired === 'true';
+
     document.addEventListener('ui-modal:opened', event => {
-        if (event.detail?.modal === modal && drawing.open) {
-            requestAnimationFrame(() => drawingController.resize());
+        if (event.detail?.modal === modal) {
+            requestAnimationFrame(() => {
+                drawingController.resize();
+            });
         }
     });
-    drawingRoot.addEventListener('booking-signature:ready', event => {
-        if (!event.detail?.file) return;
-        const transfer = new DataTransfer();
-        transfer.items.add(event.detail.file);
-        input.files = transfer.files;
-        drawingPending = false;
-        input.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { source: 'drawn' } }));
-    });
+
     drawingRoot.addEventListener('booking-signature:changed', () => {
         drawingPending = !drawingController.isBlank();
-        if (signatureOrigin === 'drawn') {
-            input.value = '';
-            validateSelection();
-        }
+
+        drawingRoot.dataset.discardValue =
+            drawingPending ? '1' : '0';
+
+        validateSelection();
     });
 
     function showError(message) {
@@ -109,6 +104,18 @@ function initReportSignatory() {
 
         const file = input.files[0];
         const isDrawn = signatureOrigin === 'drawn';
+
+        const uploadTitle = drawingRoot.querySelector(
+            '[data-signature-upload-title]'
+        );
+
+        if (uploadTitle) {
+            uploadTitle.textContent =
+                file && !isDrawn
+                    ? file.name
+                    : uploadTitle.dataset.defaultTitle;
+        }
+
         sourceInput.value = file && isDrawn ? 'drawn' : 'upload';
         clear.hidden = !file;
         if (!file) return;
@@ -194,50 +201,96 @@ function initReportSignatory() {
 
     [[name, /[^\p{L}\p{M} ]/u], [license, /[^0-9]/]].forEach(([field, invalid]) => {
         field?.addEventListener('beforeinput', event => {
-            if (!event.isComposing && event.inputType === 'insertText' && event.data && invalid.test(event.data)) {
+            if (!event.isComposing &&
+                event.inputType === 'insertText' &&
+                event.data &&
+                invalid.test(event.data)) {
+
                 event.preventDefault();
             }
-        });
-        field?.addEventListener('blur', () => {
-            field.value = field.value.trim();
-            window.validateFormInputField(field);
         });
     });
 
     input.addEventListener('change', event => {
-        signatureOrigin = event.detail?.source === 'drawn' ? 'drawn' : 'upload';
-        if (signatureOrigin === 'upload') {
-            drawingController.clear();
-            drawingPending = false;
-        }
-        validateSelection();
-    });
-    clear.addEventListener('click', () => {
-        input.value = '';
-        input.dispatchEvent(new Event('change', { bubbles: true }));
-        input.focus();
-    });
-    form.addEventListener('reset', () => requestAnimationFrame(() => {
-        drawingController.clear();
+        signatureOrigin =
+            event.detail?.source === 'drawn'
+                ? 'drawn'
+                : 'upload';
+
         drawingPending = false;
+        drawingRoot.dataset.discardValue = '0';
+
         validateSelection();
-    }));
+    });
+
+    clear.addEventListener('click', () => {
+        signatureOrigin = 'upload';
+
+        drawingController.clear();
+    });
+
+    form.addEventListener('reset', () => {
+        signatureOrigin = 'upload';
+        drawingPending = false;
+
+        drawingController.closeExpandedSignature();
+        drawingController.clear();
+
+        drawingRoot.dataset.discardValue = '0';
+
+        submitting = false;
+
+        syncSaveState();
+    });
+
+    window.discardReportSignatoryChanges = function (targetForm) {
+        if (targetForm !== form) return false;
+
+        form.reset();
+
+        [name, license].forEach(field => {
+            if (!field) return;
+
+            field.setCustomValidity('');
+            window.clearFormInputValidation?.(field);
+        });
+
+        window.DiscardChanges?.captureForm(form);
+
+        return true;
+    };
+
     form.addEventListener('submit', () => {
         name.value = name.value.trim();
         if (license) license.value = license.value.trim();
     }, true);
+
     form.addEventListener('submit', event => {
         const fieldsValid = window.validateGlobalForm(form).valid;
         const file = input.files[0];
-        const signatureValid = !checking && !drawingPending && (file ? verifiedFile === file : !input.required);
 
-        if (submitting || !fieldsValid || !signatureValid) {
+        const signatureValid =
+            !checking &&
+            !drawingPending &&
+            (file ? verifiedFile === file : !signatureRequired);
+
+        if (event.defaultPrevented || submitting || !fieldsValid || !signatureValid) {
             event.preventDefault();
-            if (!signatureValid) {
-                showError(drawingPending ? 'Click Use Signature to apply your drawing, or clear the pad.' :
-                    checking ? 'Please wait while the signature is being checked.' :
-                    validationError || 'Please upload a valid signature image.');
+
+            if (!submitting) {
+                window.DiscardChanges?.markNotSubmitting(form);
             }
+
+            if (!signatureValid) {
+                showError(
+                    drawingPending
+                        ? 'Click Use Signature to apply your drawing, or clear the pad.'
+                        : checking
+                            ? 'Please wait while the signature is being checked.'
+                            : validationError || 'Please provide a valid signature.'
+                );
+            }
+
             return;
         }
 

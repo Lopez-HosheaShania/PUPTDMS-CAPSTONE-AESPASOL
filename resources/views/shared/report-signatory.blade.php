@@ -9,41 +9,35 @@
         $preparerLabel = \App\Services\ReportSignatory::preparerLabel(auth()->user());
     @endphp
 
-    <x-modal id="reportSignatoryModal" :title="$isPreparerSignatory ? $preparerLabel . ' signatory' : 'Report signatory'" title-id="reportSignatoryTitle" :subtitle="$isPreparerSignatory
-        ? 'Set your name and signature for the Prepared by section of reports.'
-        : 'Set the dentist details printed on your report PDFs.'"
-        subtitle-id="reportSignatorySubtitle" icon="fa-solid fa-signature" size="md" theme="primary"
-        body-class="modal-scroll-body" form-id="reportSignatoryForm" form-class="modal-card-form" :form-attributes="[
+    <x-modal id="reportSignatoryModal" :title="$isPreparerSignatory ? $preparerLabel . ' Signatory' : 'Report Signatory'" title-id="reportSignatoryTitle" :subtitle="$isPreparerSignatory
+        ? 'Manage your name and signature for official clinic reports.'
+        : 'Manage your name, license number, and signature for official clinic reports.'"
+        subtitle-id="reportSignatorySubtitle" description-id="reportSignatorySubtitle" size="lg" theme="primary"
+        body-class="modal-scroll-body" form-id="reportSignatoryForm" form-class="modal-card-form" :close-attributes="[
+            'data-discard-close' => 'reportSignatoryModal',
+        ]"
+        :form-attributes="[
             'action' => route('reports.signatory.update'),
             'method' => 'POST',
             'enctype' => 'multipart/form-data',
-        
             'data-global-validation' => '',
             'data-discard-form' => '',
-        
             'data-signatory-validation-url' => route('reports.signatory.validate-signature'),
-        
             'data-signatory-has-errors' => $errors->reportSignatory->any() ? 'true' : 'false',
-        
             'data-signatory-saved' => session('report_signatory_saved'),
-        
-            'data-discard-title' => 'Discard signatory changes?',
-        
-            'data-discard-subtitle' => 'Your report signatory has not been saved.',
-        
-            'data-discard-message' =>
-                'Your changes to the signatory details will be removed. Do you want to discard these changes?',
+            'data-discard-handler' => 'discardReportSignatoryChanges',
+            'data-discard-title' => 'Discard changes?',
+            'data-discard-subtitle' => 'You have unsaved signatory details.',
+            'data-discard-message' => 'Your unsaved changes will be lost. Do you want to continue?',
         ]">
         @csrf
         @method('PUT')
-
-        <input type="hidden" name="signature_source" id="reportSignatureSource" value="upload">
 
         <div class="modal-form-grid">
 
             @if ($errors->reportSignatory->any())
                 <div role="alert" class="modal-error-banner">
-                    <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+
 
                     <ul>
                         @foreach ($errors->reportSignatory->all() as $error)
@@ -78,44 +72,12 @@
 
             </div>
 
-            <x-form-field label="Signature image" for="signatorySignature" :required="!$signatory" :show-error="false"
-                class="modal-field modal-form-grid">
-                <div class="report-signature-upload">
-
-                    <input id="signatorySignature" name="signature" type="file" accept="image/png,image/jpeg"
-                        @required(!$signatory) aria-describedby="signatureFileStatus signatureUploadError">
-
-                    <span class="report-signature-upload-icon" aria-hidden="true">
-                        <i class="fa-solid fa-arrow-up-from-bracket"></i>
-                    </span>
-
-                    <div class="report-signature-upload-copy">
-                        <strong>Upload your signature</strong>
-                        <span>
-                            PNG or JPG
-                            <span aria-hidden="true">&middot;</span>
-                            Maximum 2 MB
-                        </span>
-                    </div>
-
-                    <span class="report-signature-upload-action" aria-hidden="true">
-                        Browse files
-                    </span>
-                </div>
-
-                <details data-report-signature-drawing>
-                    <summary class="ui-btn ui-btn-secondary ui-btn-sm">
-                        <i class="fa-solid fa-pen" aria-hidden="true"></i>
-                        Draw signature
-                    </summary>
-
-                    <x-booking.signature mode="draw-only" label="Draw your signature"
-                        drawn-file-prefix="drawn-signature" draw-title="Draw your signature here" :input-name="false"
-                        input-id="reportDrawnSignature" :required="false" :show-result="false" />
-                </details>
-
+            <x-booking.signature mode="report" label="Signature image" draw-title="Draw your signature here"
+                input-name="signature" input-id="signatorySignature" drawn-file-prefix="drawn-signature"
+                :required="!$signatory?->signaturePath()" :show-result="false">
                 <div id="signaturePreview" class="report-signature-preview"
                     @if (!$signatory?->signaturePath()) hidden @endif>
+
                     <div class="report-signature-preview-heading">
                         <span id="signaturePreviewLabel">
                             Saved signature
@@ -133,25 +95,25 @@
                     </div>
                 </div>
 
-                <p id="signatureFileStatus" class="report-signature-file-status" role="status" hidden></p>
+                <p id="signatureFileStatus" class="report-signature-file-status" role="status" hidden>
+                </p>
 
                 <p id="signatureUploadError" class="global-field-error" data-error-for="signatorySignature"
-                    role="alert" aria-hidden="true"></p>
-            </x-form-field>
+                    role="alert" aria-hidden="true">
+                </p>
+            </x-booking.signature>
 
         </div>
 
-        <div class="modal-ft">
-            <x-button type="button" variant="secondary" data-discard-form data-discard-close="reportSignatoryModal">
+        <x-slot:footer>
+            <x-button type="button" variant="secondary" data-discard-close="reportSignatoryModal">
                 Cancel
             </x-button>
 
-            <x-button type="submit" variant="primary" icon="fa-solid fa-check">
-                <span data-signatory-save-label>
-                    Save
-                </span>
+            <x-button type="submit" variant="primary">
+                <span data-signatory-save-label>Save</span>
             </x-button>
-        </div>
+        </x-slot:footer>
 
     </x-modal>
 @endif

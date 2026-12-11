@@ -1303,7 +1303,7 @@
 
                 <button id="clearAllChipsBtn" type="button" class="filter-clear-all ui-btn ui-btn-secondary ui-btn-sm">
 
-                    <i class="fa-solid fa-rotate-left"></i>
+
                     <span>Clear All</span>
                 </button>
             </div>
@@ -2161,7 +2161,7 @@
                     type="button"
                     class="empty-state-btn"
                     data-appointment-clear-filters>
-                    <i class="fa-solid fa-rotate-left"></i>
+                    
                     Clear filters
                 </button>
             `

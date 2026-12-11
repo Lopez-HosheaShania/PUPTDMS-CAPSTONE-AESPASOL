@@ -5,10 +5,6 @@
         <div class="modal-hd appointment-modal-header">
             <div class="modal-heading">
 
-                <div class="appointment-modal-header-icon">
-                    <i class="fa-solid fa-file-medical"></i>
-                </div>
-
                 <div class="appointment-modal-header-copy">
                     <h3 id="recordModalTitle" class="appointment-modal-title">
                         <span id="m_service">—</span>
@@ -52,9 +48,7 @@
                                 <span id="recordEditedVersion">
                                     v1
                                 </span>
-
                                 ·
-
                                 <span id="recordViewHistoryCount">
                                     0
                                 </span>
@@ -157,8 +151,6 @@
                     <div class="global-label-meta">
                         <a href="#" id="recordModalEditBtn" class="ui-btn ui-btn-primary ui-btn-sm" hidden>
 
-                            <i class="fa-solid fa-pen-to-square"></i>
-
                             <span>
                                 Edit Odontogram
                             </span>
@@ -168,8 +160,6 @@
                 </div>
 
                 <div id="recordEditLockNotice" class="global-confirm-alert mb-4" hidden>
-                    <i class="fa-solid fa-lock"></i>
-
                     <div>
                         <strong>
                             Editing period expired
@@ -201,8 +191,6 @@
                 <summary class="global-accordion-summary">
 
                     <span class="global-accordion-left">
-
-                        <i class="fa-solid fa-clock-rotate-left"></i>
 
                         <span class="global-accordion-title">
                             Edit History

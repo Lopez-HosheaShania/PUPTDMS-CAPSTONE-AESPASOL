@@ -1,15 +1,30 @@
 function closeCustomSelect(wrapper) {
     const menu = wrapper.customSelectMenu;
+
     if (menu?.classList.contains('is-portaled')) {
         menu.classList.remove('is-portaled');
+        menu.removeAttribute('data-modal-portal');
+
         wrapper.appendChild(menu);
-        for (const property of ['left', 'right', 'top', 'bottom', 'width']) {
+
+        for (const property of [
+            'left',
+            'right',
+            'top',
+            'bottom',
+            'width'
+        ]) {
             menu.style.removeProperty(property);
         }
     }
 
-    wrapper.classList.remove('is-open', 'drop-up');
-    wrapper.querySelector('.custom-select-button')?.setAttribute('aria-expanded', 'false');
+    wrapper.classList.remove(
+        'is-open',
+        'drop-up'
+    );
+
+    wrapper.querySelector('.custom-select-button')
+        ?.setAttribute('aria-expanded', 'false');
 }
 
 function closeCustomSelects(except = null) {
@@ -236,7 +251,6 @@ function positionCustomSelectMenu(
         );
 
     if (wrapper.querySelector('select[data-custom-select-floating]')) {
-        // Keep the global menu outside overflow containers such as scrollable tables.
         const width = Math.min(buttonRect.width, window.innerWidth - 16);
         menu.classList.add('is-portaled');
         menu.style.width = `${width}px`;
@@ -244,6 +258,7 @@ function positionCustomSelectMenu(
         menu.style.right = 'auto';
         menu.style.top = shouldOpenUp ? 'auto' : `${buttonRect.bottom + 8}px`;
         menu.style.bottom = shouldOpenUp ? `${window.innerHeight - buttonRect.top + 8}px` : 'auto';
+        menu.setAttribute('data-modal-portal', '');
         document.body.appendChild(menu);
     } else if (filterPanel) {
         const panelRect =
@@ -469,21 +484,55 @@ window.addEventListener('resize', () => closeCustomSelects());
 document.addEventListener('pointerdown', event => {
     if (
         event.target.closest?.(
-            '.custom-select'
+            '.custom-select, .custom-select-menu.is-portaled'
         )
     ) {
         return;
     }
 
     closeCustomSelects();
-}
-);
+});
 
 document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
         closeCustomSelects();
     }
 });
+
+document.addEventListener('ui-modal:opened', () => {
+    closeCustomSelects();
+});
+
+document.addEventListener('ui-modal:closed', event => {
+    const modal = event.detail?.modal;
+
+    if (!modal) return;
+
+    modal.querySelectorAll('.custom-select.is-open')
+        .forEach(wrapper => {
+            closeCustomSelect(wrapper);
+        });
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+
+    const wrapper =
+        document.querySelector('.custom-select.is-open');
+
+    if (!wrapper) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    closeCustomSelects();
+
+    wrapper.querySelector('.custom-select-button')
+        ?.focus({
+            preventScroll: true
+        });
+
+}, true);
 
 window.initCustomSelects = initCustomSelects;
 window.syncCustomSelect = syncCustomSelect;

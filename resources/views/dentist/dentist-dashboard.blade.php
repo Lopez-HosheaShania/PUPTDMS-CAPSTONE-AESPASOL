@@ -290,27 +290,11 @@
 
     </main>
 
-    <x-modal id="statusModal" title="Close the Clinic" title-id="statusModalTitle" size="sm" theme="danger"
-        :show-close="false" :card-attributes="[
+    <x-modal id="statusModal" title="Close the Clinic" title-id="statusModalTitle"
+        subtitle="Change your current clinic availability." subtitle-id="statusModalSubtitle"
+        icon="fa-solid fa-door-closed" size="sm" theme="danger" :show-close="false" :card-attributes="[
             'data-ui-click' => 'action-22499e15f3ee',
         ]">
-        <x-slot:header>
-            <div class="modal-heading">
-
-                <div class="modal-copy">
-
-                    <h2 id="statusModalTitle" class="modal-title">
-                        Close the Clinic
-                    </h2>
-
-                    <p id="statusModalSubtitle" class="modal-subtitle">
-                        Change your current clinic availability.
-                    </p>
-
-                </div>
-
-            </div>
-        </x-slot:header>
 
         <div id="statusModalAlert" class="global-confirm-alert">
             <div>
@@ -750,10 +734,10 @@ ${isToday ? 'is-today' : ''}
 ${
 hasAppointments
 ? `
-                                                                                                                                                                                                                                                                                                                                        <span class="upcoming-date-badge">
-                                                                                                                                                                                                                                                                                                                                        ${count}
-                                                                                                                                                                                                                                                                                                                                        </span>
-                                                                                                                                                                                                                                                                                                                                        `
+                                                                                                                                                                                                                                                                                                                                            <span class="upcoming-date-badge">
+                                                                                                                                                                                                                                                                                                                                            ${count}
+                                                                                                                                                                                                                                                                                                                                            </span>
+                                                                                                                                                                                                                                                                                                                                            `
 : ''
 }
 
@@ -810,19 +794,19 @@ ${buildAvatar(
             ${buildAppointmentTypeIcons(appt)}
 
             ${appt.is_reserved ? `
-                                                                            <span class="status-pill status-today shrink-0"
-                                                                                data-tooltip="${escHtml(
-                                                                                    appt.reserved_title
-                                                                                        ? `Reserved: ${appt.reserved_title}`
-                                                                                        : 'Reserved appointment'
-                                                                                )}"
-                                                                                data-tooltip-tone="neutral"
-                                                                                aria-label="Reserved appointment"
-                                                                                tabindex="0">
-                                                                                <i class="fa-solid fa-calendar-check"></i>
-                                                                                <span>Reserved</span>
-                                                                            </span>
-                                                                        ` : ''}
+                                                                                <span class="status-pill status-today shrink-0"
+                                                                                    data-tooltip="${escHtml(
+                                                                                        appt.reserved_title
+                                                                                            ? `Reserved: ${appt.reserved_title}`
+                                                                                            : 'Reserved appointment'
+                                                                                    )}"
+                                                                                    data-tooltip-tone="neutral"
+                                                                                    aria-label="Reserved appointment"
+                                                                                    tabindex="0">
+                                                                                    <i class="fa-solid fa-calendar-check"></i>
+                                                                                    <span>Reserved</span>
+                                                                                </span>
+                                                                            ` : ''}
 
         </div>
 
@@ -2154,6 +2138,7 @@ Medicine inventory records will appear here once items are available.
             const modal = document.getElementById('statusModal');
             const title = document.getElementById('statusModalTitle');
             const subtitle = document.getElementById('statusModalSubtitle');
+            const headerIcon = modal?.querySelector('.modal-hd .modal-icon i');
             const alertTitle = document.getElementById('statusModalAlertTitle');
             const body = document.getElementById('statusModalBody');
             const confirmBtn = document.getElementById('confirmStatusBtn');
@@ -2174,6 +2159,8 @@ Medicine inventory records will appear here once items are available.
                 modal.classList.add('modal-theme-danger');
 
                 title.textContent = 'Close the Clinic';
+                subtitle.textContent = 'Change your current clinic availability.';
+                if (headerIcon) headerIcon.className = 'fa-solid fa-door-closed';
                 alertTitle.textContent = 'Mark clinic as OUT?';
 
                 body.textContent =
@@ -2185,6 +2172,7 @@ Medicine inventory records will appear here once items are available.
                 modal.classList.add('modal-theme-success');
 
                 title.textContent = 'Open the Clinic';
+                if (headerIcon) headerIcon.className = 'fa-solid fa-door-open';
                 subtitle.textContent = 'You are about to mark yourself as IN.';
                 alertTitle.textContent = 'Mark clinic as IN?';
 
@@ -2479,34 +2467,34 @@ data-tooltip-tone="view"
 ${
 canReschedule
 ? `
-                                                                                                                                                                                                                                                                                                                                        <button
-                                                                                                                                                                                                                                                                                                                                        type="button"
-                                                                                                                                                                                                                                                                                                                                        class="ui-action-btn ui-action-warning"
-                                                                                                                                                                                                                                                                                                                                        aria-label="Reschedule appointment"
-                                                                                                                                                                                                                                                                                                                                        data-tooltip="Reschedule appointment"
-                                                                                                                                                                                                                                                                                                                                        data-tooltip-tone="reschedule"
-                                                                                                                                                                                                                                                                                                                                        data-ui-click="action-9ac3a192f5ae" data-ui-click-arg-0="${window.uiAttribute(escJs(appt.id))}" data-ui-click-arg-1="${window.uiAttribute(safeName)}" data-ui-click-arg-2="${window.uiAttribute(safeSchedule)}" data-ui-click-arg-3="${window.uiAttribute(safeService)}" data-ui-click-arg-4="${window.uiAttribute(escJs(appt.rescheduleUrl || '#'))}"
-                                                                                                                                                                                                                                                                                                                                        >
-                                                                                                                                                                                                                                                                                                                                        <i class="fa-solid fa-rotate-right"></i>
-                                                                                                                                                                                                                                                                                                                                        </button>
-                                                                                                                                                                                                                                                                                                                                        `
+                                                                                                                                                                                                                                                                                                                                            <button
+                                                                                                                                                                                                                                                                                                                                            type="button"
+                                                                                                                                                                                                                                                                                                                                            class="ui-action-btn ui-action-warning"
+                                                                                                                                                                                                                                                                                                                                            aria-label="Reschedule appointment"
+                                                                                                                                                                                                                                                                                                                                            data-tooltip="Reschedule appointment"
+                                                                                                                                                                                                                                                                                                                                            data-tooltip-tone="reschedule"
+                                                                                                                                                                                                                                                                                                                                            data-ui-click="action-9ac3a192f5ae" data-ui-click-arg-0="${window.uiAttribute(escJs(appt.id))}" data-ui-click-arg-1="${window.uiAttribute(safeName)}" data-ui-click-arg-2="${window.uiAttribute(safeSchedule)}" data-ui-click-arg-3="${window.uiAttribute(safeService)}" data-ui-click-arg-4="${window.uiAttribute(escJs(appt.rescheduleUrl || '#'))}"
+                                                                                                                                                                                                                                                                                                                                            >
+                                                                                                                                                                                                                                                                                                                                            <i class="fa-solid fa-rotate-right"></i>
+                                                                                                                                                                                                                                                                                                                                            </button>
+                                                                                                                                                                                                                                                                                                                                            `
 : ''
 }
 
 ${
 canCancel
 ? `
-                                                                                                                                                                                                                                                                                                                                        <button
-                                                                                                                                                                                                                                                                                                                                        type="button"
-                                                                                                                                                                                                                                                                                                                                        class="ui-action-btn ui-action-delete"
-                                                                                                                                                                                                                                                                                                                                        aria-label="Cancel appointment"
-                                                                                                                                                                                                                                                                                                                                        data-tooltip="Cancel appointment"
-                                                                                                                                                                                                                                                                                                                                        data-tooltip-tone="cancel"
-                                                                                                                                                                                                                                                                                                                                        data-ui-click="action-74913bcfd525" data-ui-click-arg-0="${window.uiAttribute(escJs(appt.cancelUrl || '#'))}" data-ui-click-arg-1="${window.uiAttribute(safeName)}" data-ui-click-arg-2="${window.uiAttribute(safeSchedule)}"
-                                                                                                                                                                                                                                                                                                                                        >
-                                                                                                                                                                                                                                                                                                                                        <i class="fa-solid fa-ban"></i>
-                                                                                                                                                                                                                                                                                                                                        </button>
-                                                                                                                                                                                                                                                                                                                                        `
+                                                                                                                                                                                                                                                                                                                                            <button
+                                                                                                                                                                                                                                                                                                                                            type="button"
+                                                                                                                                                                                                                                                                                                                                            class="ui-action-btn ui-action-delete"
+                                                                                                                                                                                                                                                                                                                                            aria-label="Cancel appointment"
+                                                                                                                                                                                                                                                                                                                                            data-tooltip="Cancel appointment"
+                                                                                                                                                                                                                                                                                                                                            data-tooltip-tone="cancel"
+                                                                                                                                                                                                                                                                                                                                            data-ui-click="action-74913bcfd525" data-ui-click-arg-0="${window.uiAttribute(escJs(appt.cancelUrl || '#'))}" data-ui-click-arg-1="${window.uiAttribute(safeName)}" data-ui-click-arg-2="${window.uiAttribute(safeSchedule)}"
+                                                                                                                                                                                                                                                                                                                                            >
+                                                                                                                                                                                                                                                                                                                                            <i class="fa-solid fa-ban"></i>
+                                                                                                                                                                                                                                                                                                                                            </button>
+                                                                                                                                                                                                                                                                                                                                            `
 : ''
 }
 
@@ -2641,12 +2629,7 @@ ${items}
 
             if (!appointments.length) {
                 listEl.innerHTML =
-                    window.EmptyState?.buildHtml({
-                        title: 'No appointments for this date',
-                        message: 'There are no scheduled patients for this date.',
-                        icon: 'fa-calendar-xmark',
-                        className: 'empty-state-compact'
-                    }) || '';
+                    '<p class="text-sm">There are no scheduled patients for this date.</p>';
 
                 return;
             } else {
@@ -2746,7 +2729,8 @@ aria-label="View ${escHtml(patientName)} profile"
         ${escHtml(patientName)}
     </p>
 
-    ${buildAppointmentTypeIcons(appt)}
+    ${appt.is_walk_in ? '<span class="text-xs">Walk-in</span>' : ''}
+    ${appt.is_follow_up ? '<span class="text-xs">Follow-up</span>' : ''}
 
     <div class="hidden lg:block shrink-0">
         ${buildAppointmentStatus(appt)}
@@ -2794,34 +2778,34 @@ data-tooltip-tone="view"
 ${
 canReschedule
 ? `
-                                                                                                                                                                                                                                                                                                                                        <button
-                                                                                                                                                                                                                                                                                                                                        type="button"
-                                                                                                                                                                                                                                                                                                                                        class="ui-action-btn ui-action-warning"
-                                                                                                                                                                                                                                                                                                                                        aria-label="Reschedule appointment"
-                                                                                                                                                                                                                                                                                                                                        data-tooltip="Reschedule appointment"
-                                                                                                                                                                                                                                                                                                                                        data-tooltip-tone="reschedule"
-                                                                                                                                                                                                                                                                                                                                        data-ui-click="action-c90ced68deff" data-ui-click-arg-0="${window.uiAttribute(escJs(appt.id))}" data-ui-click-arg-1="${window.uiAttribute(safeName)}" data-ui-click-arg-2="${window.uiAttribute(safeSchedule)}" data-ui-click-arg-3="${window.uiAttribute(safeService)}" data-ui-click-arg-4="${window.uiAttribute(escJs(appt.rescheduleUrl || '#'))}"
-                                                                                                                                                                                                                                                                                                                                        >
-                                                                                                                                                                                                                                                                                                                                        <i class="fa-solid fa-rotate-right"></i>
-                                                                                                                                                                                                                                                                                                                                        </button>
-                                                                                                                                                                                                                                                                                                                                        `
+                                                                                                                                                                                                                                                                                                                                            <button
+                                                                                                                                                                                                                                                                                                                                            type="button"
+                                                                                                                                                                                                                                                                                                                                            class="ui-action-btn ui-action-warning"
+                                                                                                                                                                                                                                                                                                                                            aria-label="Reschedule appointment"
+                                                                                                                                                                                                                                                                                                                                            data-tooltip="Reschedule appointment"
+                                                                                                                                                                                                                                                                                                                                            data-tooltip-tone="reschedule"
+                                                                                                                                                                                                                                                                                                                                            data-ui-click="action-c90ced68deff" data-ui-click-arg-0="${window.uiAttribute(escJs(appt.id))}" data-ui-click-arg-1="${window.uiAttribute(safeName)}" data-ui-click-arg-2="${window.uiAttribute(safeSchedule)}" data-ui-click-arg-3="${window.uiAttribute(safeService)}" data-ui-click-arg-4="${window.uiAttribute(escJs(appt.rescheduleUrl || '#'))}"
+                                                                                                                                                                                                                                                                                                                                            >
+                                                                                                                                                                                                                                                                                                                                            <i class="fa-solid fa-rotate-right"></i>
+                                                                                                                                                                                                                                                                                                                                            </button>
+                                                                                                                                                                                                                                                                                                                                            `
 : ''
 }
 
 ${
 canCancel
 ? `
-                                                                                                                                                                                                                                                                                                                                        <button
-                                                                                                                                                                                                                                                                                                                                        type="button"
-                                                                                                                                                                                                                                                                                                                                        class="ui-action-btn ui-action-delete"
-                                                                                                                                                                                                                                                                                                                                        aria-label="Cancel appointment"
-                                                                                                                                                                                                                                                                                                                                        data-tooltip="Cancel appointment"
-                                                                                                                                                                                                                                                                                                                                        data-tooltip-tone="cancel"
-                                                                                                                                                                                                                                                                                                                                        data-ui-click="action-69de2f9aeac1" data-ui-click-arg-0="${window.uiAttribute(escJs(appt.cancelUrl || '#'))}" data-ui-click-arg-1="${window.uiAttribute(safeName)}" data-ui-click-arg-2="${window.uiAttribute(safeSchedule)}"
-                                                                                                                                                                                                                                                                                                                                        >
-                                                                                                                                                                                                                                                                                                                                        <i class="fa-solid fa-ban"></i>
-                                                                                                                                                                                                                                                                                                                                        </button>
-                                                                                                                                                                                                                                                                                                                                        `
+                                                                                                                                                                                                                                                                                                                                            <button
+                                                                                                                                                                                                                                                                                                                                            type="button"
+                                                                                                                                                                                                                                                                                                                                            class="ui-action-btn ui-action-delete"
+                                                                                                                                                                                                                                                                                                                                            aria-label="Cancel appointment"
+                                                                                                                                                                                                                                                                                                                                            data-tooltip="Cancel appointment"
+                                                                                                                                                                                                                                                                                                                                            data-tooltip-tone="cancel"
+                                                                                                                                                                                                                                                                                                                                            data-ui-click="action-69de2f9aeac1" data-ui-click-arg-0="${window.uiAttribute(escJs(appt.cancelUrl || '#'))}" data-ui-click-arg-1="${window.uiAttribute(safeName)}" data-ui-click-arg-2="${window.uiAttribute(safeSchedule)}"
+                                                                                                                                                                                                                                                                                                                                            >
+                                                                                                                                                                                                                                                                                                                                            <i class="fa-solid fa-ban"></i>
+                                                                                                                                                                                                                                                                                                                                            </button>
+                                                                                                                                                                                                                                                                                                                                            `
 : ''
 }
 

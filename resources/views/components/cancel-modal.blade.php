@@ -1,130 +1,86 @@
-<div id="cancelAppointmentModal" class="ui-modal modal-theme-danger" aria-hidden="true" role="dialog" aria-modal="true"
-    aria-labelledby="cancelAppointmentModalTitle" data-ui-click="action-a8a78f310041">
+<x-modal id="cancelAppointmentModal" title="Cancel Appointment" subtitle="This action cannot be undone."
+    icon="fa-solid fa-triangle-exclamation" theme="danger" size="md" data-ui-click="action-a8a78f310041"
+    close-label="Close cancellation modal" :close-attributes="['data-ui-click' => 'action-021a85adb43d']" form-id="cancelAppointmentForm" :form-attributes="[
+        'data-global-validation' => '',
+        'data-discard-form' => '',
+        'data-discard-title' => 'Discard cancellation?',
+        'data-discard-subtitle' => 'A cancellation reason has been selected.',
+        'data-discard-message' =>
+            'The selected cancellation reason will be cleared. Do you want to discard this change?',
+        'novalidate' => 'novalidate',
+    ]">
+    <div class="global-info-profile">
 
-    <div class="ui-modal-card modal-md">
+        <div class="global-info-profile-copy">
 
-        <div class="modal-hd">
+            <span class="global-info-label">
+                Patient
+            </span>
 
-            <div class="modal-heading">
-
-                <div class="modal-icon">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                </div>
-
-                <div class="modal-copy">
-
-                    <h2 id="cancelAppointmentModalTitle" class="modal-title">
-                        Cancel Appointment
-                    </h2>
-
-                    <p class="modal-subtitle">
-                        This action cannot be undone.
-                    </p>
-
-                </div>
-
-            </div>
-
-            <button type="button" data-ui-click="action-021a85adb43d" class="modal-x"
-                aria-label="Close cancellation modal">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
+            <strong id="cancelPatientName" class="global-info-profile-name">
+                            —
+            </strong>
 
         </div>
 
-        <form id="cancelAppointmentForm" data-global-validation data-discard-form
-            data-discard-title="Discard cancellation?" data-discard-subtitle="A cancellation reason has been selected."
-            data-discard-message="The selected cancellation reason will be cleared. Do you want to discard this change?"
-            novalidate>
+    </div>
 
-            <div class="modal-bd">
+    <div class="global-info-grid">
 
-                <div class="global-info-profile">
+        <div class="global-info-item">
 
-                    <div class="global-info-profile-copy">
+            <div class="global-info-copy">
 
-                        <span class="global-info-label">
-                            Patient
-                        </span>
+                <span class="global-info-label">
+                    Scheduled Date
+                </span>
 
-                        <strong id="cancelPatientName" class="global-info-profile-name">
-                            —
-                        </strong>
-
-                    </div>
-
-                </div>
-
-                <div class="global-info-grid">
-
-                    <div class="global-info-item">
-
-                        <div class="global-info-copy">
-
-                            <span class="global-info-label">
-                                Scheduled Date
-                            </span>
-
-                            <strong id="cancelAppointmentDate" class="global-info-value">
+                <strong id="cancelAppointmentDate" class="global-info-value">
                                 —
-                            </strong>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="modal-form-section global-form-group mt-4" data-global-field>
-
-                    <div class="global-label-row">
-                        <label class="global-form-label">
-                            Cancellation Reason <span class="required-mark">*</span>
-                        </label>
-                    </div>
-
-                    <div id="cancelReasonChips" class="flex flex-wrap gap-2" role="radiogroup"
-                        aria-label="Cancellation Reason">
-
-                        @php($cancellationReasonIcons = ['fa-regular fa-circle-xmark', 'fa-solid fa-user-doctor', 'fa-regular fa-hand', 'fa-solid fa-bolt', 'fa-solid fa-rotate'])
-                        @foreach (\App\Models\Appointment::CANCELLATION_REASONS as $reason)
-                            <div class="reason-chip">
-                                <input type="radio" name="cancelReason" id="r{{ $loop->iteration }}"
-                                    value="{{ $reason }}" required
-                                    data-required-message="Select the reason for cancelling this appointment.">
-                                <label for="r{{ $loop->iteration }}">
-                                    <i class="{{ $cancellationReasonIcons[$loop->index] }}"></i>
-                                    {{ $reason }}
-                                </label>
-                            </div>
-                        @endforeach
-                    </div>
-
-                    <div class="global-field-error" data-error-for="cancelReason" aria-hidden="true">
-                    </div>
-
-                </div>
+                </strong>
 
             </div>
 
-            <div class="modal-ft">
-
-                <button type="button" data-ui-click="action-021a85adb43d" class="ui-btn ui-btn-secondary">
-                    <span>Keep Appointment</span>
-                </button>
-
-                <button type="button" id="confirmCancelBtn" data-ui-click="action-2428055b77ee"
-                    class="ui-btn ui-btn-danger">
-                    <span>Cancel Appointment</span>
-                </button>
-
-            </div>
-
-        </form>
+        </div>
 
     </div>
 
-</div>
+    <div class="modal-form-section global-form-group mt-4" data-global-field>
+
+        <div class="global-label-row">
+            <label class="global-form-label">
+                Cancellation Reason <span class="required-mark">*</span>
+            </label>
+        </div>
+
+        <div id="cancelReasonChips" class="flex flex-wrap gap-2" role="radiogroup" aria-label="Cancellation Reason">
+
+            @foreach (\App\Models\Appointment::CANCELLATION_REASONS as $reason)
+                <div class="reason-chip">
+                    <input type="radio" name="cancelReason" id="r{{ $loop->iteration }}" value="{{ $reason }}"
+                        required data-required-message="Select the reason for cancelling this appointment.">
+                    <label for="r{{ $loop->iteration }}">
+                        {{ $reason }}
+                    </label>
+                </div>
+            @endforeach
+        </div>
+
+        <div class="global-field-error" data-error-for="cancelReason" aria-hidden="true">
+        </div>
+
+    </div>
+
+    <x-slot:footer>
+        <button type="button" data-ui-click="action-021a85adb43d" class="ui-btn ui-btn-secondary">
+            <span>Keep Appointment</span>
+        </button>
+
+        <button type="button" id="confirmCancelBtn" data-ui-click="action-2428055b77ee" class="ui-btn ui-btn-danger">
+            <span>Cancel Appointment</span>
+        </button>
+    </x-slot:footer>
+</x-modal>
 
 <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
     let selectedCancelUrl = null;
@@ -243,7 +199,7 @@
 
         const btn = document.getElementById('confirmCancelBtn');
         btn.disabled = true;
-        btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i><span>Cancelling…</span>`;
+        btn.innerHTML = `<span>Cancellingâ€¦</span>`;
 
         try {
             const response = await fetch(selectedCancelUrl, {

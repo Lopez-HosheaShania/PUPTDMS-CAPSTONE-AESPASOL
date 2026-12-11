@@ -123,7 +123,6 @@
                                 </p>
 
                                 <a href="{{ route('patient.book.appointment') }}" class="empty-state-btn">
-                                    <i class="fa-solid fa-calendar-plus"></i>
                                     Book First Appointment
                                 </a>
                             </div>
@@ -132,8 +131,7 @@
                 </section>
 
                 <section id="documentRequestHistory" class="card document-history-card">
-                    <x-card-header title="Document Request History">
-                    </x-card-header>
+                    <x-card-header title="Document Request History" />
 
                     <div class="card-body">
 

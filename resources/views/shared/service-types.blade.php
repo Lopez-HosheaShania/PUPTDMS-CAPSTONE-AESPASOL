@@ -71,7 +71,7 @@
                 @if ($canCreateServiceType)
                     <div class="min-w-0">
                         <div class="card">
-                            <x-card-header title="Add New Service" icon="fa-solid fa-plus" />
+                            <x-card-header title="Add New Service"/>
 
                             <div class="card-body">
                                 <form id="addServiceForm" method="POST"
@@ -400,11 +400,11 @@
                     <div class="global-voice-control">
                         <div class="global-control-wrap">
 
-                            <i class="fa-solid fa-tag global-control-icon"></i>
+
 
                             <input type="text" id="manageServiceName" name="name"
-                                class="form-input-custom global-form-icon global-control-with-action" maxlength="255"
-                                autocomplete="off" data-field-label="Service Name" data-validation-rule="personName"
+                                class="form-input-custom  global-control-with-action" maxlength="255" autocomplete="off"
+                                data-field-label="Service Name" data-validation-rule="personName"
                                 data-required-message="Please enter a service name."
                                 data-pattern-message="Only letters, spaces, apostrophe, period, and hyphen are allowed."
                                 required>
@@ -459,9 +459,7 @@
             <div class="global-form-group field-group full" data-global-field>
                 <div class="service-booking-row">
                     <div class="service-booking-copy">
-                        <div class="service-booking-icon">
-                            <i class="fa-solid fa-thumbtack"></i>
-                        </div>
+
 
                         <div>
                             <p class="service-booking-title">
@@ -498,9 +496,8 @@
         </x-slot:footer>
     </x-modal>
 
-    <x-modal id="serviceDetailsModal" title="Service Details" title-id="serviceDetailsTitle"
-        subtitle="Complete service type information" icon="fa-solid fa-eye" size="md" theme="primary"
-        close-label="Close service details" :card-attributes="[
+    <x-modal id="serviceDetailsModal" title="Service Details" title-id="serviceDetailsTitle" icon="fa-solid fa-eye"
+        size="md" theme="primary" close-label="Close service details" :card-attributes="[
             'data-ui-click' => 'action-22499e15f3ee',
         ]" :close-attributes="[
             'data-ui-click' => 'action-e9850a0605f8',
@@ -569,7 +566,7 @@
             </div>
 
             <div class="global-readonly-field">
-                <i class="fa-solid fa-file-lines"></i>
+
                 <span id="serviceDetailsDescription">
                     No description provided.
                 </span>

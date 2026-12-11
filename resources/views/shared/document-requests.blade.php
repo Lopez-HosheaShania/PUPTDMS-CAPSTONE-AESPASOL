@@ -276,7 +276,7 @@ is_object($requests ?? null) && method_exists($requests, 'lastPage') ? $requests
                 Active Filters
             </span>
 
-            <x-button id="clearAllChipsBtn" type="button" variant="secondary" size="sm" icon="fa-solid fa-rotate-left"
+            <x-button id="clearAllChipsBtn" type="button" variant="secondary" size="sm"
                 class="filter-clear-all">
                 Clear All
             </x-button>
@@ -379,9 +379,6 @@ is_object($requests ?? null) && method_exists($requests, 'lastPage') ? $requests
 
         <div class="modal-hd">
             <div class="modal-heading">
-                <div class="modal-icon">
-                    <i class="fa-solid fa-file-circle-check"></i>
-                </div>
 
                 <div class="modal-copy">
                     <h3 class="modal-title">Approve Request</h3>
@@ -452,9 +449,6 @@ is_object($requests ?? null) && method_exists($requests, 'lastPage') ? $requests
 
             <div class="modal-hd">
                 <div class="modal-heading">
-                    <div class="modal-icon">
-                        <i class="fa-solid fa-file-circle-xmark"></i>
-                    </div>
 
                     <div class="modal-copy">
                         <h3 class="modal-title">Reject Request</h3>
@@ -1268,7 +1262,7 @@ is_object($requests ?? null) && method_exists($requests, 'lastPage') ? $requests
         if (filterSort !== 'newest') parts.push('Sort');
         const label = parts.length ? `Clear filter${parts.length > 1 ? 's' : ''} (${parts.join(', ')})` :
             'Reset';
-        return `<div data-ui-presentation="presentation-a3c9c5afaa4d"><button class="btn-clear-filter" data-ui-click="action-339eff24b32d"><i class="fa-solid fa-filter-circle-xmark"></i>${label}</button></div>`;
+        return `<div data-ui-presentation="presentation-a3c9c5afaa4d"><button class="btn-clear-filter" data-ui-click="action-339eff24b32d">${label}</button></div>`;
     }
 
     function resetAllFilters() {
@@ -1992,7 +1986,7 @@ is_object($requests ?? null) && method_exists($requests, 'lastPage') ? $requests
                         class="empty-state-btn"
                         data-docreq-clear-filters
                     >
-                        <i class="fa-solid fa-rotate-left"></i>
+                        
                         Clear filters
                     </button>
                 `
@@ -2047,8 +2041,8 @@ is_object($requests ?? null) && method_exists($requests, 'lastPage') ? $requests
         const realBtn = btn || document.querySelector(`#row-d-${id} .docreq-review-btn`);
         if (realBtn) {
             realBtn.innerHTML = opening ?
-                '<i class="fa-solid fa-eye-slash"></i> Hide' :
-                '<i class="fa-solid fa-eye"></i> View';
+                'Hide' :
+                'View';
         }
     }
 
@@ -2059,7 +2053,7 @@ is_object($requests ?? null) && method_exists($requests, 'lastPage') ? $requests
         selectDocumentCard('d', id, false);
 
         const btn = document.querySelector(`#row-d-${id} .docreq-review-btn`);
-        if (btn) btn.innerHTML = '<i class="fa-solid fa-eye"></i> View';
+        if (btn) btn.innerHTML = 'View';
     }
 
     function handleMobileAccordionClick(event, id) {
@@ -2072,7 +2066,6 @@ is_object($requests ?? null) && method_exists($requests, 'lastPage') ? $requests
     function toggleMobileDetail(btn, id) {
         const panel = document.getElementById(`mdetail-${id}`);
         const textEl = document.getElementById(`mtext-${id}`);
-        const iconEl = document.getElementById(`micon-${id}`);
         if (!panel) return;
 
         const opening = !panel.classList.contains('open');
@@ -2081,20 +2074,17 @@ is_object($requests ?? null) && method_exists($requests, 'lastPage') ? $requests
         selectDocumentCard('m', id, opening);
 
         if (textEl) textEl.textContent = opening ? 'Hide' : 'View';
-        if (iconEl) iconEl.className = opening ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
     }
 
     function closeMobileDetail(id) {
         const panel = document.getElementById(`mdetail-${id}`);
         const textEl = document.getElementById(`mtext-${id}`);
-        const iconEl = document.getElementById(`micon-${id}`);
 
         if (panel) panel.classList.remove('open');
 
         selectDocumentCard('m', id, false);
 
         if (textEl) textEl.textContent = 'View';
-        if (iconEl) iconEl.className = 'fa-solid fa-eye';
     }
 
     function getCssVar(name, fallback) {
@@ -2950,3 +2940,4 @@ is_object($requests ?? null) && method_exists($requests, 'lastPage') ? $requests
     });
 </script>
 @endsection
+

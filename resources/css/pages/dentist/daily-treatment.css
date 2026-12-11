@@ -34,14 +34,6 @@
     flex: 0 0 auto;
 }
 
-.daily-treatment-page .global-filter-reset-btn {
-    width: 38px;
-    height: 38px;
-    min-width: 38px;
-    padding: 0;
-    justify-content: center;
-}
-
 .daily-treatment-page .dtr-table {
     min-width: var(--service-table-min);
 }
@@ -189,7 +181,7 @@
 
     .daily-treatment-page .dtr-filter-actions {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 38px;
+        grid-template-columns: minmax(0, 1fr) auto;
         width: 100%;
         min-width: 0;
         gap: 8px;
@@ -201,9 +193,8 @@
         justify-content: center;
     }
 
-    .daily-treatment-page .global-filter-reset-btn {
-        width: 38px;
-        min-width: 38px;
+    .daily-treatment-page .dtr-filter-actions:not(:has(.global-filter-reset-btn:not(.hidden))) .global-filter-btn {
+        grid-column: 1 / -1;
     }
 
     .daily-treatment-page .dtr-table th,

@@ -54,19 +54,18 @@
 
                         </div>
 
-                        <button id="templateFilterBtn" type="button" class="global-filter-btn"
+                        <button id="templateFilterBtn" type="button" class="global-filter-btn ui-text-control"
                             data-ui-click="action-4faee489e166" aria-label="Filter templates" data-tooltip="Filter"
                             data-tooltip-tone="neutral">
-                            <i class="fa-solid fa-sliders"></i>
                             <span>Filter</span>
 
                             <span id="templateFilterBadge" class="filter-badge"></span>
                         </button>
 
-                        <button id="templateFilterResetBtn" type="button" class="global-filter-reset-btn hidden"
-                            data-ui-click="action-9525fd19c356" aria-label="Clear template filters"
-                            data-tooltip="Reset filters" data-tooltip-tone="neutral">
-                            <i class="fa-solid fa-rotate-left"></i>
+                        <button id="templateFilterResetBtn" type="button"
+                            class="global-filter-reset-btn ui-text-control hidden" data-ui-click="action-9525fd19c356"
+                            aria-label="Clear template filters" data-tooltip="Reset filters" data-tooltip-tone="neutral">
+                            Reset
                         </button>
 
                     </div>
@@ -220,7 +219,7 @@
                 </span>
 
                 <x-button id="clearTemplateFilterChips" type="button" variant="secondary" size="sm"
-                    icon="fa-solid fa-rotate-left" class="filter-clear-all">
+                    class="filter-clear-all">
                     Clear All
                 </x-button>
 
@@ -328,9 +327,6 @@
 
             <div class="modal-hd">
                 <div class="modal-heading">
-                    <div class="modal-icon">
-                        <i class="fa-solid fa-file-lines"></i>
-                    </div>
 
                     <div class="modal-copy">
                         <h2 id="templatePreviewTitle" class="modal-title">
@@ -400,72 +396,38 @@
         </div>
     </div>
 
-    <div id="templateArchiveModal" class="ui-modal modal-theme-warning" aria-hidden="true">
+    <x-modal id="templateArchiveModal" title="Archive this template?"
+        subtitle="This template will be hidden from active template lists." icon="fa-solid fa-box-archive"
+        theme="warning" size="md" title-id="templateArchiveTitle" card-class="modal-card-form"
+        close-label="Close archive modal">
+        <div class="global-confirm-alert">
+            <div>
+                <p>
+                    Selected template
+                </p>
 
-        <div class="ui-modal-card modal-md modal-card-form" role="dialog" aria-modal="true"
-            aria-labelledby="templateArchiveTitle">
-
-            <div class="modal-hd">
-                <div class="modal-heading">
-                    <div class="modal-icon">
-                        <i class="fa-solid fa-box-archive"></i>
-                    </div>
-
-                    <div class="modal-copy">
-                        <h2 id="templateArchiveTitle" class="modal-title">
-                            Archive this template?
-                        </h2>
-
-                        <p class="modal-subtitle">
-                            This template will be hidden from active template lists.
-                        </p>
-                    </div>
-                </div>
-
-                <button type="button" class="modal-x" data-modal-close="templateArchiveModal"
-                    aria-label="Close archive modal">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="modal-bd">
-                <div class="global-confirm-alert">
-                    <i class="fa-solid fa-file-lines"></i>
-
-                    <div>
-                        <p>
-                            Selected template
-                        </p>
-
-                        <strong id="templateArchiveName">
-                            Template
-                        </strong>
-                    </div>
-                </div>
-
-                <div class="modal-helper-text">
-                    <i class="fa-solid fa-circle-info"></i>
-
-                    <span>
-                        You can activate this template again later from the
-                        archived templates filter.
-                    </span>
-                </div>
-            </div>
-
-            <div class="modal-ft">
-                <x-button type="button" variant="secondary" icon="fa-solid fa-arrow-left"
-                    data-modal-close="templateArchiveModal">
-                    Keep
-                </x-button>
-
-                <x-button id="confirmTemplateArchiveBtn" type="button" variant="warning"
-                    icon="fa-solid fa-box-archive">
-                    Archive
-                </x-button>
+                <strong id="templateArchiveName">
+                    Template
+                </strong>
             </div>
         </div>
-    </div>
+
+        <div class="modal-helper-text">
+            <span>
+                You can activate this template again later from the
+                archived templates filter.
+            </span>
+        </div>
+        <x-slot:footer>
+            <x-button type="button" variant="secondary" data-modal-close="templateArchiveModal">
+                Keep
+            </x-button>
+
+            <x-button id="confirmTemplateArchiveBtn" type="button" variant="warning">
+                Archive
+            </x-button>
+        </x-slot:footer>
+    </x-modal>
 @endsection
 
 @section('scripts')
@@ -587,24 +549,24 @@
             <i class="fa-solid fa-eye"></i>
         </button>
         ${status === 'active' ? `
-                                            <button type="button"
-                                    class="ui-action-btn ui-action-warning"
-                                    data-tooltip="Archive template"
-                                    data-tooltip-tone="reschedule"
-                                    aria-label="Archive template"
-                                                data-template-action="archive" data-template-id="${id}"
-                                                data-ui-click="action-7286019d3d89">
-                                                <i class="fa-solid fa-box-archive"></i>
-                                            </button>
-                                        ` : `
-                                            <button type="button"
-                                    class="ui-action-btn ui-action-success"
-                                    data-tooltip="Activate template" data-tooltip-tone="start"
-                                    aria-label="Activate template" data-template-action="activate" data-template-id="${id}"
-                                    data-ui-click="action-7286019d3d89">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                            </button>
-                                        `}
+                                                <button type="button"
+                                        class="ui-action-btn ui-action-warning"
+                                        data-tooltip="Archive template"
+                                        data-tooltip-tone="reschedule"
+                                        aria-label="Archive template"
+                                                    data-template-action="archive" data-template-id="${id}"
+                                                    data-ui-click="action-7286019d3d89">
+                                                    <i class="fa-solid fa-box-archive"></i>
+                                                </button>
+                                            ` : `
+                                                <button type="button"
+                                        class="ui-action-btn ui-action-success"
+                                        data-tooltip="Activate template" data-tooltip-tone="start"
+                                        aria-label="Activate template" data-template-action="activate" data-template-id="${id}"
+                                        data-ui-click="action-7286019d3d89">
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                </button>
+                                            `}
     `;
         }
 
@@ -667,21 +629,18 @@
             metaEl.innerHTML = `
         <div class="ui-action-group">
             <span class="status-badge">
-                <i class="fa-solid fa-file-lines"></i>
                 ${templateEscapeHtml(
             formatTitle(d.document_type)
         )}
             </span>
 
             <span class="status-badge">
-                <i class="fa-solid fa-layer-group"></i>
                 ${templateEscapeHtml(
             d.category || '—'
         )}
             </span>
 
             <span class="status-badge">
-                <i class="fa-solid fa-print"></i>
                 ${templateEscapeHtml(
             d.paper_size || '—'
         )}
@@ -699,10 +658,10 @@
 
             ${d.is_default
                 ? `
-                                                    <span class="status-badge">
-                                                        Default
-                                                    </span>
-                                                `
+                                                        <span class="status-badge">
+                                                            Default
+                                                        </span>
+                                                    `
                 : ''
             }
         </div>
@@ -720,31 +679,28 @@
             class="ui-btn ui-btn-secondary"
             data-ui-click="action-0efe3e880025">
 
-            <i class="fa-solid fa-xmark"></i>
             <span>Close</span>
         </button>
 
         ${d.status === 'active'
                 ? `
-                                                <button type="button"
-                                                    class="ui-btn ui-btn-warning"
-                                                    data-template-action="archive"
-                                                    data-template-id="${d.id}">
+                                                    <button type="button"
+                                                        class="ui-btn ui-btn-warning"
+                                                        data-template-action="archive"
+                                                        data-template-id="${d.id}">
 
-                                                    <i class="fa-solid fa-box-archive"></i>
-                                                    <span>Archive</span>
-                                                </button>
-                                            `
+                                                        <span>Archive</span>
+                                                    </button>
+                                                `
                 : `
-                                                <button type="button"
-                                                    class="ui-btn ui-btn-success"
-                                                    data-template-action="activate"
-                                                    data-template-id="${d.id}">
+                                                    <button type="button"
+                                                        class="ui-btn ui-btn-success"
+                                                        data-template-action="activate"
+                                                        data-template-id="${d.id}">
 
-                                                    <i class="fa-solid fa-circle-check"></i>
-                                                    <span>Activate</span>
-                                                </button>
-                                            `
+                                                        <span>Activate</span>
+                                                    </button>
+                                                `
             }
     `;
         }
@@ -1169,7 +1125,7 @@
                 if (confirmBtn) {
                     confirmBtn.disabled = false;
                     confirmBtn.innerHTML = originalConfirmHTML ||
-                        '<i class="fa-solid fa-box-archive"></i> Yes, Archive';
+                        'Archive';
                 }
             }
         }

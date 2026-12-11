@@ -14,20 +14,6 @@
     margin: 0;
 }
 
-.appt-list-heading-icon {
-    width: 46px;
-    height: 46px;
-    min-width: 46px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 14px;
-    background: var(--crimson-soft);
-    border: 1px solid var(--crimson-mid);
-    color: var(--crimson);
-    font-size: 1rem;
-}
-
 .appt-list-heading-copy {
     min-width: 0;
 }
@@ -234,27 +220,9 @@
     color: var(--text-2);
 }
 
-[data-theme="dark"] .appt-list-heading-icon,
-.dark .appt-list-heading-icon {
-    background: var(--crimson-soft);
-    border-color: var(--crimson-mid);
-    color: var(--crimson-1);
-}
-
 [data-theme="dark"] .appt-list-heading h2,
 .dark .appt-list-heading h2 {
     color: var(--crimson-1);
-}
-
-[data-theme="dark"] .appt-list-tabs,
-.dark .appt-list-tabs {
-    background: var(--surface);
-    border-color: var(--border);
-}
-
-[data-theme="dark"] .appt-tab,
-.dark .appt-tab {
-    color: var(--text-2);
 }
 
 [data-theme="dark"] .appt-tab:hover:not(.appt-active),
@@ -319,16 +287,6 @@
         gap: .6rem;
     }
 
-    .appt-list-heading-icon {
-        width: 36px;
-        height: 36px;
-        min-width: 36px;
-
-        border-radius: 11px;
-
-        font-size: .8rem;
-    }
-
     .appt-list-heading h2 {
         font-size: 1.12rem;
         line-height: 1.1;
@@ -382,13 +340,6 @@
 
     .appt-list-heading {
         align-items: flex-start;
-    }
-
-    .appt-list-heading-icon {
-        width: 40px;
-        height: 40px;
-        min-width: 40px;
-        border-radius: 12px;
     }
 
     .appt-list-tabs {
@@ -1318,9 +1269,6 @@
         line-height: 1.3;
     }
 
-    .appt-tip-card .ui-btn {
-        width: 100%;
-    }
 
     .appt-summary-content {
         gap: .6rem;

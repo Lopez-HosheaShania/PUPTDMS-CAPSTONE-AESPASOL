@@ -134,18 +134,14 @@ function showToast(first = 'success', second = '', third = undefined, fourth = u
     };
 
     toast.innerHTML = `
-        <div class="toast-icon-wrap">
-            <i class="fa-solid ${icons[type] || icons.info}"></i>
-        </div>
+    <i class="fa-solid ${icons[type]} toast-status-icon"
+        aria-hidden="true"></i>
 
-        <div class="toast-content">
-            <div class="toast-title">${escapeToastHTML(title)}</div>
-            <div class="toast-message">${formatToastMessage(message)}</div>
+    <div class="toast-content">
+        <div class="toast-message">
+            ${formatToastMessage(message)}
         </div>
-
-        <button type="button" class="toast-close" aria-label="Close notification">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
+    </div>
 
         <div class="toast-progress"></div>
     `;
@@ -240,8 +236,6 @@ function showToast(first = 'success', second = '', third = undefined, fourth = u
     toast.__closeToast = closeToast;
     toast.__restartToast = restartToast;
 
-    toast.querySelector('.toast-close')?.addEventListener('click', closeToast);
-
     toast.addEventListener('mouseenter', pauseToast);
     toast.addEventListener('mouseleave', resumeToast);
 
@@ -268,7 +262,13 @@ function dismissToast(toast) {
 }
 
 function initSessionStorageToasts() {
-    const keys = ['dentistToast', 'adminToast', 'patientToast', 'globalToast'];
+    const keys = [
+        'dentistToast',
+        'adminToast',
+        'patientToast',
+        'globalToast',
+        'loginToastAfterTerms',
+    ];
 
     keys.forEach(key => {
         const raw = sessionStorage.getItem(key);
@@ -306,16 +306,44 @@ function initFlashToasts() {
 
     if (!Array.isArray(payload)) return;
 
-    payload.forEach((toast) => {
+    const termsModal = document.getElementById('termsModal');
+    const requiresTerms = termsModal?.dataset.showTerms === 'true';
+
+    payload.forEach(toast => {
         if (!toast || !toast.message) return;
+
+        if (toast.afterTerms && requiresTerms) return;
 
         showToast({
             type: toast.type || 'info',
-            title: toast.title || 'Notification',
             message: toast.message,
+            duration: toast.duration || 5000,
         });
     });
 }
+
+function queueLoginToastAfterTerms() {
+    const payload = readJsonPayload('flashToastPayload');
+
+    if (!Array.isArray(payload)) return;
+
+    const loginToast = payload.find(
+        toast => toast?.afterTerms && toast.message
+    );
+
+    if (!loginToast) return;
+
+    sessionStorage.setItem(
+        'loginToastAfterTerms',
+        JSON.stringify({
+            type: 'success',
+            message: loginToast.message,
+            duration: 5000,
+        })
+    );
+}
+
+window.queueLoginToastAfterTerms = queueLoginToastAfterTerms;
 
 document.addEventListener(
     'DOMContentLoaded',

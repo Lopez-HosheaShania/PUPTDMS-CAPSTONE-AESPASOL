@@ -3,8 +3,6 @@
     'type' => 'button',
     'variant' => 'primary',
     'size' => null,
-    'icon' => null,
-    'iconPosition' => 'left',
     'disabled' => false,
     'shimmer' => false,
 ])
@@ -41,26 +39,12 @@
             aria-disabled="true"
             tabindex="-1" @endif
         {{ $attributes->class($buttonClasses) }}>
-        @if ($icon && $iconPosition === 'left')
-            <i class="{{ $icon }}" aria-hidden="true"></i>
-        @endif
-
         {{ $slot }}
 
-        @if ($icon && $iconPosition === 'right')
-            <i class="{{ $icon }}" aria-hidden="true"></i>
-        @endif
     </a>
 @else
     <button type="{{ $type }}" @disabled($disabled) {{ $attributes->class($buttonClasses) }}>
-        @if ($icon && $iconPosition === 'left')
-            <i class="{{ $icon }}" aria-hidden="true"></i>
-        @endif
-
         {{ $slot }}
 
-        @if ($icon && $iconPosition === 'right')
-            <i class="{{ $icon }}" aria-hidden="true"></i>
-        @endif
     </button>
 @endif

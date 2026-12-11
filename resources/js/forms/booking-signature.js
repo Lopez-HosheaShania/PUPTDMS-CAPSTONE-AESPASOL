@@ -32,10 +32,14 @@ function createBookingSignature(root) {
         root.dataset.signatureDrawnPrefix ||
         'drawn-signature';
 
-    const sigInput =
-        root.querySelector(
-            '#patient_signature, [data-signature-input]'
-        );
+    const sigInput = root.querySelector(
+        '#patient_signature, [data-signature-input]'
+    );
+
+    const signatureErrorKey =
+        mode === 'report'
+            ? sigInput?.id || 'signatorySignature'
+            : 'patient_signature';
 
     const signatureSourceInput =
         root.querySelector(
@@ -244,7 +248,7 @@ function createBookingSignature(root) {
 
         window.clearGlobalGroupError?.(
             root,
-            'patient_signature'
+            signatureErrorKey
         );
 
         clearExpandedSignatureError();
@@ -470,7 +474,7 @@ function createBookingSignature(root) {
 
         window.showGlobalGroupError?.(
             root,
-            'patient_signature',
+            signatureErrorKey,
             reason
         );
 
@@ -521,9 +525,20 @@ function createBookingSignature(root) {
         return validateSignatureUpload(file, validationUrl, { declinedMessage });
     }
 
-    async function handleSignatureFile() {
-        const file =
-            sigInput?.files?.[0];
+    async function handleSignatureFile(event) {
+        if (mode === 'report') {
+            const isDrawn = event?.detail?.source === 'drawn';
+
+            if (!isDrawn) {
+                resetDrawnSignatureState();
+            }
+
+            drawnSignatureWasUsed = isDrawn;
+
+            return;
+        }
+
+        const file = sigInput?.files?.[0];
 
         signatureAiValid = false;
         signatureAiChecking = false;
@@ -621,7 +636,7 @@ function createBookingSignature(root) {
 
             window.clearGlobalGroupError?.(
                 root,
-                'patient_signature'
+                signatureErrorKey
             );
 
             root.dispatchEvent(
@@ -730,7 +745,7 @@ function createBookingSignature(root) {
 
                     window.clearGlobalGroupError?.(
                         root,
-                        'patient_signature'
+                        signatureErrorKey
                     );
 
                     root.dispatchEvent(
@@ -1744,7 +1759,7 @@ function createBookingSignature(root) {
 
             window.showGlobalGroupError?.(
                 root,
-                'patient_signature',
+                signatureErrorKey,
                 message
             );
 
@@ -1765,7 +1780,7 @@ function createBookingSignature(root) {
 
             window.showGlobalGroupError?.(
                 root,
-                'patient_signature',
+                signatureErrorKey,
                 message
             );
 
@@ -1829,12 +1844,12 @@ function createBookingSignature(root) {
                 }
 
                 sigInput.dispatchEvent(
-                    new Event(
-                        'change',
-                        {
-                            bubbles: true,
-                        }
-                    )
+                    new CustomEvent('change', {
+                        bubbles: true,
+                        detail: {
+                            source: 'drawn',
+                        },
+                    })
                 );
 
                 clearExpandedSignatureError();
@@ -1842,7 +1857,7 @@ function createBookingSignature(root) {
                 if (signatureExpanded) {
                     closeExpandedSignature();
                 }
-                
+
             },
             'image/png',
             0.95
@@ -1936,7 +1951,7 @@ function createBookingSignature(root) {
         if (isReady()) {
             window.clearGlobalGroupError?.(
                 root,
-                'patient_signature'
+                signatureErrorKey
             );
 
             return true;
@@ -1967,7 +1982,7 @@ function createBookingSignature(root) {
 
         window.showGlobalGroupError?.(
             root,
-            'patient_signature',
+            signatureErrorKey,
             message
         );
 
@@ -2152,7 +2167,7 @@ function createBookingSignature(root) {
 
             window.clearGlobalGroupError?.(
                 root,
-                'patient_signature'
+                signatureErrorKey
             );
         }
 

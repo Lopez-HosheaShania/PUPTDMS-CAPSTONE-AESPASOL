@@ -75,10 +75,21 @@
     table-layout: fixed;
 }
 
-.continuity-page .dt-responsibilities-table th:nth-child(1) { width: 19%; }
-.continuity-page .dt-responsibilities-table th:nth-child(2) { width: 25%; }
-.continuity-page .dt-responsibilities-table th:nth-child(3) { width: 30%; }
-.continuity-page .dt-responsibilities-table th:nth-child(4) { width: 26%; }
+.continuity-page .dt-responsibilities-table th:nth-child(1) {
+    width: 19%;
+}
+
+.continuity-page .dt-responsibilities-table th:nth-child(2) {
+    width: 25%;
+}
+
+.continuity-page .dt-responsibilities-table th:nth-child(3) {
+    width: 30%;
+}
+
+.continuity-page .dt-responsibilities-table th:nth-child(4) {
+    width: 26%;
+}
 
 .continuity-page .dt-responsibilities-table td {
     vertical-align: top;
@@ -121,8 +132,8 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .continuity-page .dt-current-dentist-setup > .ui-btn,
-    .continuity-page .dt-current-dentist-actions > .ui-btn {
+    .continuity-page .dt-current-dentist-setup>.ui-btn,
+    .continuity-page .dt-current-dentist-actions>.ui-btn {
         width: 100%;
     }
 
@@ -130,7 +141,7 @@
         flex-basis: 100%;
     }
 
-    .continuity-page .dt-responsibility-toolbar > .ui-btn {
+    .continuity-page .dt-responsibility-toolbar>.ui-btn {
         width: 100%;
     }
 }
@@ -1054,16 +1065,16 @@
         row-gap: .34rem;
     }
 
-    .continuity-page .dt-form-handover > .dt-form-stage-field {
+    .continuity-page .dt-form-handover>.dt-form-stage-field {
         grid-row: 1 / span 4;
         grid-template-rows: subgrid;
     }
 
-    .continuity-page .dt-form-handover > .dt-form-stage-field:first-child {
+    .continuity-page .dt-form-handover>.dt-form-stage-field:first-child {
         grid-column: 1;
     }
 
-    .continuity-page .dt-form-handover > .dt-form-stage-field:last-child {
+    .continuity-page .dt-form-handover>.dt-form-stage-field:last-child {
         grid-column: 3;
     }
 
@@ -1091,7 +1102,7 @@
         grid-row: 4;
     }
 
-    .continuity-page .dt-form-handover > .dt-form-stage-arrow {
+    .continuity-page .dt-form-handover>.dt-form-stage-arrow {
         grid-column: 2;
         grid-row: 2;
     }
@@ -1103,10 +1114,6 @@
 
 .continuity-page .dt-stage-control .custom-select-button {
     padding-left: 2.15rem;
-}
-
-.continuity-page .dt-stage-control .global-form-icon {
-    padding-left: 2rem !important;
 }
 
 .continuity-page .dt-stage-control .global-control-icon {
@@ -3477,7 +3484,7 @@
     margin: 1rem 0;
 }
 
-.continuity-page .dt-review-metrics > div {
+.continuity-page .dt-review-metrics>div {
     padding: 0.85rem 1rem;
     border: 1px solid var(--dt-border);
     border-radius: 14px;
@@ -3507,7 +3514,7 @@
     border-radius: 14px;
 }
 
-.continuity-page .dt-review-notice > i {
+.continuity-page .dt-review-notice>i {
     margin-top: 0.2rem;
     color: var(--dt-red);
     flex-shrink: 0;
@@ -3523,7 +3530,7 @@
     margin: 0;
 }
 
-.continuity-page .dt-review-copy p + p {
+.continuity-page .dt-review-copy p+p {
     margin-top: 0.6rem;
 }
 
