@@ -1191,6 +1191,8 @@ async function acceptTerms() {
             );
         }
 
+        window.queueLoginToastAfterTerms?.();
+
         modal.dataset.showTerms = 'false';
 
         window.location.reload();

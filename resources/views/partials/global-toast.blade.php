@@ -42,8 +42,8 @@
     if (session('login_as')) {
         $flashToasts[] = [
             'type' => 'success',
-            'title' => 'Login Successful',
             'message' => 'Logged in successfully as <strong>' . session('login_as') . '</strong>',
+            'afterTerms' => true,
         ];
     }
 

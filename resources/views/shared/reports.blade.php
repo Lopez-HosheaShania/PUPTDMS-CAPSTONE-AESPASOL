@@ -488,64 +488,19 @@
                     </div>
 
                     @if ($inventoryItems->count())
-                        <div class="stat-grid">
+                        <div class="card-body">
+                            <div class="stat-grid">
+                                <x-stat-card label="Total Used" :value="number_format($inventoryTotalUsed)" tone="blue" footer="This month" />
 
-                            <div class="stat-card s-blue">
-                                <div class="stat-card-info">
-                                    <div class="stat-label">Total Used</div>
-                                    <div class="stat-num">
-                                        {{ number_format($inventoryTotalUsed) }}
-                                    </div>
-                                    <div class="stat-footer">This month</div>
-                                </div>
+                                <x-stat-card label="Available Stock" :value="number_format($inventoryTotalStock)" tone="green"
+                                    footer="Units remaining" />
 
-                                <div class="stat-icon-wrapper">
-                                    <i class="fa-solid fa-arrow-trend-down"></i>
-                                </div>
+                                <x-stat-card label="Critical Items" :value="number_format($inventoryCriticalCount)" tone="red"
+                                    footer="Need urgent review" />
+
+                                <x-stat-card label="Suggested Reorder" :value="number_format($inventoryReorderUnits)" tone="amber"
+                                    footer="Total units" />
                             </div>
-
-                            <div class="stat-card s-green">
-                                <div class="stat-card-info">
-                                    <div class="stat-label">Available Stock</div>
-                                    <div class="stat-num">
-                                        {{ number_format($inventoryTotalStock) }}
-                                    </div>
-                                    <div class="stat-footer">Units remaining</div>
-                                </div>
-
-                                <div class="stat-icon-wrapper">
-                                    <i class="fa-solid fa-boxes-stacked"></i>
-                                </div>
-                            </div>
-
-                            <div class="stat-card s-red">
-                                <div class="stat-card-info">
-                                    <div class="stat-label">Critical Items</div>
-                                    <div class="stat-num">
-                                        {{ number_format($inventoryCriticalCount) }}
-                                    </div>
-                                    <div class="stat-footer">Need urgent review</div>
-                                </div>
-
-                                <div class="stat-icon-wrapper">
-                                    <i class="fa-solid fa-triangle-exclamation"></i>
-                                </div>
-                            </div>
-
-                            <div class="stat-card s-amber">
-                                <div class="stat-card-info">
-                                    <div class="stat-label">Suggested Reorder</div>
-                                    <div class="stat-num">
-                                        {{ number_format($inventoryReorderUnits) }}
-                                    </div>
-                                    <div class="stat-footer">Total units</div>
-                                </div>
-
-                                <div class="stat-icon-wrapper">
-                                    <i class="fa-solid fa-cart-plus"></i>
-                                </div>
-                            </div>
-
                         </div>
 
                         <div class="forecast-note">

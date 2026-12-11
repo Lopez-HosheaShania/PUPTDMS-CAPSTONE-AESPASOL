@@ -131,10 +131,6 @@
                             @if ($entryContextLabel)
                                 <div class="global-info-profile">
 
-                                    <span class="global-info-profile-icon">
-                                        <i class="fa-solid fa-circle-info"></i>
-                                    </span>
-
                                     <div class="global-info-profile-copy">
 
                                         <div class="global-info-group">
@@ -162,10 +158,6 @@
                             @endif
 
                             <div class="card hero-title-card">
-
-                                <div class="hero-title-icon">
-                                    <i class="fa-solid fa-tooth"></i>
-                                </div>
 
                                 <div class="odontogram-hero-copy">
                                     <p class="hero-eyebrow">{{ $pageEyebrow }}</p>

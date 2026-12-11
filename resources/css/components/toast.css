@@ -73,58 +73,6 @@
     animation-play-state: paused;
 }
 
-.toast-icon-wrap {
-    width: 40px;
-    height: 40px;
-    flex: 0 0 40px;
-    border-radius: 14px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid transparent;
-}
-
-.toast-close {
-    width: 24px;
-    height: 24px;
-    flex: 0 0 24px;
-
-    border-radius: 999px;
-    border: 0;
-
-    background:
-        color-mix(in srgb,
-            var(--text-1) 6%,
-            transparent);
-
-    color: var(--text-2);
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    cursor: pointer;
-
-    transition:
-        background .18s ease,
-        color .18s ease,
-        transform .18s ease;
-}
-
-.toast-close i {
-    font-size: 12px;
-    line-height: 1;
-}
-
-.toast-close:hover {
-    background:
-        color-mix(in srgb,
-            var(--text-1) 12%,
-            transparent);
-
-    color: var(--text-1);
-}
-
 .toast-item.toast-success .toast-icon-wrap {
     background: rgba(16, 185, 129, .14);
     border-color: rgba(16, 185, 129, .26);
@@ -265,20 +213,6 @@
     -webkit-backdrop-filter: blur(14px) saturate(160%);
 }
 
-.toast-close:hover {
-    background: rgba(15, 23, 42, .12);
-    color: #111827;
-}
-
-.toast-icon-wrap {
-    border-width: 1px;
-    border-style: solid;
-}
-
-.toast-icon-wrap i {
-    color: currentColor;
-}
-
 .toast-item.success .toast-icon-wrap,
 .toast-item.toast-success .toast-icon-wrap {
     background: #BBF7D0;
@@ -370,18 +304,6 @@
 [data-theme="dark"] .toast-message,
 .dark .toast-message {
     color: var(--text-2);
-}
-
-[data-theme="dark"] .toast-close,
-.dark .toast-close {
-    background: rgba(255, 255, 255, .07);
-    color: #CBD5E1;
-}
-
-[data-theme="dark"] .toast-close:hover,
-.dark .toast-close:hover {
-    background: rgba(255, 255, 255, .14);
-    color: #FFFFFF;
 }
 
 [data-theme="dark"] .toast-item.success .toast-icon-wrap,
@@ -556,6 +478,97 @@ body>#toastContainer .toast-item {
 
 .global-refresh-btn:hover i {
     animation: globalRefreshIconSpin .75s linear infinite;
+}
+
+#toastContainer .toast-item {
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .65rem .85rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
+}
+
+.toast-content {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+}
+
+.toast-message {
+    color: var(--text-1);
+    font-size: .8rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.toast-message strong {
+    font-weight: 700;
+}
+
+.toast-status-icon {
+    flex: 0 0 auto;
+    font-size: .95rem;
+    line-height: 1;
+    background: none;
+    border: 0;
+    padding: 0;
+}
+
+.toast-progress {
+    height: 2px;
+}
+
+body>#toastContainer {
+    width: fit-content;
+    max-width: min(360px, calc(100vw - 2rem));
+    gap: .5rem;
+}
+
+@media (max-width: 767px) {
+    body>#toastContainer {
+        left: auto;
+        right: .85rem;
+        width: fit-content;
+        max-width: calc(100vw - 1.7rem);
+    }
+}
+
+.toast-item.toast-success .toast-status-icon {
+    color: #15803D;
+}
+
+.toast-item.toast-error .toast-status-icon {
+    color: #B91C1C;
+}
+
+.toast-item.toast-warning .toast-status-icon {
+    color: #D97706;
+}
+
+.toast-item.toast-info .toast-status-icon {
+    color: #1D4ED8;
+}
+
+[data-theme="dark"] .toast-item.toast-success .toast-status-icon,
+.dark .toast-item.toast-success .toast-status-icon {
+    color: #4ADE80;
+}
+
+[data-theme="dark"] .toast-item.toast-error .toast-status-icon,
+.dark .toast-item.toast-error .toast-status-icon {
+    color: #F87171;
+}
+
+[data-theme="dark"] .toast-item.toast-warning .toast-status-icon,
+.dark .toast-item.toast-warning .toast-status-icon {
+    color: #FBBF24;
+}
+
+[data-theme="dark"] .toast-item.toast-info .toast-status-icon,
+.dark .toast-item.toast-info .toast-status-icon {
+    color: #60A5FA;
 }
 
 [data-theme="dark"] .global-refresh-notice,

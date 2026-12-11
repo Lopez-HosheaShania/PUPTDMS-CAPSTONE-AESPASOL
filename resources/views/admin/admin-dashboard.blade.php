@@ -116,7 +116,8 @@
 
                     <div class="card">
 
-                        <x-card-header title="System Logs Overview" icon="fa-solid fa-clipboard-list">
+                        <x-card-header title="System Logs Overview" icon="fa-solid fa-clipboard-list"
+                            class="card-header-inline dashboard-logs-header">
                             <x-slot:actions>
                                 <x-view-toggle id="dashboardLogsViewToggle" root="#mainContent"
                                     storage-key="admin_dashboard_logs_view" list-view="#dashboardLogsListView"
