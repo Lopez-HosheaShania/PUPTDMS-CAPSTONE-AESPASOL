@@ -1222,10 +1222,7 @@
     box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
 }
 
-.hero-title-card>#cancelProcedureBtn {
-    flex: 0 0 auto;
-    margin-left: auto;
-}
+
 
 .hero-title-card>#cancelProcedureBtn {
     flex: 0 0 auto;

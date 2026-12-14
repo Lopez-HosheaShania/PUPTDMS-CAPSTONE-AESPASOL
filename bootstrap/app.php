@@ -16,7 +16,7 @@ use Illuminate\Session\Middleware\StartSession;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
-        channels: __DIR__.'/../routes/channels.php',
+        channels: __DIR__ . '/../routes/channels.php',
         web: __DIR__ . '/../routes/web.php',
         commands: __DIR__ . '/../routes/console.php',
         health: '/up',
@@ -38,6 +38,10 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->web(append: [
+            \App\Http\Middleware\EnsureTermsAccepted::class,
+        ]);
+
+        $middleware->web(append: [
             ValidateFormInput::class,
             ApplySystemModes::class,
             EnsureSessionActivity::class,
@@ -48,7 +52,7 @@ return Application::configure(basePath: dirname(__DIR__))
             StartSession::class,
         ], replace: [
             \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class =>
-                \App\Http\Middleware\HttpOnlyXsrfToken::class,
+            \App\Http\Middleware\HttpOnlyXsrfToken::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

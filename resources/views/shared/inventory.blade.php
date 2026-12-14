@@ -140,7 +140,7 @@
                             </button>
 
                             <x-button type="button" variant="primary" size="sm" class="table-toolbar-primary-action"
-                                icon="fa-solid fa-plus" data-ui-click="action-0d547826d7f9">
+                                data-ui-click="action-0d547826d7f9">
                                 Add Item
                             </x-button>
 
@@ -196,7 +196,7 @@
                 </span>
 
                 <x-button id="clearAllChipsBtn" type="button" variant="secondary" size="sm"
-                    icon="fa-solid fa-rotate-left" class="filter-clear-all">
+                    class="filter-clear-all">
                     Clear All
                 </x-button>
 
@@ -205,7 +205,6 @@
             <div id="activeChipsContainer" class="active-filters-container"></div>
 
         </div>
-
 
         <x-filter-group title="Sort By">
 
@@ -230,7 +229,6 @@
             </div>
 
         </x-filter-group>
-
 
         <x-filter-group title="Filter by Date Range">
 
@@ -260,7 +258,6 @@
 
         </x-filter-group>
 
-
         <x-filter-group title="Custom Date Range">
 
             <div class="filter-date-grid">
@@ -286,7 +283,6 @@
             </div>
 
         </x-filter-group>
-
 
         <x-filter-group title="Stock Level" class="filter-group-last">
 
@@ -328,9 +324,6 @@
 
             <div class="modal-hd">
                 <div class="modal-heading">
-                    <div class="modal-icon">
-                        <i class="fa-solid fa-plus"></i>
-                    </div>
 
                     <div class="modal-copy">
                         <h3 class="modal-title">
@@ -761,7 +754,6 @@
             <div class="ui-modal-card modal-xl">
                 <header class="modal-hd">
                     <div class="modal-heading">
-                        <div class="modal-icon" aria-hidden="true"><i class="fa-regular fa-clipboard"></i></div>
                         <div class="modal-copy">
                             <h2 id="procedureInventoryNotesTitle" class="modal-title">Procedure Inventory Notes</h2>
                             <p id="procedureInventoryNotesSubtitle" class="modal-subtitle">
@@ -1239,10 +1231,7 @@
                     class="empty-state-btn"
                     data-procedure-notes-retry
                 >
-                    <i
-                        class="fa-solid fa-rotate-right"
-                        aria-hidden="true"
-                    ></i>
+                    
 
                     Try again
                 </button>
@@ -2629,7 +2618,7 @@ aria-label="Delete inventory item"
                 class="empty-state-btn"
                 data-inventory-clear-filters
             >
-                <i class="fa-solid fa-xmark"></i>
+                
                 Reset
             </button>
         `,
@@ -3427,7 +3416,7 @@ aria-label="Delete inventory item"
                 if (!res.ok) {
                     console.error('Inventory edit failed:', res.status, result);
                     if (res.status === 409) await loadInventory();
-                    showToast('error', result.message || 'Edit failed — please try again.');
+                    showToast('error', result.message || 'Edit failed, please try again.');
                     return;
                 }
 

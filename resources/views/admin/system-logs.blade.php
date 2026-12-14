@@ -144,10 +144,6 @@
                                     aria-label="System log actions">
                                     <button type="button" id="slArchiveBtn" class="sl-overflow-item" role="menuitem"
                                         data-ui-click="action-478b7a7c7da5">
-                                        <span class="sl-overflow-item-icon ui-action-warning">
-                                            <i class="fa-solid fa-box-archive"></i>
-                                        </span>
-
                                         <span class="sl-overflow-item-copy">
                                             <strong>Archive Old Logs</strong>
                                             <small>Move older active logs to archive</small>
@@ -156,10 +152,6 @@
 
                                     <button type="button" id="slExportBtn" class="sl-overflow-item" role="menuitem"
                                         data-ui-click="action-9294a71d2860">
-                                        <span class="sl-overflow-item-icon ui-action-view">
-                                            <i class="fa-solid fa-file-pdf"></i>
-                                        </span>
-
                                         <span class="sl-overflow-item-copy">
                                             <strong>Export PDF</strong>
                                             <small>Generate a filtered system log report</small>
@@ -372,7 +364,6 @@
                                                     </div>
 
                                                     <x-button type="button" variant="secondary" size="sm"
-                                                        icon="fa-regular fa-copy"
                                                         data-log-copy-target="{{ $tableCopyId }}">
                                                         Copy
                                                     </x-button>
@@ -625,7 +616,7 @@
                 </span>
 
                 <x-button id="slClearAllChipsBtn" type="button" variant="secondary" size="sm"
-                    icon="fa-solid fa-rotate-left" class="filter-clear-all">
+                    class="filter-clear-all">
                     Clear All
                 </x-button>
 
@@ -758,8 +749,6 @@
                     <div class="modal-form-grid">
 
                         <div class="global-confirm-alert">
-                            <i class="fa-solid fa-circle-info"></i>
-
                             <p>
                                 Archive older active logs
 
@@ -806,7 +795,7 @@
                         Cancel
                     </x-button>
 
-                    <x-button id="slArchiveConfirmBtn" type="button" variant="warning" icon="fa-solid fa-box-archive"
+                    <x-button id="slArchiveConfirmBtn" type="button" variant="warning"
                         data-ui-click="action-215d4806d34c">
                         Archive Logs
                     </x-button>
@@ -978,8 +967,6 @@
                             </div>
 
                             <p class="report-date-range-helper">
-                                <i class="fa-solid fa-circle-info"></i>
-
                                 Leave "To" empty to export a single date.
                             </p>
 
@@ -993,7 +980,7 @@
                         Cancel
                     </x-button>
 
-                    <x-button id="slExportConfirmBtn" type="button" variant="primary" icon="fa-solid fa-file-pdf"
+                    <x-button id="slExportConfirmBtn" type="button" variant="primary"
                         data-ui-click="action-6a1c2afb8e04">
                         Export PDF
                     </x-button>
@@ -1002,51 +989,26 @@
         </div>
     </div>
 
-    <div id="slDetailsModal" class="ui-modal modal-theme-primary" aria-hidden="true">
-        <div class="ui-modal-card modal-lg" role="dialog" aria-modal="true" aria-labelledby="slDetailsModalTitle">
-            <div class="modal-hd">
-                <div class="modal-heading">
+    <x-modal id="slDetailsModal" title="Log Details" subtitle="Additional information recorded for this activity."
+        icon="fa-solid fa-clipboard-list" theme="primary" size="lg" title-id="slDetailsModalTitle"
+        close-label="Close log details">
+        <div class="global-confirm-alert">
+            <p>
+                <strong id="slDetailsSummary">
+                    Activity details
+                </strong>
 
-                    <div class="modal-copy">
-                        <h3 id="slDetailsModalTitle" class="modal-title">
-                            Log Details
-                        </h3>
-
-                        <p class="modal-subtitle">
-                            Additional information recorded
-                            for this activity.
-                        </p>
-                    </div>
-                </div>
-
-                <button type="button" class="modal-x" data-modal-close="slDetailsModal" aria-label="Close log details">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="modal-bd">
-                <div class="global-confirm-alert">
-                    <i class="fa-solid fa-circle-info"></i>
-
-                    <p>
-                        <strong id="slDetailsSummary">
-                            Activity details
-                        </strong>
-
-                        <span id="slDetailsMeta"></span>
-                    </p>
-                </div>
-
-                <div id="slDetailsContent" class="global-info-grid"></div>
-            </div>
-
-            <div class="modal-ft">
-                <x-button type="button" variant="secondary" data-modal-close="slDetailsModal">
-                    Close
-                </x-button>
-            </div>
+                <span id="slDetailsMeta"></span>
+            </p>
         </div>
-    </div>
+
+        <div id="slDetailsContent" class="global-info-grid"></div>
+        <x-slot:footer>
+            <x-button type="button" variant="secondary" data-modal-close="slDetailsModal">
+                Close
+            </x-button>
+        </x-slot:footer>
+    </x-modal>
 
 @endsection
 
@@ -3030,7 +2992,7 @@
                         if (slArchiveConfirmBtn) {
                             slArchiveConfirmBtn.disabled = false;
                             slArchiveConfirmBtn.innerHTML =
-                                '<i class="fa-solid fa-box-archive"></i><span>Archive Logs</span>';
+                                '<span>Archive Logs</span>';
                         }
                     });
             }

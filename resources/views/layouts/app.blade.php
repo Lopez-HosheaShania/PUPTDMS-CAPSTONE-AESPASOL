@@ -254,10 +254,6 @@
             <div class="modal-hd">
                 <div class="modal-heading">
 
-                    <div class="modal-icon">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                    </div>
-
                     <div class="modal-copy">
                         <h2 id="logoutConfirmTitle" class="modal-title">
                             Are you sure you want to log out?

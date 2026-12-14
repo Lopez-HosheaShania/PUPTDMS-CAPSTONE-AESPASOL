@@ -66,26 +66,37 @@ class Auth0Controller extends Controller
 
         Auth::login($user);
 
+        $request->session()->regenerate();
 
         $roleSlug = optional($user->role)->slug ?? 'patient';
 
         if (in_array($roleSlug, ['admin', 'super_admin'], true)) {
+            $request->session()->put('show_terms_modal', true);
+
             AuditLogger::log('login', 'authentication', 'Admin logged in via Auth0');
-            return redirect()->route('admin.admin.dashboard')->with('show_terms_modal', true);
+
+            return redirect()->route('admin.admin.dashboard');
         }
 
         if ($roleSlug === 'dentist') {
+            $request->session()->put('show_terms_modal', true);
+
             AuditLogger::log('login', 'authentication', 'Dentist logged in via Auth0');
-            return redirect()->route('dentist.dentist.dashboard')->with('show_terms_modal', true);
+
+            return redirect()->route('dentist.dentist.dashboard');
         }
 
         if ($roleSlug === 'patient') {
+            $request->session()->put('show_terms_modal', true);
+
             AuditLogger::log('login', 'authentication', 'Patient logged in via Auth0');
-            return redirect()->route('homepage')->with('show_terms_modal', true);
+
+            return redirect()->route('homepage');
         }
 
         Auth::logout();
 
-        return redirect()->route('login')->with('error', 'Your account role is not permitted via Auth0 login.');
+        return redirect()->route('login')
+            ->with('error', 'Your account role is not permitted via Auth0 login.');
     }
 }

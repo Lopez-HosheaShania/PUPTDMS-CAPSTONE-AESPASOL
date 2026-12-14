@@ -141,18 +141,16 @@
                     </div>
 
                     <div class="dentist-hero-actions">
-                        <x-button type="button" variant="secondary" icon="fa-solid fa-rotate"
-                            data-open-modal="syncFlssModal">
+                        <x-button type="button" variant="secondary" data-open-modal="syncFlssModal">
                             Sync from FLSS
                         </x-button>
 
                         @if ($canCreateAcademicPeriod)
-                            <x-button id="openAddPeriodBtn" type="button" variant="primary" icon="fa-solid fa-plus"
-                                data-open-modal="addModal">
+                            <x-button id="openAddPeriodBtn" type="button" variant="primary" data-open-modal="addModal">
                                 Add Period
                             </x-button>
                         @else
-                            <x-button id="openAddPeriodBtn" type="button" variant="primary" icon="fa-solid fa-plus"
+                            <x-button id="openAddPeriodBtn" type="button" variant="primary"
                                 data-academic-permission-trigger="create" aria-disabled="true"
                                 title="{{ $createAcademicPeriodUnauthorizedMessage }}">
                                 Add Period
@@ -163,18 +161,16 @@
             @else
                 <x-page-banner title="Academic Periods" actions-class="admin-banner-actions">
                     <x-slot:actions>
-                        <x-button type="button" variant="secondary" icon="fa-solid fa-rotate"
-                            data-open-modal="syncFlssModal">
+                        <x-button type="button" variant="secondary" data-open-modal="syncFlssModal">
                             Sync from FLSS
                         </x-button>
 
                         @if ($canCreateAcademicPeriod)
-                            <x-button id="openAddPeriodBtn" type="button" variant="primary" icon="fa-solid fa-plus"
-                                data-open-modal="addModal">
+                            <x-button id="openAddPeriodBtn" type="button" variant="primary" data-open-modal="addModal">
                                 Add Period
                             </x-button>
                         @else
-                            <x-button id="openAddPeriodBtn" type="button" variant="primary" icon="fa-solid fa-plus"
+                            <x-button id="openAddPeriodBtn" type="button" variant="primary"
                                 data-academic-permission-trigger="create" aria-disabled="true"
                                 title="{{ $createAcademicPeriodUnauthorizedMessage }}">
                                 Add Period
@@ -245,7 +241,7 @@
                                 </p>
                             </div>
 
-                            <x-button id="manageActivePeriodBtn" type="button" variant="primary" icon="fa-solid fa-gear"
+                            <x-button id="manageActivePeriodBtn" type="button" variant="primary"
                                 data-ui-click="action-7147962c1ff8"
                                 data-ui-click-arg-0="{{ json_encode((bool) $activePeriodPayload) }}"
                                 data-ui-click-arg-1="{{ json_encode($activePeriodPayload, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) }}">
@@ -984,7 +980,7 @@
                 </span>
 
                 <button id="clearAllChipsBtn" type="button" class="filter-clear-all ui-btn ui-btn-secondary ui-btn-sm">
-                    <i class="fa-solid fa-rotate-left"></i>
+
 
                     <span>
                         Clear All
@@ -1116,10 +1112,10 @@
                 <x-form-field label="Academic Year" for="addYear" required :show-error="false" class="info-card">
                     <div class="modal-inline-control">
                         <div class="global-control-wrap modal-inline-main" id="addAcademicYearWrap">
-                            <i class="fa-solid fa-calendar global-control-icon" aria-hidden="true"></i>
+
 
                             <input name="academic_year" id="addYear" type="text" placeholder="e.g. 2026-2027"
-                                class="form-input-custom global-form-icon no-voice" data-field-label="Academic Year"
+                                class="form-input-custom  no-voice" data-field-label="Academic Year"
                                 data-required-message="Please enter the academic year."
                                 data-validation-rule="academicYear" required>
                         </div>
@@ -1141,7 +1137,7 @@
                         <label class="ap-semester-item">
                             <input type="radio" name="semester" value="First Semester" required>
                             <div class="ap-semester-card">
-                                <i class="fa-solid fa-book"></i>
+
                                 <span>First Semester</span>
                             </div>
                         </label>
@@ -1149,7 +1145,7 @@
                         <label class="ap-semester-item">
                             <input type="radio" name="semester" value="Second Semester" required>
                             <div class="ap-semester-card">
-                                <i class="fa-solid fa-book-open"></i>
+
                                 <span>Second Semester</span>
                             </div>
                         </label>
@@ -1157,7 +1153,7 @@
                         <label class="ap-semester-item">
                             <input type="radio" name="semester" value="Summer" required>
                             <div class="ap-semester-card">
-                                <i class="fa-solid fa-sun"></i>
+
                                 <span>Summer</span>
                             </div>
                         </label>
@@ -1227,9 +1223,7 @@
                 <div class="flex items-center justify-between gap-4 flex-wrap">
                     <div class="modal-form-section">
                         <div class="modal-section-heading">
-                            <div class="modal-section-icon">
-                                <i class="fa-solid fa-star"></i>
-                            </div>
+
 
                             <div>
                                 <h4>Set as Active Period</h4>
@@ -1283,10 +1277,10 @@
                 <x-form-field label="Academic Year" for="editYear" required :show-error="false" class="info-card">
                     <div class="modal-inline-control">
                         <div class="global-control-wrap modal-inline-main" id="editAcademicYearWrap">
-                            <i class="fa-solid fa-calendar global-control-icon" aria-hidden="true"></i>
+
 
                             <input type="text" name="academic_year" id="editYear"
-                                class="form-input-custom global-form-icon no-voice" placeholder="e.g. 2026-2027"
+                                class="form-input-custom  no-voice" placeholder="e.g. 2026-2027"
                                 data-field-label="Academic Year" data-required-message="Please enter the academic year."
                                 data-validation-rule="academicYear" required>
                         </div>
@@ -1309,7 +1303,7 @@
                             <input type="radio" name="semester" id="edit-sem-1" value="First Semester"
                                 class="edit-sem" required>
                             <div class="ap-semester-card">
-                                <i class="fa-solid fa-book"></i>
+
                                 <span>First Semester</span>
                             </div>
                         </label>
@@ -1318,7 +1312,7 @@
                             <input type="radio" name="semester" id="edit-sem-2" value="Second Semester"
                                 class="edit-sem" required>
                             <div class="ap-semester-card">
-                                <i class="fa-solid fa-book-open"></i>
+
                                 <span>Second Semester</span>
                             </div>
                         </label>
@@ -1327,7 +1321,7 @@
                             <input type="radio" name="semester" id="edit-sem-3" value="Summer" class="edit-sem"
                                 required>
                             <div class="ap-semester-card">
-                                <i class="fa-solid fa-sun"></i>
+
                                 <span>Summer</span>
                             </div>
                         </label>
@@ -1405,9 +1399,7 @@
                 <div class="flex items-center justify-between gap-4 flex-wrap">
                     <div class="modal-form-section">
                         <div class="modal-section-heading">
-                            <div class="modal-section-icon">
-                                <i class="fa-solid fa-star"></i>
-                            </div>
+
 
                             <div>
                                 <h4>Set as Active Period</h4>
@@ -2895,7 +2887,7 @@
             class="empty-state-btn"
             data-ui-click="action-72beedf02378"
         >
-            <i class="fa-solid fa-xmark"></i>
+            
             Clear filter
         </button>
     `;

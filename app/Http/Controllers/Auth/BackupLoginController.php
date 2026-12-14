@@ -155,6 +155,8 @@ class BackupLoginController extends Controller
             'Admin logged in via backup login'
         );
 
+        $request->session()->put('show_terms_modal', true);
+
         $redirect = redirect()->route('admin.admin.dashboard')
             ->with('login_as', $user->name ?: $user->email);
 

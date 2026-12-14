@@ -1,360 +1,307 @@
-<dialog id="dentalClearanceModal" class="patient-doc-modal">
-    <form id="clearanceRequestForm" method="POST" action="{{ route('patient.document.requests.store') }}"
-        class="patient-doc-modal-box" novalidate>
+@php
+    $documentRequestModals = [
+        [
+            'id' => 'dentalClearanceModal',
+            'formId' => 'clearanceRequestForm',
+            'warningId' => 'clearanceWarning',
+            'title' => 'Clearance',
+            'icon' => 'fa-solid fa-file-circle-check',
+            'description' => 'Select the clearance type and purpose. Processing may take up to three (3) working days.',
+            'typeLabel' => 'Type of Clearance',
+            'typePlaceholder' => 'Select type of clearance',
+            'types' => ['Dental Clearance', 'Annual Dental Clearance'],
+            'purposes' => ['On-the-Job Training (OJT)', 'Employment Requirement', 'Academic Requirement'],
+        ],
+        [
+            'id' => 'dentalHealthRecordModal',
+            'formId' => 'healthRecordRequestForm',
+            'warningId' => 'healthRecordWarning',
+            'title' => 'Health Record',
+            'icon' => 'fa-solid fa-file-medical',
+            'description' =>
+                'Choose the health record you need and the reason for the request. Processing may take up to three (3) working days.',
+            'typeLabel' => 'Type of Record',
+            'typePlaceholder' => 'Select type of record',
+            'types' => ['All Dental Records'],
+            'purposes' => ['Personal Record', 'Academic Requirement', 'Employment Requirement'],
+        ],
+    ];
+@endphp
+
+@foreach ($documentRequestModals as $requestModal)
+    <x-modal :id="$requestModal['id']" :title="$requestModal['title']" subtitle="Document Request" :icon="$requestModal['icon']" size="md"
+        :form-id="$requestModal['formId']" :form-attributes="[
+            'method' => 'POST',
+            'action' => route('patient.document.requests.store'),
+            'novalidate' => true,
+        ]">
         @csrf
 
-        <div id="clearanceWarning" class="patient-doc-warning hidden">
-            <i class="fa-solid fa-circle-exclamation"></i>
-            <span>Please complete all required fields.</span>
-        </div>
+        <div class="modal-form-grid">
 
-        <div class="patient-doc-modal-head">
-            <div class="patient-doc-title-wrap">
-                <div class="patient-doc-icon patient-doc-icon-clearance">
-                    <i class="fa-solid fa-file-circle-check"></i>
-                </div>
-                <div>
-                    <p class="patient-doc-eyebrow">Document Request</p>
-                    <h3 class="patient-doc-title">Clearance</h3>
-                </div>
+            <div id="{{ $requestModal['warningId'] }}" class="modal-error-banner hidden" role="alert">
+                <span>Please complete all required fields.</span>
             </div>
 
-            <button type="button" class="patient-doc-x" data-ui-click="action-3321670b58fc"
-                aria-label="Close clearance request modal">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <div class="patient-doc-modal-body">
-            <p class="patient-doc-help">
-                Select the clearance type and purpose. Processing may take up to three (3) working days.
-            </p>
-
-            <div class="patient-doc-field-grid">
-                <div class="patient-doc-field">
-                    <label class="patient-doc-label">Type of Clearance</label>
-                    <div class="doc-dd" data-doc-dropdown>
-                        <input type="hidden" name="document_type" required>
-                        <button type="button" class="doc-dd-btn" data-doc-toggle aria-expanded="false">
-                            <span data-doc-value>Select type of clearance</span>
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-                        <div class="doc-dd-menu" data-doc-menu>
-                            <button type="button" class="doc-dd-option" data-value="Dental Clearance">
-                                <span class="doc-dd-option-icon"><i class="fa-solid fa-file-circle-check"></i></span>
-                                <span>
-                                    <strong>Dental Clearance</strong>
-                                    <small>Standard clearance for official school or clinic requirements.</small>
-                                </span>
-                            </button>
-                            <button type="button" class="doc-dd-option" data-value="Annual Dental Clearance">
-                                <span class="doc-dd-option-icon"><i class="fa-solid fa-calendar-check"></i></span>
-                                <span>
-                                    <strong>Annual Dental Clearance</strong>
-                                    <small>Yearly clearance for annual compliance or submission.</small>
-                                </span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="patient-doc-field">
-                    <label class="patient-doc-label">Purpose</label>
-                    <div class="doc-dd" data-doc-dropdown>
-                        <input type="hidden" name="purpose" required>
-                        <button type="button" class="doc-dd-btn" data-doc-toggle aria-expanded="false">
-                            <span data-doc-value>Select purpose</span>
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-                        <div class="doc-dd-menu" data-doc-menu>
-                            <button type="button" class="doc-dd-option" data-value="On-the-Job Training (OJT)">
-                                <span class="doc-dd-option-icon"><i class="fa-solid fa-briefcase"></i></span>
-                                <span>
-                                    <strong>On-the-Job Training (OJT)</strong>
-                                    <small>For internship or training clearance submission.</small>
-                                </span>
-                            </button>
-                            <button type="button" class="doc-dd-option" data-value="Employment Requirement">
-                                <span class="doc-dd-option-icon"><i class="fa-solid fa-id-badge"></i></span>
-                                <span>
-                                    <strong>Employment Requirement</strong>
-                                    <small>For job application or employment compliance.</small>
-                                </span>
-                            </button>
-                            <button type="button" class="doc-dd-option" data-value="Academic Requirement">
-                                <span class="doc-dd-option-icon"><i class="fa-solid fa-graduation-cap"></i></span>
-                                <span>
-                                    <strong>Academic Requirement</strong>
-                                    <small>For school, class, or program document submission.</small>
-                                </span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
+            <div class="global-confirm-alert">
+                <p>{{ $requestModal['description'] }}</p>
             </div>
+
+            <div class="global-form-group mb-0">
+                <label for="{{ $requestModal['formId'] }}Type" class="global-form-label">
+                    {{ $requestModal['typeLabel'] }}
+                </label>
+
+                <select id="{{ $requestModal['formId'] }}Type" name="document_type"
+                    class="form-select-custom js-custom-select" data-custom-select-floating required>
+                    <option value="" selected disabled>
+                        {{ $requestModal['typePlaceholder'] }}
+                    </option>
+
+                    @foreach ($requestModal['types'] as $type)
+                        <option value="{{ $type }}">
+                            {{ $type }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="global-form-group mb-0">
+                <label for="{{ $requestModal['formId'] }}Purpose" class="global-form-label">
+                    Purpose
+                </label>
+
+                <select id="{{ $requestModal['formId'] }}Purpose" name="purpose"
+                    class="form-select-custom js-custom-select" data-custom-select-floating required>
+                    <option value="" selected disabled>
+                        Select purpose
+                    </option>
+
+                    @foreach ($requestModal['purposes'] as $purpose)
+                        <option value="{{ $purpose }}">
+                            {{ $purpose }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
         </div>
 
-        <div class="patient-doc-modal-footer">
-            <button type="button" class="patient-doc-btn patient-doc-btn-secondary"
-                data-ui-click="action-3321670b58fc">
+        <x-slot:footer>
+            <x-button type="button" variant="secondary" data-modal-close="{{ $requestModal['id'] }}">
                 Cancel
-            </button>
-            <button type="submit" class="patient-doc-btn patient-doc-btn-primary">
-                <i class="fa-solid fa-paper-plane"></i>
+            </x-button>
+
+            <x-button type="submit" variant="primary">
                 Submit Request
-            </button>
-        </div>
-    </form>
-</dialog>
+            </x-button>
+        </x-slot:footer>
 
-<dialog id="dentalHealthRecordModal" class="patient-doc-modal">
-    <form id="healthRecordRequestForm" method="POST" action="{{ route('patient.document.requests.store') }}"
-        class="patient-doc-modal-box" novalidate>
-        @csrf
+    </x-modal>
+@endforeach
 
-        <div id="healthRecordWarning" class="patient-doc-warning hidden">
-            <i class="fa-solid fa-circle-exclamation"></i>
-            <span>Please complete all required fields.</span>
-        </div>
 
-        <div class="patient-doc-modal-head">
-            <div class="patient-doc-title-wrap">
-                <div class="patient-doc-icon patient-doc-icon-health">
-                    <i class="fa-solid fa-file-medical"></i>
-                </div>
-                <div>
-                    <p class="patient-doc-eyebrow">Document Request</p>
-                    <h3 class="patient-doc-title">Health Record</h3>
-                </div>
-            </div>
+<x-modal id="docSuccessModal" title="Request Sent!" icon="fa-solid fa-check" size="md" title-id="docSuccessTitle"
+    description-id="docSuccessMessage" :show-close="false" :card-attributes="[
+        'id' => 'docSuccessModalContent',
+    ]">
+    <div class="modal-form-grid">
 
-            <button type="button" class="patient-doc-x" data-ui-click="action-2bb633a6f172"
-                aria-label="Close health record request modal">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <div class="patient-doc-modal-body">
-            <p class="patient-doc-help">
-                Choose the health record you need and the reason for the request. Processing may take up to three (3)
-                working days.
+        <div class="global-confirm-alert">
+            <p id="docSuccessMessage">
+                Your document request has been successfully submitted
+                and is now pending review by the dental clinic.
             </p>
+        </div>
 
-            <div class="patient-doc-field-grid">
-                <div class="patient-doc-field">
-                    <label class="patient-doc-label">Type of Record</label>
-                    <div class="doc-dd" data-doc-dropdown>
-                        <input type="hidden" name="document_type" required>
-                        <button type="button" class="doc-dd-btn" data-doc-toggle aria-expanded="false">
-                            <span data-doc-value>Select type of record</span>
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-                        <div class="doc-dd-menu" data-doc-menu>
-                            <button type="button" class="doc-dd-option" data-value="All Dental Records">
-                                <span class="doc-dd-option-icon"><i class="fa-solid fa-folder-open"></i></span>
-                                <span>
-                                    <strong>All Dental Records</strong>
-                                    <small>Includes available dental history, diagnosis, and treatment details.</small>
-                                </span>
-                            </button>
-                        </div>
+        <div class="confirmed-modal-details">
+
+            <div class="confirmed-modal-details-header">
+
+                <div>
+                    <span class="confirmed-modal-details-eyebrow">
+                        Document Request
+                    </span>
+
+                    <strong class="confirmed-modal-details-title">
+                        Request Details
+                    </strong>
+                </div>
+            </div>
+
+            <div class="modal-form-grid">
+
+                <div class="confirmed-modal-schedule-item">
+
+                    <div>
+                        <span class="confirmed-modal-schedule-label">
+                            Document
+                        </span>
+
+                        <strong id="docSuccessType" class="confirmed-modal-schedule-value">
+                            Document Request
+                        </strong>
                     </div>
                 </div>
 
-                <div class="patient-doc-field">
-                    <label class="patient-doc-label">Purpose</label>
-                    <div class="doc-dd" data-doc-dropdown>
-                        <input type="hidden" name="purpose" required>
-                        <button type="button" class="doc-dd-btn" data-doc-toggle aria-expanded="false">
-                            <span data-doc-value>Select purpose</span>
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-                        <div class="doc-dd-menu" data-doc-menu>
-                            <button type="button" class="doc-dd-option" data-value="Personal Record">
-                                <span class="doc-dd-option-icon"><i class="fa-solid fa-user-check"></i></span>
-                                <span>
-                                    <strong>Personal Record</strong>
-                                    <small>For your own file or personal reference.</small>
-                                </span>
-                            </button>
-                            <button type="button" class="doc-dd-option" data-value="Academic Requirement">
-                                <span class="doc-dd-option-icon"><i class="fa-solid fa-graduation-cap"></i></span>
-                                <span>
-                                    <strong>Academic Requirement</strong>
-                                    <small>For class, school office, or program requirement.</small>
-                                </span>
-                            </button>
-                            <button type="button" class="doc-dd-option" data-value="Employment Requirement">
-                                <span class="doc-dd-option-icon"><i class="fa-solid fa-id-badge"></i></span>
-                                <span>
-                                    <strong>Employment Requirement</strong>
-                                    <small>For job application or employment compliance.</small>
-                                </span>
-                            </button>
-                        </div>
+                <div class="confirmed-modal-schedule-item">
+                    <div>
+                        <span class="confirmed-modal-schedule-label">
+                            Purpose
+                        </span>
+
+                        <strong id="docSuccessPurpose" class="confirmed-modal-schedule-value">
+                            Not specified
+                        </strong>
                     </div>
                 </div>
+
+                <div class="confirmed-modal-schedule-item">
+
+                    <div>
+                        <span class="confirmed-modal-schedule-label">
+                            Processing
+                        </span>
+
+                        <strong class="confirmed-modal-schedule-value">
+                            Up to 3 working days
+                        </strong>
+                    </div>
+                </div>
+
             </div>
         </div>
 
-        <div class="patient-doc-modal-footer">
-            <button type="button" class="patient-doc-btn patient-doc-btn-secondary"
-                data-ui-click="action-2bb633a6f172">
-                Cancel
-            </button>
-            <button type="submit" class="patient-doc-btn patient-doc-btn-primary">
-                <i class="fa-solid fa-paper-plane"></i>
-                Submit Request
-            </button>
-        </div>
-    </form>
-</dialog>
-
-<div id="docSuccessModal" class="doc-success-overlay hidden" aria-hidden="true">
-    <div class="doc-success-card" id="docSuccessModalContent" role="dialog" aria-modal="true"
-        aria-labelledby="docSuccessTitle">
-        <div class="doc-success-icon-wrap">
-            <div class="doc-success-icon-ring">
-                <i class="fa-solid fa-check"></i>
-            </div>
-        </div>
-
-        <p class="doc-success-eyebrow">Request Submitted</p>
-        <h3 id="docSuccessTitle" class="doc-success-title">Request Sent!</h3>
-        <p id="docSuccessMessage" class="doc-success-message">
-            Your document request has been successfully submitted and is now pending review by the dental clinic.
-        </p>
-
-        <div class="doc-success-summary">
-            <div class="doc-success-row">
-                <span><i class="fa-solid fa-file-lines"></i> Document</span>
-                <strong id="docSuccessType">Document Request</strong>
-            </div>
-            <div class="doc-success-row">
-                <span><i class="fa-solid fa-clipboard-list"></i> Purpose</span>
-                <strong id="docSuccessPurpose">Not specified</strong>
-            </div>
-            <div class="doc-success-row">
-                <span><i class="fa-regular fa-clock"></i> Processing</span>
-                <strong>Up to 3 working days</strong>
-            </div>
-        </div>
-
-        <button type="button" data-ui-click="action-2b8f389ffdda" class="doc-success-btn">
-            Okay, got it!
-        </button>
     </div>
-</div>
+
+    <x-slot:footer>
+        <x-button type="button" variant="primary" data-modal-close="docSuccessModal">
+            Okay, got it!
+        </x-button>
+    </x-slot:footer>
+
+</x-modal>
+
 
 <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
-    function setDocModalLock(isLocked) {
-        document.body.classList.toggle('doc-modal-lock', Boolean(isLocked));
-        document.documentElement.classList.toggle('doc-modal-lock', Boolean(isLocked));
-        document.body.classList.toggle('overflow-hidden', Boolean(isLocked));
-    }
+    const documentRequestModalIds = [
+        'dentalClearanceModal',
+        'dentalHealthRecordModal'
+    ];
 
-    function closeDocDropdowns(exceptDropdown = null) {
-        document.querySelectorAll('[data-doc-dropdown].open').forEach((dropdown) => {
-            if (dropdown === exceptDropdown) return;
-            dropdown.classList.remove('open');
-            dropdown.querySelector('[data-doc-toggle]')?.setAttribute('aria-expanded', 'false');
-        });
-    }
+    const documentRequestWarningTimers = new WeakMap();
 
-    function resetDocDropdowns(scope) {
-        scope.querySelectorAll('[data-doc-dropdown]').forEach((dropdown) => {
-            const input = dropdown.querySelector('input[type="hidden"]');
-            const valueText = dropdown.querySelector('[data-doc-value]');
-            const toggle = dropdown.querySelector('[data-doc-toggle]');
-            const firstLabel = toggle?.dataset.placeholder || valueText?.dataset.placeholder;
-
-            if (input) input.value = '';
-            dropdown.classList.remove('has-value', 'open');
-            dropdown.querySelectorAll('.doc-dd-option').forEach((option) => option.classList.remove('is-selected'));
-            toggle?.setAttribute('aria-expanded', 'false');
-
-            if (valueText) {
-                valueText.textContent = firstLabel || valueText.getAttribute('data-original-placeholder') || valueText.textContent;
-            }
-        });
-    }
-
-    function closeDocModal(id) {
-        const modal = document.getElementById(id);
-        if (modal && typeof modal.close === 'function') modal.close();
-        closeDocDropdowns();
-        if (!document.getElementById('docSuccessModal')?.classList.contains('is-open')) {
-            setDocModalLock(false);
-        }
-    }
 
     function openDocModal(id) {
         const modal = document.getElementById(id);
-        if (!modal || typeof modal.showModal !== 'function') return;
-        setDocModalLock(true);
-        modal.showModal();
+
+        if (!modal) return;
+
+        window.initCustomSelects?.(modal);
+        window.openModal(id);
     }
 
-    window.closeDocModal = closeDocModal;
-    window.openDocModal = openDocModal;
+
+    function closeDocModal(id) {
+        window.closeModal(id);
+    }
+
+
+    function resetDocDropdowns(form) {
+        if (!form) return;
+
+        form.reset();
+
+        form.querySelectorAll('select.js-custom-select')
+            .forEach(select => {
+                const wrapper = select.closest('.custom-select');
+
+                wrapper?.classList.remove('is-invalid');
+
+                select.dispatchEvent(
+                    new Event('change', {
+                        bubbles: true
+                    })
+                );
+
+                if (wrapper) {
+                    window.syncCustomSelect?.(wrapper);
+                }
+            });
+    }
+
 
     function openDocSuccessModal(details = {}) {
-        const modal = document.getElementById('docSuccessModal');
-        const content = document.getElementById('docSuccessModalContent');
-        const typeEl = document.getElementById('docSuccessType');
-        const purposeEl = document.getElementById('docSuccessPurpose');
-        const messageEl = document.getElementById('docSuccessMessage');
+        const typeEl =
+            document.getElementById('docSuccessType');
 
-        if (!modal || !content) return;
+        const purposeEl =
+            document.getElementById('docSuccessPurpose');
 
-        const documentType = details.documentType || 'Document Request';
-        const purpose = details.purpose || 'Not specified';
+        const messageEl =
+            document.getElementById('docSuccessMessage');
 
-        if (typeEl) typeEl.textContent = documentType;
-        if (purposeEl) purposeEl.textContent = purpose;
-        if (messageEl) {
-            messageEl.textContent = `Your ${documentType} request for ${purpose} has been submitted successfully. The dental clinic will review it and notify you once it is ready for release.`;
+        const documentType =
+            details.documentType || 'Document Request';
+
+        const purpose =
+            details.purpose || 'Not specified';
+
+        if (typeEl) {
+            typeEl.textContent = documentType;
         }
 
-        setDocModalLock(true);
-        modal.classList.remove('hidden');
-        modal.setAttribute('aria-hidden', 'false');
-        void modal.offsetWidth;
-        modal.classList.add('is-open');
-        content.classList.add('is-open');
+        if (purposeEl) {
+            purposeEl.textContent = purpose;
+        }
+
+        if (messageEl) {
+            messageEl.textContent =
+                `Your ${documentType} request for ${purpose} has been submitted successfully. The dental clinic will review it and notify you once it is ready for release.`;
+        }
+
+        window.openModal('docSuccessModal');
     }
+
 
     function closeDocSuccessModal() {
-        const modal = document.getElementById('docSuccessModal');
-        const content = document.getElementById('docSuccessModalContent');
-
-        if (!modal || !content) return;
-
-        modal.classList.remove('is-open');
-        modal.setAttribute('aria-hidden', 'true');
-        content.classList.remove('is-open');
-        setDocModalLock(false);
-
-        setTimeout(() => {
-            modal.classList.add('hidden');
-        }, 220);
+        window.closeModal('docSuccessModal');
     }
 
-    window.openDocSuccessModal = openDocSuccessModal;
-    window.closeDocSuccessModal = closeDocSuccessModal;
 
     function showInlineWarning(warningEl, message) {
         if (!warningEl) return;
-        const textEl = warningEl.querySelector('span') || warningEl;
+
+        const textEl =
+            warningEl.querySelector('span') || warningEl;
+
+        const previousTimer =
+            documentRequestWarningTimers.get(warningEl);
+
+        if (previousTimer) {
+            clearTimeout(previousTimer);
+        }
+
         textEl.textContent = message;
+
         warningEl.classList.remove('hidden');
 
-        setTimeout(() => {
+        const timer = setTimeout(() => {
             warningEl.classList.add('hidden');
+            documentRequestWarningTimers.delete(warningEl);
         }, 2500);
+
+        documentRequestWarningTimers.set(
+            warningEl,
+            timer
+        );
     }
 
-    function showDocumentRequestErrorToast(message, title = 'Request Not Allowed') {
+
+    function showDocumentRequestErrorToast(
+        message,
+        title = 'Request Not Allowed'
+    ) {
         if (typeof window.showToast !== 'function') {
             return false;
         }
@@ -369,85 +316,159 @@
         return true;
     }
 
+
     function getDocRequestDetails(form) {
         return {
-            documentType: form.querySelector('[name="document_type"]')?.value || 'Document Request',
-            purpose: form.querySelector('[name="purpose"]')?.value || 'Not specified'
+            documentType: form.querySelector('[name="document_type"]')
+                ?.value || 'Document Request',
+
+            purpose: form.querySelector('[name="purpose"]')
+                ?.value || 'Not specified'
         };
     }
 
-    async function submitDocumentRequestForm(formId, modalId, warningId) {
-        const form = document.getElementById(formId);
-        const modal = document.getElementById(modalId);
-        const warningEl = document.getElementById(warningId);
 
-        if (!form || form.dataset.docSubmitReady === 'true') return;
+    function handleDocumentRequestError(
+        modalId,
+        warningEl,
+        message,
+        title = 'Request Not Allowed'
+    ) {
+        warningEl?.classList.add('hidden');
+
+        if (typeof window.showToast === 'function') {
+            closeDocModal(modalId);
+
+            showDocumentRequestErrorToast(
+                message,
+                title
+            );
+
+            return;
+        }
+
+        openDocModal(modalId);
+        showInlineWarning(warningEl, message);
+    }
+
+
+    function submitDocumentRequestForm(
+        formId,
+        modalId,
+        warningId
+    ) {
+        const form =
+            document.getElementById(formId);
+
+        const warningEl =
+            document.getElementById(warningId);
+
+        if (!form ||
+            form.dataset.docSubmitReady === 'true') {
+            return;
+        }
+
         form.dataset.docSubmitReady = 'true';
 
-        form.addEventListener('submit', async function(e) {
-            e.preventDefault();
+        const requiredFields = [
+            form.querySelector('[name="document_type"]'),
+            form.querySelector('[name="purpose"]')
+        ];
 
-            const documentType = form.querySelector('[name="document_type"]');
-            const purpose = form.querySelector('[name="purpose"]');
-            const submitBtn = form.querySelector('button[type="submit"]');
+        requiredFields.forEach(field => {
+            field?.addEventListener('change', () => {
+                if (field.value) {
+                    field.closest('.custom-select')
+                        ?.classList.remove('is-invalid');
+                }
+            });
+        });
 
-            if (!documentType?.value || !purpose?.value) {
-                showInlineWarning(warningEl, 'Please complete all required fields.');
+        form.addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const submitBtn =
+                form.querySelector('button[type="submit"]');
+
+            if (!submitBtn || submitBtn.disabled) {
                 return;
             }
 
-            const requestDetails = getDocRequestDetails(form);
-            const originalBtnText = submitBtn.innerHTML;
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                const invalid = !field?.value;
+
+                field?.closest('.custom-select')
+                    ?.classList.toggle('is-invalid', invalid);
+
+                if (invalid) {
+                    isValid = false;
+                }
+            });
+
+            if (!isValid) {
+                showInlineWarning(
+                    warningEl,
+                    'Please complete all required fields.'
+                );
+
+                return;
+            }
+
+            warningEl?.classList.add('hidden');
+
+            const requestDetails =
+                getDocRequestDetails(form);
+
+            const originalBtnText =
+                submitBtn.innerHTML;
+
             submitBtn.disabled = true;
             submitBtn.innerHTML = '<i class="fa-solid fa-spinner spin"></i> Submitting...';
 
             try {
-                const formData = new FormData(form);
-
                 const response = await fetch(form.action, {
                     method: 'POST',
+
                     headers: {
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                        'X-CSRF-TOKEN': form.querySelector('[name="_token"]').value,
+
                         'X-Requested-With': 'XMLHttpRequest',
+
                         'Accept': 'application/json'
                     },
-                    body: formData
+
+                    body: new FormData(form)
                 });
 
-                const data = await response.json();
+                const data =
+                    await response.json();
 
                 if (!response.ok || !data.success) {
-                    const message = data.message || 'Unable to submit this request.';
-
-                    warningEl?.classList.add('hidden');
-
-                    // Native <dialog> elements are rendered in the browser's top layer,
-                    // so close the request modal first to keep the global toast visible.
-                    closeDocModal(modalId);
-
-                    if (!showDocumentRequestErrorToast(message)) {
-                        // Fallback only if the global toast is unavailable.
-                        openDocModal(modalId);
-                        showInlineWarning(warningEl, message);
-                    }
+                    handleDocumentRequestError(
+                        modalId,
+                        warningEl,
+                        data.message || 'Unable to submit this request.'
+                    );
 
                     return;
                 }
 
-                if (modal && typeof modal.close === 'function') modal.close();
-                form.reset();
-                resetDocDropdowns(form);
-                openDocSuccessModal(requestDetails);
-            } catch (error) {
-                const message = 'Please try again.';
-
-                warningEl?.classList.add('hidden');
                 closeDocModal(modalId);
 
-                if (!showDocumentRequestErrorToast(message, 'Request Failed')) {
-                    openDocModal(modalId);
-                    showInlineWarning(warningEl, message);
-                }
+                resetDocDropdowns(form);
+
+                openDocSuccessModal(requestDetails);
+
+            } catch (error) {
+                handleDocumentRequestError(
+                    modalId,
+                    warningEl,
+                    'Please try again.',
+                    'Request Failed'
+                );
+
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalBtnText;
@@ -455,77 +476,77 @@
         });
     }
 
-    document.addEventListener('DOMContentLoaded', function() {
-        document.querySelectorAll('[data-doc-value]').forEach((valueEl) => {
-            valueEl.dataset.originalPlaceholder = valueEl.textContent.trim();
-        });
 
-        document.querySelectorAll('[data-doc-toggle]').forEach((toggle) => {
-            const valueEl = toggle.querySelector('[data-doc-value]');
-            if (valueEl) toggle.dataset.placeholder = valueEl.textContent.trim();
+    window.openDocModal = openDocModal;
+    window.closeDocModal = closeDocModal;
 
-            toggle.addEventListener('click', function(e) {
-                e.preventDefault();
-                const dropdown = toggle.closest('[data-doc-dropdown]');
-                const isOpen = dropdown.classList.contains('open');
+    window.openDocSuccessModal = openDocSuccessModal;
+    window.closeDocSuccessModal = closeDocSuccessModal;
 
-                closeDocDropdowns(dropdown);
-                dropdown.classList.toggle('open', !isOpen);
-                toggle.setAttribute('aria-expanded', String(!isOpen));
-            });
-        });
 
-        document.querySelectorAll('.doc-dd-option').forEach((option) => {
-            option.addEventListener('click', function(e) {
-                e.preventDefault();
-                const dropdown = option.closest('[data-doc-dropdown]');
-                const input = dropdown.querySelector('input[type="hidden"]');
-                const valueEl = dropdown.querySelector('[data-doc-value]');
-                const toggle = dropdown.querySelector('[data-doc-toggle]');
-                const label = option.querySelector('strong')?.textContent?.trim() || option.dataset.value;
+    function initDocumentRequestModals() {
+        documentRequestModalIds.forEach(id => {
+            const modal =
+                document.getElementById(id);
 
-                if (input) input.value = option.dataset.value || label;
-                if (valueEl) valueEl.textContent = label;
-
-                dropdown.classList.add('has-value');
-                dropdown.querySelectorAll('.doc-dd-option').forEach((item) => item.classList.remove('is-selected'));
-                option.classList.add('is-selected');
-                dropdown.classList.remove('open');
-                toggle?.setAttribute('aria-expanded', 'false');
-            });
-        });
-
-        document.addEventListener('click', function(e) {
-            if (!e.target.closest('[data-doc-dropdown]')) closeDocDropdowns();
-
-            const opener = e.target.closest('[data-doc-open]');
-            if (opener) {
-                e.preventDefault();
-                openDocModal(opener.dataset.docOpen);
+            if (modal) {
+                window.initCustomSelects?.(modal);
             }
         });
 
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeDocDropdowns();
-        });
+        submitDocumentRequestForm(
+            'clearanceRequestForm',
+            'dentalClearanceModal',
+            'clearanceWarning'
+        );
 
-        document.querySelectorAll('.patient-doc-modal').forEach((modal) => {
-            modal.addEventListener('close', function() {
-                closeDocDropdowns();
-                if (!document.getElementById('docSuccessModal')?.classList.contains('is-open')) {
-                    setDocModalLock(false);
-                }
-            });
-        });
+        submitDocumentRequestForm(
+            'healthRecordRequestForm',
+            'dentalHealthRecordModal',
+            'healthRecordWarning'
+        );
+    }
 
-        const successModal = document.getElementById('docSuccessModal');
-        if (successModal) {
-            successModal.addEventListener('click', function(e) {
-                if (e.target === this) closeDocSuccessModal();
-            });
+
+    document.addEventListener('click', function(event) {
+        const opener =
+            event.target.closest('[data-doc-open]');
+
+        if (!opener) return;
+
+        event.preventDefault();
+
+        openDocModal(opener.dataset.docOpen);
+    });
+
+
+    document.addEventListener('ui-modal:closed', function(event) {
+        const modal = event.detail?.modal;
+
+        if (!documentRequestModalIds.includes(modal?.id)) {
+            return;
         }
 
-        submitDocumentRequestForm('clearanceRequestForm', 'dentalClearanceModal', 'clearanceWarning');
-        submitDocumentRequestForm('healthRecordRequestForm', 'dentalHealthRecordModal', 'healthRecordWarning');
+        modal.querySelectorAll('.modal-error-banner')
+            .forEach(warning => {
+                warning.classList.add('hidden');
+            });
+
+        modal.querySelectorAll('.custom-select.is-invalid')
+            .forEach(wrapper => {
+                wrapper.classList.remove('is-invalid');
+            });
     });
+
+
+    if (document.readyState === 'loading') {
+        document.addEventListener(
+            'DOMContentLoaded',
+            initDocumentRequestModals, {
+                once: true
+            }
+        );
+    } else {
+        initDocumentRequestModals();
+    }
 </script>

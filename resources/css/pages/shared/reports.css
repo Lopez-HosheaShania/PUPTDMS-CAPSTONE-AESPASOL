@@ -14,98 +14,49 @@
     }
 }
 
-#reportSignatoryModal .modal-ft {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    justify-content: flex-end;
+#reportSignatoryModal .signature-booking-section-card {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
 }
 
-#reportSignatoryModal .modal-ft>button {
-    flex: 0 1 9rem;
-    width: 9rem;
-    min-width: 0;
-    height: 46px;
-    min-height: 46px;
-    padding: 0 1rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: .82rem;
-    line-height: 1;
+#reportSignatoryModal .signature-methods-grid {
+    margin-top: .6rem;
 }
 
-#reportSignatoryModal .report-signature-upload {
-    position: relative;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: .85rem;
-    padding: 1.1rem;
-    border: 1.5px dashed var(--border);
+#reportSignatoryModal .signature-upload-card,
+#reportSignatoryModal .signature-draw-card {
+    min-height: 0;
+    padding: .85rem;
     border-radius: 14px;
-    background: var(--surface);
-    transition: border-color .18s ease, background .18s ease;
 }
 
-#reportSignatoryModal .report-signature-upload:hover,
-#reportSignatoryModal .report-signature-upload:focus-within {
-    border-color: var(--crimson);
-    background: var(--crimson-light);
+#reportSignatoryModal .signature-upload-content {
+    min-height: 150px;
+    padding: .85rem;
 }
 
-#reportSignatoryModal .report-signature-upload:focus-within {
+#reportSignatoryModal .signature-pad-wrap,
+#reportSignatoryModal .signature-pad-canvas {
+    height: 150px;
+    min-height: 150px;
+}
+
+#reportSignatoryModal .report-signature-preview {
+    margin-top: .85rem;
+}
+
+#reportSignatoryModal .signature-upload-content label:focus-within {
     outline: 2px solid var(--crimson);
-    outline-offset: 3px;
+    outline-offset: 2px;
 }
 
-#reportSignatoryModal .report-signature-upload input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    cursor: pointer;
-}
-
-#reportSignatoryModal .report-signature-upload-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    background: var(--card);
-    color: var(--crimson);
-    border: 1px solid var(--border);
-}
-
-#reportSignatoryModal .report-signature-upload-copy {
-    display: grid;
-    flex: 1 1 160px;
-    gap: .25rem;
-}
-
-#reportSignatoryModal .report-signature-upload-copy strong {
-    color: var(--text-1);
-    font-size: .85rem;
-    font-weight: 750;
-}
-
-#reportSignatoryModal .report-signature-upload-copy>span {
-    color: var(--text-3);
-    font-size: .75rem;
-    line-height: 1.5;
-}
-
-#reportSignatoryModal .report-signature-upload-action {
-    padding: .5rem .7rem;
-    border: 1px solid var(--crimson-mid);
-    border-radius: 8px;
-    color: var(--crimson);
-    background: var(--card);
-    font-size: .75rem;
-    font-weight: 750;
+@media (max-width: 767px) {
+    #reportSignatoryModal .signature-methods-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 #reportSignatoryModal .report-signature-file-status {
@@ -113,12 +64,6 @@
     color: var(--text-2);
     font-size: .75rem;
     overflow-wrap: anywhere;
-}
-
-#reportSignatoryModal .report-signature-error {
-    margin-top: .5rem;
-    color: var(--danger, #dc2626);
-    font-size: .75rem;
 }
 
 #reportSignatoryModal .report-signature-preview {
@@ -314,6 +259,7 @@ hr.section-divider {
     align-items: flex-start;
     gap: .7rem;
     width: 100%;
+    margin-bottom: 1rem;
     padding: .85rem 1rem;
     border-radius: 14px;
     font-size: .78rem;
@@ -322,7 +268,6 @@ hr.section-divider {
     color: var(--status-pending-text, #D97706);
     background: var(--status-pending-bg, #FFF7ED);
     border: 1px solid var(--status-pending-border, #FDE68A);
-    box-shadow: 0 8px 22px rgba(217, 119, 6, .08);
 }
 
 .alert-warning i {
@@ -375,6 +320,10 @@ hr.section-divider {
 
 .report-movement-card {
     margin-top: 1rem;
+}
+
+.report-movement-summary>.stat-grid {
+    margin-bottom: 0;
 }
 
 .forecast-note {
@@ -1955,20 +1904,17 @@ hr.section-divider {
     }
 
     .printable-template-item>.ui-btn {
-        width: 36px;
-        min-width: 36px;
+        width: auto;
+        min-width: 0;
 
         height: 36px;
         min-height: 36px;
 
-        padding: 0;
+        padding: 0 .55rem;
 
         border-radius: 11px;
     }
 
-    .printable-print-label {
-        display: none;
-    }
 }
 
 .report-inventory-content {
@@ -2351,7 +2297,7 @@ hr.section-divider {
     gap: .4rem;
 }
 
-#createReportModal .monthly-report-counts > .modal-helper-text {
+#createReportModal .monthly-report-counts>.modal-helper-text {
     margin: 0;
     font-size: .74rem;
     font-style: normal;
@@ -2370,11 +2316,11 @@ hr.section-divider {
     min-width: 0;
 }
 
-#createReportModal [data-monthly-count-group] > .global-field-error {
+#createReportModal [data-monthly-count-group]>.global-field-error {
     white-space: normal;
 }
 
-#createReportModal [data-monthly-count-group] > .global-field-error.show {
+#createReportModal [data-monthly-count-group]>.global-field-error.show {
     margin-bottom: .625rem;
 }
 

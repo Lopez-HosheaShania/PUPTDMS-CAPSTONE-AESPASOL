@@ -51,18 +51,6 @@
     min-width: 0;
 }
 
-.discard-modal-icon {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    border-radius: 14px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-white);
-    background: linear-gradient(135deg, #8B0000, #B91C1C);
-}
-
 .discard-modal-title {
     margin: 0;
     color: #1F2937;

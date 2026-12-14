@@ -3,7 +3,6 @@
     'title' => null,
     'subtitle' => null,
     'subtitleId' => null,
-    'icon' => null,
     'size' => 'md',
     'theme' => null,
 
@@ -65,19 +64,13 @@
     @if ($noInitialFocus) data-modal-no-initial-focus @endif {{ $attributes->class($rootClasses) }}>
     <div {{ $cardAttributeBag->class($cardClasses) }}>
 
-        @if ($title || $subtitle !== null || isset($subtitleContent) || $icon || $showClose || isset($header))
+        @if ($title || $subtitle !== null || isset($subtitleContent) || $showClose || isset($header))
             <div class="{{ implode(' ', $headerClasses) }}">
 
                 @isset($header)
                     {{ $header }}
                 @else
                     <div class="modal-heading">
-
-                        @if ($icon)
-                            <div class="modal-icon" aria-hidden="true">
-                                <i class="{{ $icon }}"></i>
-                            </div>
-                        @endif
 
                         <div class="modal-copy">
 

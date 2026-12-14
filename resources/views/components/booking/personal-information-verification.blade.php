@@ -18,21 +18,13 @@
         <ol class="m-0 list-none space-y-3 p-0">
 
             <li class="flex items-start gap-3">
-                <div class="modal-section-icon" aria-hidden="true">
-                    <i class="fa-regular fa-pen-to-square"></i>
-                </div>
-
-                <p id="personalInformationVerificationStep" class="m-0 pt-2 text-xs font-medium leading-relaxed">
+                <p id="personalInformationVerificationStep" class="m-0 text-xs font-medium leading-relaxed">
                     Please complete your personal information in GUISIS.
                 </p>
             </li>
 
             <li class="flex items-start gap-3">
-                <div class="modal-section-icon" aria-hidden="true">
-                    <i class="fa-regular fa-calendar-check"></i>
-                </div>
-
-                <p id="personalInformationVerificationReturn" class="m-0 pt-2 text-xs font-medium leading-relaxed">
+                <p id="personalInformationVerificationReturn" class="m-0 text-xs font-medium leading-relaxed">
                     Return here and try booking again.
                 </p>
             </li>
@@ -56,13 +48,13 @@
         </x-button>
 
         <x-button id="personalInformationVerificationGuisis" href="https://www.guisis.dllbsit2027.com/"
-            variant="primary" icon="fa-solid fa-arrow-up-right-from-square" target="_blank" rel="noopener noreferrer"
+            variant="primary" target="_blank" rel="noopener noreferrer"
             aria-describedby="personalInformationVerificationExternalNote">
             Go to GUISIS
         </x-button>
 
         <x-button id="personalInformationVerificationFlss" href="https://flss.alquatrilixbsit2027.com/login"
-            variant="primary" icon="fa-solid fa-arrow-up-right-from-square" target="_blank" rel="noopener noreferrer"
+            variant="primary" target="_blank" rel="noopener noreferrer"
             aria-describedby="personalInformationVerificationExternalNote" hidden>
             Go to FLSS
         </x-button>

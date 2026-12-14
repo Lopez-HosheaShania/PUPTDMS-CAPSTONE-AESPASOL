@@ -330,9 +330,6 @@
                 <div class="appt-list-toolbar">
 
                     <div class="appt-list-heading">
-                        <div class="appt-list-heading-icon">
-                            <i class="fa-regular fa-calendar-check"></i>
-                        </div>
 
                         <div class="appt-list-heading-copy">
                             <h2>My Appointments</h2>
@@ -348,8 +345,6 @@
 
                         <button type="button" class="appt-tab appt-active" id="apptFutureTab"
                             data-ui-click="action-2600bc4012b8">
-                            <i class="fa-regular fa-calendar"></i>
-
                             <span>Future Visits</span>
 
                             <span class="status-pill s-upcoming appt-count">
@@ -359,8 +354,6 @@
                         </button>
 
                         <button type="button" class="appt-tab" id="apptPastTab" data-ui-click="action-15d0e1e6763b">
-                            <i class="fa-solid fa-clock-rotate-left"></i>
-
                             <span>Past Visits</span>
 
                             <span class="status-pill s-ended appt-count">
@@ -521,7 +514,7 @@
                                 Your completed appointments will appear here.
                             </p>
 
-                            <x-button type="button" variant="secondary" icon="fa-solid fa-calendar-plus" class="mt-4"
+                            <x-button type="button" variant="secondary" class="mt-4"
                                 data-ui-click="action-2600bc4012b8">
                                 Book First Appointment
                             </x-button>
@@ -564,10 +557,6 @@
 
                 <div class="mb-4">
                     <div class="appt-list-heading">
-
-                        <div class="appt-list-heading-icon">
-                            <i class="fa-solid fa-tooth"></i>
-                        </div>
 
                         <div class="appt-list-heading-copy">
                             <h2>Services Offered</h2>

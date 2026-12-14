@@ -31,8 +31,8 @@
                 <x-page-banner title="Faculty Integration" class="mb-6" />
             @endif
 
-            <form id="facultyIntegrationForm" method="POST" action="{{ route($routePrefix . '.faculty.store') }}"
-                novalidate class="mt-4">
+            <form id="facultyIntegrationForm" method="POST" action="{{ route($routePrefix . '.faculty.store') }}" novalidate
+                class="mt-4">
                 @csrf
 
                 <input type="hidden" id="faculty_json" name="faculty_json" value="{{ old('faculty_json') }}">
@@ -590,11 +590,11 @@
                                 <div class="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
 
                                     <button type="button" class="btn-reset" id="resetFacultyBtn">
-                                        <i class="fa-solid fa-rotate-left"></i>
+
                                         Reset
                                     </button>
 
-                                    <x-button type="submit" variant="primary" icon="fa-solid fa-floppy-disk">
+                                    <x-button type="submit" variant="primary">
                                         Save Faculty
                                     </x-button>
 

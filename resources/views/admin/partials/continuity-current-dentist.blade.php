@@ -41,7 +41,7 @@
                         Handover Plan</a>
                 @elseif (auth()->user()->hasPermission('create_dentist_transitions') ||
                         auth()->user()->hasPermission('manage_dentist_accounts'))
-                    <x-button :href="route($routeNames['create'])" variant="primary" icon="fa-solid fa-arrows-rotate">
+                    <x-button :href="route($routeNames['create'])" variant="primary">
                         Create Transition
                     </x-button>
                 @endif

@@ -421,9 +421,7 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
                         </label>
 
                         <div class="global-control-wrap">
-                            <i class="fa-solid fa-envelope global-control-icon"></i>
-
-                            <input type="email" name="email" id="editEmail" class="form-input-custom global-form-icon"
+                            <input type="email" name="email" id="editEmail" class="form-input-custom"
                                 placeholder="user@pup.edu.ph" autocomplete="email" data-field-label="Email Address"
                                 data-required-message="Please enter an email address."
                                 data-type-message="Please enter a valid email address." required>
@@ -453,8 +451,6 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
 
                         <div id="editRoleConfirmPanel" class="global-confirm-panel hidden">
                             <div class="global-confirm-alert">
-                                <i class="fa-solid fa-shield-halved"></i>
-
                                 <p>
                                     Confirm Role Change
                                     <span>
@@ -470,10 +466,8 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
                                 </label>
 
                                 <div class="global-control-wrap">
-                                    <i class="fa-solid fa-lock global-control-icon"></i>
-
                                     <input type="password" name="admin_current_password" id="editAdminCurrentPassword"
-                                        class="form-input-custom global-form-icon global-control-with-action"
+                                        class="form-input-custom global-control-with-action"
                                         placeholder="Enter current admin password" autocomplete="current-password"
                                         data-field-label="Current Admin Password"
                                         data-required-message="Enter your current admin password.">
@@ -490,10 +484,6 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
 
                     <div class="modal-form-section">
                         <div class="modal-section-heading">
-                            <div class="modal-section-icon">
-                                <i class="fa-solid fa-address-card"></i>
-                            </div>
-
                             <div>
                                 <h4>Backup Information</h4>
                                 <p>
@@ -508,9 +498,7 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
                             </label>
 
                             <div class="global-control-wrap">
-                                <i class="fa-solid fa-phone global-control-icon"></i>
-
-                                <input type="tel" name="phone" id="editPhone" class="form-input-custom global-form-icon"
+                                <input type="tel" name="phone" id="editPhone" class="form-input-custom"
                                     placeholder="09XX XXX XXXX" inputmode="numeric" autocomplete="tel" maxlength="13"
                                     data-field-label="Phone Number"
                                     data-pattern-message="Enter a valid 11-digit Philippine mobile number.">
@@ -597,7 +585,7 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
                     Cancel
                 </x-button>
 
-                <x-button type="submit" variant="edit" icon="fa-solid fa-floppy-disk">
+                <x-button type="submit" variant="edit">
                     Update User
                 </x-button>
             </div>
@@ -621,9 +609,6 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
 
         <div class="modal-profile-details">
             <div class="modal-profile-detail">
-                <span class="modal-profile-detail-icon">
-                    <i class="fa-solid fa-user-shield"></i>
-                </span>
                 <div>
                     <span class="modal-profile-label">Role</span>
                     <strong id="viewRole" class="modal-profile-value"></strong>
@@ -631,9 +616,6 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
             </div>
 
             <div class="modal-profile-detail">
-                <span class="modal-profile-detail-icon">
-                    <i class="fa-solid fa-circle-check"></i>
-                </span>
                 <div>
                     <span class="modal-profile-label">Status</span>
                     <strong id="viewStatus" class="status-pill status-inactive"></strong>
@@ -644,7 +626,6 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
 
     <div class="modal-profile-details">
         <div class="modal-profile-detail">
-            <span class="modal-profile-detail-icon"><i class="fa-solid fa-hashtag"></i></span>
             <div>
                 <span class="modal-profile-label">User ID</span>
                 <strong id="viewId" class="modal-profile-value"></strong>
@@ -652,7 +633,6 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
         </div>
 
         <div class="modal-profile-detail">
-            <span class="modal-profile-detail-icon"><i class="fa-solid fa-database"></i></span>
             <div>
                 <span class="modal-profile-label">Source</span>
                 <strong id="viewSource" class="modal-profile-value"></strong>
@@ -660,7 +640,6 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
         </div>
 
         <div class="modal-profile-detail">
-            <span class="modal-profile-detail-icon"><i class="fa-solid fa-calendar-plus"></i></span>
             <div>
                 <span class="modal-profile-label">Created At</span>
                 <strong id="viewCreatedAt" class="modal-profile-value"></strong>
@@ -668,7 +647,6 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
         </div>
 
         <div class="modal-profile-detail">
-            <span class="modal-profile-detail-icon"><i class="fa-solid fa-phone"></i></span>
             <div>
                 <span class="modal-profile-label">Phone</span>
                 <strong id="viewPhone" class="modal-profile-value"></strong>
@@ -676,7 +654,6 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
         </div>
 
         <div class="modal-profile-detail">
-            <span class="modal-profile-detail-icon"><i class="fa-solid fa-cake-candles"></i></span>
             <div>
                 <span class="modal-profile-label">Birthdate</span>
                 <strong id="viewBirthdate" class="modal-profile-value"></strong>
@@ -684,7 +661,6 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
         </div>
 
         <div class="modal-profile-detail">
-            <span class="modal-profile-detail-icon"><i class="fa-solid fa-venus-mars"></i></span>
             <div>
                 <span class="modal-profile-label">Gender</span>
                 <strong id="viewGender" class="modal-profile-value"></strong>
@@ -692,7 +668,6 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
         </div>
 
         <div class="modal-profile-detail">
-            <span class="modal-profile-detail-icon"><i class="fa-solid fa-notes-medical"></i></span>
             <div>
                 <span class="modal-profile-label">Patient Profile</span>
                 <strong id="viewPatientProfile" class="modal-profile-value"></strong>
@@ -700,7 +675,6 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
         </div>
 
         <div class="modal-profile-detail">
-            <span class="modal-profile-detail-icon"><i class="fa-solid fa-clock-rotate-left"></i></span>
             <div>
                 <span class="modal-profile-label">Last Login</span>
                 <strong id="viewLastLoginAt" class="modal-profile-value"></strong>
@@ -708,7 +682,6 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
         </div>
 
         <div class="modal-profile-detail">
-            <span class="modal-profile-detail-icon"><i class="fa-solid fa-pen-to-square"></i></span>
             <div>
                 <span class="modal-profile-label">Updated At</span>
                 <strong id="viewUpdatedAt" class="modal-profile-value"></strong>
@@ -728,9 +701,6 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
     <div class="ui-modal-card modal-sm">
         <div class="modal-hd">
             <div class="modal-heading">
-                <div class="modal-icon" id="toggleModalIcon">
-                    <i class="fa-solid fa-question"></i>
-                </div>
 
                 <div class="modal-copy">
                     <h3 class="modal-title" id="toggleModalTitle">
@@ -2241,3 +2211,4 @@ fn($role) => strtolower($role->slug) === 'patient' || strtolower($role->name) ==
         });
 </script>
 @endsection
+

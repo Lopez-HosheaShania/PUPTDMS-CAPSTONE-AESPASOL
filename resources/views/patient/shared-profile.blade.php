@@ -147,7 +147,7 @@ $odontogramMetaService = $odontogramMetaVisit?->service_type_name ?: 'Dental Tre
 
                 @if ($profileMode === 'admin' && $canBookAppointment)
                 <x-button href="{{ route('admin.book_appointments.patient', ['patient' => $patient->id]) }}"
-                    variant="primary" icon="fa-solid fa-calendar-plus">
+                    variant="primary">
                     Book Appointment
                 </x-button>
                 @endif
@@ -305,7 +305,6 @@ $odontogramMetaService = $odontogramMetaVisit?->service_type_name ?: 'Dental Tre
 
                                 <div id="profileEmergencyValue" class="patient-emergency-number patient-sensitive-value"
                                     data-raw="{{ $emergencyNumber }}" data-type="phone">
-                                    <i class="fa-solid fa-phone"></i>
                                     <strong></strong>
                                 </div>
                             </div>
@@ -390,8 +389,6 @@ $odontogramMetaService = $odontogramMetaVisit?->service_type_name ?: 'Dental Tre
                         <div class="treatment-tabs" role="tablist" aria-label="Treatment history">
                             <button id="futureTab" type="button" class="treatment-tab is-active" role="tab"
                                 aria-selected="true" aria-controls="futureContent" data-ui-click="action-52d5565ec9b2">
-                                <i class="fa-regular fa-calendar"></i>
-
                                 <span>Upcoming</span>
 
                                 <span class="treatment-tab-count">
@@ -401,7 +398,6 @@ $odontogramMetaService = $odontogramMetaVisit?->service_type_name ?: 'Dental Tre
 
                             <button id="pastTab" type="button" class="treatment-tab" role="tab" aria-selected="false"
                                 aria-controls="pastContent" data-ui-click="action-b3866f05a448">
-                                <i class="fa-solid fa-clock-rotate-left"></i>
 
                                 <span>Past Visits</span>
 
@@ -1046,3 +1042,4 @@ $procedureAppointment->service_type_name
     }
 </script>
 @endsection
+

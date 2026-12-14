@@ -105,10 +105,10 @@
                                                         </p>
                                                         <p>
                                                             {{ \Carbon\Carbon::parse($reservedBookingPeriod->start_time)->format('g:i
-                                                                                                                                                                                                                                                                                                                                                                                                                            A') }}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        A') }}
                                                             &ndash;
                                                             {{ \Carbon\Carbon::parse($reservedBookingPeriod->end_time)->format('g:i
-                                                                                                                                                                                                                                                                                                                                                                                                                            A') }}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        A') }}
                                                         </p>
                                                     </div>
                                                 </div>
@@ -139,7 +139,6 @@
                                                                     data-reserved-slot-id="{{ $slot->id }}"
                                                                     data-reserved-slot-time="{{ $slotLabel }}"
                                                                     aria-pressed="false">
-                                                                    <i class="text-xs opacity-70 fa-regular fa-clock"></i>
                                                                     <span>{{ $slotLabel }}</span>
                                                                 </button>
                                                             @endforeach
@@ -391,10 +390,6 @@
         <div class="booking-intro-checklist">
 
             <div class="booking-intro-item">
-                <div class="global-icon-box global-icon-box-sm">
-                    <i class="fa-solid fa-check"></i>
-                </div>
-
                 <p>
                     Fill out all required fields marked with
                     <strong>*</strong>.
@@ -402,10 +397,6 @@
             </div>
 
             <div class="booking-intro-item">
-                <div class="global-icon-box global-icon-box-sm">
-                    <i class="fa-solid fa-phone-volume"></i>
-                </div>
-
                 <p>
                     Prepare your emergency contact information.
                 </p>
@@ -413,10 +404,6 @@
 
             @if ($hasReusableSignature)
                 <div class="booking-intro-item">
-                    <div class="global-icon-box global-icon-box-sm">
-                        <i class="fa-solid fa-signature"></i>
-                    </div>
-
                     <p>
                         Your existing verified signature
                         will be reused for this appointment.
@@ -424,10 +411,6 @@
                 </div>
             @else
                 <div class="booking-intro-item">
-                    <div class="global-icon-box global-icon-box-sm">
-                        <i class="fa-solid fa-signature"></i>
-                    </div>
-
                     <p>
                         {{ $signatureUploadsEnabled ? 'Upload or draw your patient signature' : 'Draw your patient signature' }}
                         before confirmation.
@@ -436,10 +419,6 @@
             @endif
 
             <div class="booking-intro-item">
-                <div class="global-icon-box global-icon-box-sm">
-                    <i class="fa-solid fa-list-check"></i>
-                </div>
-
                 <p>
                     Review your appointment information
                     before submitting.
@@ -449,129 +428,92 @@
         </div>
 
         <x-slot:footer>
-            <x-button href="{{ route('homepage') }}" variant="primary" size="sm" icon="fa-solid fa-arrow-left"
-                data-discard-navigation data-discard-form-target="#appointmentForm">
+            <x-button href="{{ route('homepage') }}" variant="primary" size="sm" data-discard-navigation
+                data-discard-form-target="#appointmentForm">
                 Back to Home
             </x-button>
 
             <x-button id="introContinueDraftBtn" type="button" variant="secondary" size="sm"
-                icon="fa-solid fa-clock-rotate-left" data-ui-presentation="presentation-6e22c58a7a6a">
+                data-ui-presentation="presentation-6e22c58a7a6a">
                 Continue Draft
             </x-button>
 
-            <x-button id="introStartBtn" type="button" variant="primary" size="sm" icon="fa-solid fa-play">
+            <x-button id="introStartBtn" type="button" variant="primary" size="sm">
                 Begin Booking
             </x-button>
         </x-slot:footer>
     </x-modal>
 
     @if (!$isReservedBooking)
-        <div id="holidaySchedulingNoticeModal" class="ui-modal modal-theme-primary" aria-hidden="true">
-            <div class="ui-modal-card modal-md">
+        <x-modal id="holidaySchedulingNoticeModal" title="Holiday Scheduling Notice" subtitle="Announcement"
+            icon="fa-solid fa-calendar-days" theme="primary" size="md" :show-close="false"
+            footer-class="modal-ft--centered">
+            <div class="global-confirm-alert mb-5">
 
-                <div class="modal-hd">
-                    <div class="modal-heading w-full">
+                <p>
+                    <strong>
+                        Know how holidays affect appointment booking.
+                    </strong>
 
-                        <div class="modal-icon">
-                            <i class="fa-solid fa-calendar-days"></i>
-                        </div>
+                    <span>
+                        A holiday does not always mean the clinic is closed.
+                        Working holidays follow the regular clinic schedule,
+                        while non-working holidays are unavailable for booking.
+                    </span>
+                </p>
+            </div>
 
-                        <div class="modal-copy flex-1 min-w-0">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <h2 class="modal-title">
-                                    Holiday Scheduling Notice
-                                </h2>
+                <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
+                    <span class="cal-pill cal-pill-working-holiday">
+                        Working Holiday
+                    </span>
 
-                                <span class="cal-pill cal-pill-maroon flex-shrink-0">
-                                    <i class="fa-solid fa-bullhorn"></i>
-                                    Announcement
-                                </span>
-                            </div>
+                    <p class="mt-3 text-sm font-bold text-[var(--text-1)]">
+                        Regular schedule applies.
+                    </p>
 
-                        </div>
-                    </div>
+                    <p class="mt-1 text-xs leading-relaxed text-[var(--text-2)]">
+                        You may book if appointment slots
+                        are available.
+                    </p>
                 </div>
 
-                <div class="modal-bd">
+                <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
+                    <span class="cal-pill cal-pill-yellow">
+                        Non-Working Holiday
+                    </span>
 
-                    <div class="global-confirm-alert mb-5">
-                        <i class="fa-solid fa-circle-info"></i>
+                    <p class="mt-3 text-sm font-bold text-[var(--text-1)]">
+                        Clinic is closed.
+                    </p>
 
-                        <p>
-                            <strong>
-                                Know how holidays affect appointment booking.
-                            </strong>
-
-                            <span>
-                                A holiday does not always mean the clinic is closed.
-                                Working holidays follow the regular clinic schedule,
-                                while non-working holidays are unavailable for booking.
-                            </span>
-                        </p>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-
-                        <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
-                            <span class="cal-pill cal-pill-working-holiday">
-                                <i class="fa-solid fa-briefcase"></i>
-                                Working Holiday
-                            </span>
-
-                            <p class="mt-3 text-sm font-bold text-[var(--text-1)]">
-                                Regular schedule applies.
-                            </p>
-
-                            <p class="mt-1 text-xs leading-relaxed text-[var(--text-2)]">
-                                You may book if appointment slots
-                                are available.
-                            </p>
-                        </div>
-
-                        <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
-                            <span class="cal-pill cal-pill-yellow">
-                                <i class="fa-solid fa-star"></i>
-                                Non-Working Holiday
-                            </span>
-
-                            <p class="mt-3 text-sm font-bold text-[var(--text-1)]">
-                                Clinic is closed.
-                            </p>
-
-                            <p class="mt-1 text-xs leading-relaxed text-[var(--text-2)]">
-                                Appointment booking is unavailable
-                                on this date.
-                            </p>
-                        </div>
-
-                    </div>
-
-                    <div class="mt-5 pt-4 border-t border-[var(--border)]">
-                        <label class="global-checkbox-row" for="hideHolidayNoticeForSevenDays">
-                            <input type="checkbox" id="hideHolidayNoticeForSevenDays" class="global-checkbox-input">
-
-                            <span class="global-checkbox-label">
-                                <span class="ui-muted-text">
-                                    Don't show this notice again for 7 days.
-                                </span>
-                            </span>
-                        </label>
-                    </div>
-
-                </div>
-
-                <div class="modal-ft modal-ft--centered">
-
-                    <x-button id="holidaySchedulingNoticeDoneBtn" type="button" variant="primary" size="sm"
-                        icon="fa-solid fa-check">
-                        Got it
-                    </x-button>
-
+                    <p class="mt-1 text-xs leading-relaxed text-[var(--text-2)]">
+                        Appointment booking is unavailable
+                        on this date.
+                    </p>
                 </div>
 
             </div>
-        </div>
+
+            <div class="mt-5 pt-4 border-t border-[var(--border)]">
+                <label class="global-checkbox-row" for="hideHolidayNoticeForSevenDays">
+                    <input type="checkbox" id="hideHolidayNoticeForSevenDays" class="global-checkbox-input">
+
+                    <span class="global-checkbox-label">
+                        <span class="ui-muted-text">
+                            Don't show this notice again for 7 days.
+                        </span>
+                    </span>
+                </label>
+            </div>
+            <x-slot:footer>
+                <x-button id="holidaySchedulingNoticeDoneBtn" type="button" variant="primary" size="sm">
+                    Got it
+                </x-button>
+            </x-slot:footer>
+        </x-modal>
     @endif
 
     @if (!$isReservedBooking)
@@ -1571,8 +1513,6 @@
             bookingWorkflow
                 ?.setNextButton({
                     label: 'Confirm Appointment',
-
-                    icon: 'fa-chevron-right',
                 });
         }
 
@@ -1593,10 +1533,6 @@
             bookingWorkflow
                 ?.setNextButton({
                     label: 'Save Changes',
-
-                    icon: 'fa-floppy-disk',
-
-                    iconPosition: 'left',
                 });
         }
 
@@ -2462,14 +2398,13 @@
             </div>
 
             ${editAction ? `
-                                    <button
-                                        type="button"
-                                        class="ui-btn ui-btn-secondary ui-btn-sm"
-                                        data-ui-click="action-0bcc7b50f274" data-ui-click-arg-0="${window.uiAttribute(editAction)}">
-                                        <i class="fa-solid fa-pen" aria-hidden="true"></i>
-                                        <span>Edit</span>
-                                    </button>
-                                ` : ''}
+                                        <button
+                                            type="button"
+                                            class="ui-btn ui-btn-secondary ui-btn-sm"
+                                            data-ui-click="action-0bcc7b50f274" data-ui-click-arg-0="${window.uiAttribute(editAction)}">
+                                            <span>Edit</span>
+                                        </button>
+                                    ` : ''}
 
         </div>
 
@@ -2547,10 +2482,10 @@
                 ${diseaseLabels
                     .map(
                         label => `
-                                                                                                                                                <span class="booking-summary-tag">
-                                                                                                                                                    ${label}
-                                                                                                                                                </span>
-                                                                                                                                            `
+                                                                                                                                                    <span class="booking-summary-tag">
+                                                                                                                                                        ${label}
+                                                                                                                                                    </span>
+                                                                                                                                                `
                     )
                     .join('')}
             </div>
@@ -2573,83 +2508,83 @@
                 document.getElementById('contact_address')?.value || 'N/A';
             const dentalHistoryBody = `
     ${subSection("Basic Info", `
-                                                                                                                                    ${row("Last Dental Visit", get("last_dental_visit"))}
-                                                                                                                                    ${row("Previous Dentist", get("previous_dentist"))}
-                                                                                                                                `)}
+                                                                                                                                        ${row("Last Dental Visit", get("last_dental_visit"))}
+                                                                                                                                        ${row("Previous Dentist", get("previous_dentist"))}
+                                                                                                                                    `)}
 
     ${subSection("Dental Symptoms", `
-                                                                                                                                    ${row("Bleeding Gums", get("bleeding_gums"))}
-                                                                                                                                    ${row("Sensitive (Hot/Cold)", get("sensitive_temp"))}
-                                                                                                                                    ${row("Sensitive (Sweets/Sour)", get("sensitive_taste"))}
-                                                                                                                                    ${row("Tooth Pain", get("tooth_pain"))}
-                                                                                                                                    ${row("Sores/Lumps", get("sores"))}
-                                                                                                                                    ${row("Jaw Injuries", get("injuries"))}
-                                                                                                                                `)}
+                                                                                                                                        ${row("Bleeding Gums", get("bleeding_gums"))}
+                                                                                                                                        ${row("Sensitive (Hot/Cold)", get("sensitive_temp"))}
+                                                                                                                                        ${row("Sensitive (Sweets/Sour)", get("sensitive_taste"))}
+                                                                                                                                        ${row("Tooth Pain", get("tooth_pain"))}
+                                                                                                                                        ${row("Sores/Lumps", get("sores"))}
+                                                                                                                                        ${row("Jaw Injuries", get("injuries"))}
+                                                                                                                                    `)}
 
     ${subSection("Jaw & Bite Symptoms", `
-                                                                                                                                    ${row("Clicking", get("clicking"))}
-                                                                                                                                    ${row("Joint Pain", get("joint_pain"))}
-                                                                                                                                    ${row("Difficulty Moving", get("difficulty_moving"))}
-                                                                                                                                    ${row("Difficulty Chewing", get("difficulty_chewing"))}
-                                                                                                                                    ${row("Frequent Headaches", get("jaw_headaches"))}
-                                                                                                                                    ${row("Grinding/Clenching", get("clench_grind"))}
-                                                                                                                                    ${row("Lips/Cheek Biting", get("biting"))}
-                                                                                                                                    ${row("Teeth Loosening", get("teeth_loosening"))}
-                                                                                                                                    ${row("Food Caught Between Teeth", get("food_teeth"))}
-                                                                                                                                    ${row("Medicine Reaction", get("med_reaction"))}
-                                                                                                                                `)}
+                                                                                                                                        ${row("Clicking", get("clicking"))}
+                                                                                                                                        ${row("Joint Pain", get("joint_pain"))}
+                                                                                                                                        ${row("Difficulty Moving", get("difficulty_moving"))}
+                                                                                                                                        ${row("Difficulty Chewing", get("difficulty_chewing"))}
+                                                                                                                                        ${row("Frequent Headaches", get("jaw_headaches"))}
+                                                                                                                                        ${row("Grinding/Clenching", get("clench_grind"))}
+                                                                                                                                        ${row("Lips/Cheek Biting", get("biting"))}
+                                                                                                                                        ${row("Teeth Loosening", get("teeth_loosening"))}
+                                                                                                                                        ${row("Food Caught Between Teeth", get("food_teeth"))}
+                                                                                                                                        ${row("Medicine Reaction", get("med_reaction"))}
+                                                                                                                                    `)}
 
     ${subSection("Dental Procedures", `
-                                                                                                                                    ${row("Periodontal Treatment", get("periodontal"))}
-                                                                                                                                    ${row("Difficult Extraction", get("difficult_extraction"))}
-                                                                                                                                    ${get("difficult_extraction") === "YES" ? row("Extraction Date", get("extraction_date")) : ""}
+                                                                                                                                        ${row("Periodontal Treatment", get("periodontal"))}
+                                                                                                                                        ${row("Difficult Extraction", get("difficult_extraction"))}
+                                                                                                                                        ${get("difficult_extraction") === "YES" ? row("Extraction Date", get("extraction_date")) : ""}
 
-                                                                                                                                    ${row("Prolonged Bleeding", get("prolonged_bleeding"))}
-                                                                                                                                    ${row("Dentures", get("dentures"))}
-                                                                                                                                    ${get("dentures") === "YES" ? row("Dentures Placement Date", get("dentures_date")) : ""}
+                                                                                                                                        ${row("Prolonged Bleeding", get("prolonged_bleeding"))}
+                                                                                                                                        ${row("Dentures", get("dentures"))}
+                                                                                                                                        ${get("dentures") === "YES" ? row("Dentures Placement Date", get("dentures_date")) : ""}
 
-                                                                                                                                    ${row("Orthodontic Treatment", get("ortho_treatment"))}
-                                                                                                                                    ${get("ortho_treatment") === "YES" ? row("Orthodontic Completion Date", get("ortho_date")) : ""}
-                                                                                                                                `)}
+                                                                                                                                        ${row("Orthodontic Treatment", get("ortho_treatment"))}
+                                                                                                                                        ${get("ortho_treatment") === "YES" ? row("Orthodontic Completion Date", get("ortho_date")) : ""}
+                                                                                                                                    `)}
 
     ${fullWidthSection("Additional Concerns", `
-                                                                                                                                    ${get("additional_concerns") !== "N/A" && String(get("additional_concerns")).trim() !== ""
-                                        ? get("additional_concerns")
-                                        : '<span class="text-[#9e9690] italic">No additional concerns provided.</span>'}
-                                                                                                                                `)}
+                                                                                                                                        ${get("additional_concerns") !== "N/A" && String(get("additional_concerns")).trim() !== ""
+                                            ? get("additional_concerns")
+                                            : '<span class="text-[#9e9690] italic">No additional concerns provided.</span>'}
+                                                                                                                                    `)}
     `;
 
             const medicalHistoryBody = `
     ${subSection("General Health", `
-                                                                                                                                    ${row("Good Health", get("good_health"))}
-                                                                                                                                    ${get("good_health") === "NO" ? row("Health Details", get("good_health_details")) : ""}
+                                                                                                                                        ${row("Good Health", get("good_health"))}
+                                                                                                                                        ${get("good_health") === "NO" ? row("Health Details", get("good_health_details")) : ""}
 
-                                                                                                                                    ${row("Had Medical Exam", get("had_medical_exam"))}
-                                                                                                                                    ${get("had_medical_exam") === "YES" ? row("Medical Exam Date", get("medical_exam_date")) : ""}
+                                                                                                                                        ${row("Had Medical Exam", get("had_medical_exam"))}
+                                                                                                                                        ${get("had_medical_exam") === "YES" ? row("Medical Exam Date", get("medical_exam_date")) : ""}
 
-                                                                                                                                    ${row("Under Treatment", get("under_treatment"))}
-                                                                                                                                    ${get("under_treatment") === "YES" ? row("Treatment Details", get("treatment_details")) : ""}
+                                                                                                                                        ${row("Under Treatment", get("under_treatment"))}
+                                                                                                                                        ${get("under_treatment") === "YES" ? row("Treatment Details", get("treatment_details")) : ""}
 
-                                                                                                                                    ${row("Hospitalized", get("hospitalized"))}
-                                                                                                                                    ${get("hospitalized") === "YES" ? row("Hospital Details", get("hospital_details")) : ""}
-                                                                                                                                `)}
+                                                                                                                                        ${row("Hospitalized", get("hospitalized"))}
+                                                                                                                                        ${get("hospitalized") === "YES" ? row("Hospital Details", get("hospital_details")) : ""}
+                                                                                                                                    `)}
 
     ${subSection("Allergies", `
-                                                                                                                                    ${row("Allergy (Medicine)", get("allergy_medicine"))}
-                                                                                                                                    ${row("Allergy (Food)", get("allergy_food"))}
-                                                                                                                                    ${optionalRow("Allergy (Others)", get("allergy_others"))}
-                                                                                                                                `)}
+                                                                                                                                        ${row("Allergy (Medicine)", get("allergy_medicine"))}
+                                                                                                                                        ${row("Allergy (Food)", get("allergy_food"))}
+                                                                                                                                        ${optionalRow("Allergy (Others)", get("allergy_others"))}
+                                                                                                                                    `)}
 
     ${subSection("Medications", `
-                                                                                                                                    ${row("Medication", get("medication"))}
-                                                                                                                                    ${get("medication") === "YES" ? row("Medication Details", get("medication_details")) : ""}
-                                                                                                                                `)}
+                                                                                                                                        ${row("Medication", get("medication"))}
+                                                                                                                                        ${get("medication") === "YES" ? row("Medication Details", get("medication_details")) : ""}
+                                                                                                                                    `)}
 
     ${isFemalePatient ? subSection("For Women Only", `
-                                                                                                                                    ${row("Pregnant", get("pregnant"))}
-                                                                                                                                    ${row("Nursing", get("nursing"))}
-                                                                                                                                    ${row("Birth Control Pills", get("birth_control"))}
-                                                                                                                                `) : ""}
+                                                                                                                                        ${row("Pregnant", get("pregnant"))}
+                                                                                                                                        ${row("Nursing", get("nursing"))}
+                                                                                                                                        ${row("Birth Control Pills", get("birth_control"))}
+                                                                                                                                    `) : ""}
 
    ${fullWidthSection(
             "Medical Conditions",
@@ -2657,140 +2592,141 @@
         )}
 
     ${subSection("Tobacco Use", `
-                                                                                                                                    ${row("Tobacco Use", get("tobacco_use"))}
-                                                                                                                                    ${get("tobacco_use") === "YES" ? row("Amount Per Day", get("tobacco_per_day")) : ""}
-                                                                                                                                    ${get("tobacco_use") === "YES" ? row("Amount Per Week", get("tobacco_per_week")) : ""}
-                                                                                                                                `)}
+                                                                                                                                        ${row("Tobacco Use", get("tobacco_use"))}
+                                                                                                                                        ${get("tobacco_use") === "YES" ? row("Amount Per Day", get("tobacco_per_day")) : ""}
+                                                                                                                                        ${get("tobacco_use") === "YES" ? row("Amount Per Week", get("tobacco_per_week")) : ""}
+                                                                                                                                    `)}
 
     ${subSection("Do You Suffer From", `
-                                                                                                                                    ${row("Headaches", get("headaches"))}
-                                                                                                                                    ${row("Earaches", get("earaches"))}
-                                                                                                                                    ${row("Neck Aches", get("neck_aches"))}
-                                                                                                                                `)}
+                                                                                                                                        ${row("Headaches", get("headaches"))}
+                                                                                                                                        ${row("Earaches", get("earaches"))}
+                                                                                                                                        ${row("Neck Aches", get("neck_aches"))}
+                                                                                                                                    `)}
     `;
 
             document.getElementById("summaryBox").innerHTML = `
     ${summaryCard("Patient Information", "fa-user", `
-                                                                                                                                    <div class="grid grid-cols-1 gap-y-1">
-                                                                                                                                        ${row("Name", patientName)}
-                                                                                                                                        ${row("Gender", patientGender)}
-                                                                                                                                    </div>
-                                                                                                                                `)}
+                                                                                                                                        <div class="grid grid-cols-1 gap-y-1">
+                                                                                                                                            ${row("Name", patientName)}
+                                                                                                                                            ${row("Gender", patientGender)}
+                                                                                                                                        </div>
+                                                                                                                                    `)}
                                                                     ${summaryCard(
             "Contact Information",
             "fa-address-card",
             `
-                                                                    <div id="contactSummaryView">
-                                                                        <div class="grid grid-cols-1 gap-y-1">
-                                                                            ${row("Email", contactEmail)}
-                                                                            ${row("Phone", contactPhone)}
-                                                                            ${row("Address", contactAddress)}
-                                                                        </div>
-                                                                    </div>
-
-                                                                    <div
-                                                                        id="contactSummaryEditor"
-                                                                        class="hidden space-y-4"
-                                                                    >
-                                                                        <div class="global-form-group" data-global-field>
-                                                                            <label
-                                                                                for="contactEditEmail"
-                                                                                class="global-form-label"
-                                                                            >
-                                                                                Email
-                                                                                <span class="required-mark">*</span>
-                                                                            </label>
-
-                                                                            <input
-                                                                                type="email"
-                                                                                id="contactEditEmail"
-                                                                                name="contact_edit_email"
-                                                                                class="form-input-custom"
-                                                                                required
-                                                                                data-required-message="Please enter your email address."
-                                                                                value="${contactEmail === 'N/A' ? '' : contactEmail}"
-                                                                            >
+                                                                        <div id="contactSummaryView">
+                                                                            <div class="grid grid-cols-1 gap-y-1">
+                                                                                ${row("Email", contactEmail)}
+                                                                                ${row("Phone", contactPhone)}
+                                                                                ${row("Address", contactAddress)}
+                                                                            </div>
                                                                         </div>
 
-                                                                        <div class="global-form-group" data-global-field>
-                                                                            <label
-                                                                                for="contactEditPhone"
-                                                                                class="global-form-label"
-                                                                            >
-                                                                                Phone
-                                                                                <span class="required-mark">*</span>
-                                                                            </label>
+                                                                        <div
+                                                                            id="contactSummaryEditor"
+                                                                            class="hidden space-y-4"
+                                                                        >
+                                                                            <div class="global-form-group" data-global-field>
+                                                                                <label
+                                                                                    for="contactEditEmail"
+                                                                                    class="global-form-label"
+                                                                                >
+                                                                                    Email
+                                                                                    <span class="required-mark">*</span>
+                                                                                </label>
 
-                                                                            <input
-                                                                                type="tel"
-                                                                                id="contactEditPhone"
-                                                                                name="contact_edit_phone"
-                                                                                class="form-input-custom"
-                                                                                required
-                                                                                data-validation-rule="philippineMobile"
-                                                                                data-required-message="Please enter your contact number."
-                                                                                data-pattern-message="Contact number must start with 09 and contain exactly 11 digits."
-                                                                                maxlength="13"
-                                                                                inputmode="numeric"
-                                                                                autocomplete="tel"
-                                                                                placeholder="0000 000 0000"
-                                                                                value="${contactPhone === 'N/A' ? '' : contactPhone}"
-                                                                            >
+                                                                                <input
+                                                                                    type="email"
+                                                                                    id="contactEditEmail"
+                                                                                    name="contact_edit_email"
+                                                                                    class="form-input-custom"
+                                                                                    required
+                                                                                    data-required-message="Please enter your email address."
+                                                                                    value="${contactEmail === 'N/A' ? '' : contactEmail}"
+                                                                                >
+                                                                            </div>
+
+                                                                            <div class="global-form-group" data-global-field>
+                                                                                <label
+                                                                                    for="contactEditPhone"
+                                                                                    class="global-form-label"
+                                                                                >
+                                                                                    Phone
+                                                                                    <span class="required-mark">*</span>
+                                                                                </label>
+
+                                                                                <input
+                                                                                    type="tel"
+                                                                                    id="contactEditPhone"
+                                                                                    name="contact_edit_phone"
+                                                                                    class="form-input-custom"
+                                                                                    required
+                                                                                    data-validation-rule="philippineMobile"
+                                                                                    data-required-message="Please enter your contact number."
+                                                                                    data-pattern-message="Contact number must start with 09 and contain exactly 11 digits."
+                                                                                    maxlength="13"
+                                                                                    inputmode="numeric"
+                                                                                    autocomplete="tel"
+                                                                                    placeholder="0000 000 0000"
+                                                                                    value="${contactPhone === 'N/A' ? '' : contactPhone}"
+                                                                                >
+                                                                            </div>
+
+                                                                            <div class="global-form-group" data-global-field>
+                                                                                <label
+                                                                                    for="contactEditAddress"
+                                                                                    class="global-form-label"
+                                                                                >
+                                                                                    Address
+                                                                                    <span class="required-mark">*</span>
+                                                                                </label>
+
+                                                                                <textarea
+                                                                                    id="contactEditAddress"
+                                                                                    name="contact_edit_address"
+                                                                                    class="form-input-custom global-form-textarea"
+                                                                                    required
+                                                                                    data-required-message="Please enter your address."
+                                                                                    rows="3"
+                                                                                >${contactAddress === 'N/A' ? '' : contactAddress}</textarea>
+                                                                            </div>
+
+                                                                            <div class="flex flex-wrap gap-2">
+                                                                                <button
+                                                                                    type="button"
+                                                                                    class="ui-btn ui-btn-primary ui-btn-sm"
+                                                                                    data-ui-click="action-9247f8a4a5d1"
+                                                                                >
+                                                                                    Save Changes
+                                                                                </button>
+
+                                                                                <button
+                                                                                    type="button"
+                                                                                    class="ui-btn ui-btn-secondary ui-btn-sm"
+                                                                                    data-ui-click="action-ef7c4934d238"
+                                                                                >
+                                                                                    Cancel
+                                                                                </button>
+                                                                            </div>
                                                                         </div>
-
-                                                                        <div class="global-form-group" data-global-field>
-                                                                            <label
-                                                                                for="contactEditAddress"
-                                                                                class="global-form-label"
-                                                                            >
-                                                                                Address
-                                                                                <span class="required-mark">*</span>
-                                                                            </label>
-
-                                                                            <textarea
-                                                                                id="contactEditAddress"
-                                                                                name="contact_edit_address"
-                                                                                class="form-input-custom global-form-textarea"
-                                                                                required
-                                                                                data-required-message="Please enter your address."
-                                                                                rows="3"
-                                                                            >${contactAddress === 'N/A' ? '' : contactAddress}</textarea>
-                                                                        </div>
-
-                                                                        <div class="flex flex-wrap gap-2">
-                                                                            <button
-                                                                                type="button"
-                                                                                data-ui-click="action-9247f8a4a5d1"
-                                                                            >
-                                                                                Save Changes
-                                                                            </button>
-
-                                                                            <button
-                                                                                type="button"
-                                                                                class="ui-btn ui-btn-secondary ui-btn-sm"
-                                                                                data-ui-click="action-ef7c4934d238"
-                                                                            >
-                                                                                Cancel
-                                                                            </button>
-                                                                        </div>
-                                                                    </div>
-                                                                `,
+                                                                    `,
             "editContactInformationFromReview()"
         )}
 
     <div class="grid grid-cols-2 gap-4 sm-grid-1col">
         ${summaryCard("Appointment Details", "fa-calendar-check", `
-                                                                                                                                    <div class="grid grid-cols-1 gap-y-1">
-                                                                                                                                        ${row("Date", get("appointment_date"))}
-                                                                                                                                        ${row("Time", get("appointment_time"))}
-                                                                                                                                    </div>
-                                                                                                                                `)}
-
-        ${summaryCard("Service", "fa-tooth", `
                                                                                                                                         <div class="grid grid-cols-1 gap-y-1">
-                                                                                                                                            ${row("Type", get("service_type"))}
+                                                                                                                                            ${row("Date", get("appointment_date"))}
+                                                                                                                                            ${row("Time", get("appointment_time"))}
                                                                                                                                         </div>
                                                                                                                                     `)}
+
+        ${summaryCard("Service", "fa-tooth", `
+                                                                                                                                            <div class="grid grid-cols-1 gap-y-1">
+                                                                                                                                                ${row("Type", get("service_type"))}
+                                                                                                                                            </div>
+                                                                                                                                        `)}
     </div>
 
         ${summaryCard("Dental History", "fa-teeth",
@@ -2805,12 +2741,12 @@
 
     <div class="grid grid-cols-2 gap-4 sm-grid-1col">
         ${summaryCard("Emergency Contact", "fa-phone", `
-                                                                                                                                        <div class="grid grid-cols-1 gap-y-1">
-                                                                                                                                            ${row("Name", get("emergency_person"))}
-                                                                                                                                            ${row("Number", get("emergency_number"))}
-                                                                                                                                            ${row("Relation", emergencyRelation)}
-                                                                                                                                        </div>
-                                                                                                                                    `)}
+                                                                                                                                            <div class="grid grid-cols-1 gap-y-1">
+                                                                                                                                                ${row("Name", get("emergency_person"))}
+                                                                                                                                                ${row("Number", get("emergency_number"))}
+                                                                                                                                                ${row("Relation", emergencyRelation)}
+                                                                                                                                            </div>
+                                                                                                                                        `)}
 
         ${summaryCard(
             "Signature",

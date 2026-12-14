@@ -179,7 +179,7 @@ class PatientAuthController extends Controller
             "Patient logged in"
         );
 
-        session()->flash('show_terms_modal', true);
+        $request->session()->put('show_terms_modal', true);
 
         $redirect = redirect()->route('patient.dashboard');
 

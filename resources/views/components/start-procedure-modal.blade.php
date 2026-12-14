@@ -7,9 +7,8 @@
     'startUrl' => '',
 ])
 
-<x-modal :id="$id" :title="$title" :title-id="$id . 'Title'" size="md"
-    theme="success" close-label="Close start procedure modal" data-start-procedure-modal
-    data-start-url="{{ $startUrl }}">
+<x-modal :id="$id" :title="$title" :title-id="$id . 'Title'" size="md" icon="fa-solid fa-tooth" theme="success"
+    close-label="Close start procedure modal" data-start-procedure-modal data-start-url="{{ $startUrl }}">
     <div class="global-confirm-alert">
         <div>
             <strong data-start-modal-heading>

@@ -146,58 +146,8 @@
     color: var(--text-1);
 }
 
-.system-logs-page .sl-overflow-item-icon {
-    width: 30px;
-    height: 30px;
-    min-width: 30px;
 
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
 
-    border-radius: 9px;
-
-    background:
-        var(--action-bg,
-            var(--status-default-bg));
-
-    border:
-        1px solid var(--action-border,
-            var(--status-default-border));
-
-    color:
-        var(--action-color,
-            var(--status-default-text));
-
-    transition:
-        background-color .15s ease,
-        border-color .15s ease,
-        color .15s ease,
-        transform .15s ease;
-}
-
-.system-logs-page .sl-overflow-item:hover .sl-overflow-item-icon,
-.system-logs-page .sl-overflow-item:focus-visible .sl-overflow-item-icon {
-    background:
-        var(--action-hover-bg,
-            var(--status-default-solid));
-
-    border-color:
-        var(--action-hover-border,
-            var(--status-default-solid));
-
-    color:
-        var(--action-hover-color,
-            var(--text-on-brand));
-
-    transform:
-        translateY(-1px);
-}
-
-.system-logs-page .sl-overflow-item-icon i {
-    color: currentColor;
-    font-size: 11px;
-}
 
 .system-logs-page .sl-overflow-item-copy {
     min-width: 0;
@@ -1010,39 +960,7 @@
     }
 }
 
-@media (max-width: 360px) {
 
-    .system-logs-page .page-banner {
-        padding: .85rem;
-        border-radius: 14px;
-        margin-bottom: .75rem;
-    }
-
-    .system-logs-page .page-banner-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: .65rem;
-        text-align: left;
-    }
-
-    .system-logs-page .page-title {
-        font-size: 1.22rem;
-        line-height: 1.05;
-        margin: 0;
-        text-align: left;
-    }
-
-    .system-logs-page .sl-username {
-        font-size: .66rem;
-    }
-
-    .system-logs-page .sl-action,
-    .system-logs-page .sl-role {
-        min-height: 22px;
-        padding: 0 .45rem;
-        font-size: .54rem;
-    }
-}
 
 @media (max-width: 640px) {
     #slExportModal .ui-modal-card {

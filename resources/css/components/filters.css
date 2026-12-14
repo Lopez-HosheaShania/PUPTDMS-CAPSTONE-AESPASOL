@@ -1541,3 +1541,16 @@ body:has(#filterModal.closing) .ai-help-popover {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
 }
+
+.global-filter-btn.ui-text-control,
+.global-filter-reset-btn.ui-text-control {
+    width: auto;
+    min-width: max-content;
+    max-width: none;
+    padding: 0 .7rem;
+    flex: 0 0 auto;
+}
+
+.global-filter-btn.ui-text-control span:not(.filter-badge) {
+    display: inline;
+}

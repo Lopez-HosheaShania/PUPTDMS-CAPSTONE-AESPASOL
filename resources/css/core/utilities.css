@@ -417,7 +417,6 @@ progress.progress-bar::-moz-progress-bar {
 
 .ui-btn-primary:hover {
     background: var(--crimson-dark);
-    transform: translateY(-1px);
 }
 
 .ui-btn-shimmer {
@@ -2098,25 +2097,6 @@ progress.progress-bar::-moz-progress-bar {
     border-bottom: 1px solid var(--modal-accent-border);
 }
 
-.modal-themed-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background:
-        radial-gradient(circle at top left,
-            var(--alpha-white-34),
-            transparent 42%),
-        linear-gradient(135deg,
-            var(--modal-accent),
-            var(--modal-accent-dark));
-    color: var(--color-white);
-    box-shadow: 0 12px 28px var(--modal-accent-shadow);
-}
-
-.modal-themed-icon i {
-    color: currentColor;
-}
-
 .global-info-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -3078,14 +3058,6 @@ progress.progress-bar::-moz-progress-bar {
             var(--border));
 }
 
-[data-theme="dark"] .modal-themed-icon,
-.dark .modal-themed-icon {
-    box-shadow:
-        0 12px 28px color-mix(in srgb,
-            var(--modal-accent) 28%,
-            transparent);
-}
-
 [data-theme="dark"] .global-info-pill,
 .dark .global-info-pill {
     background: var(--surface);
@@ -3361,11 +3333,6 @@ progress.progress-bar::-moz-progress-bar {
         justify-content: flex-end;
 
         gap: 5px;
-    }
-
-    .ui-action-group {
-        gap: 5px;
-        flex-wrap: nowrap;
     }
 
     .ui-action-btn {

@@ -251,17 +251,12 @@
 
                     <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
                         <section id="clinicHoursCard" class="card">
-                            <div class="card-header card-header-inline">
-                                <div class="card-header-left">
-                                    <h2 class="card-title">Clinic Hours</h2>
-                                </div>
-
-                                <div class="card-header-right">
-                                    <x-button type="button" variant="primary" size="sm" icon="fa-solid fa-plus"
-                                        data-ui-click="action-3658b7ca536b">
-                                    </x-button>
-                                </div>
-                            </div>
+                            <x-card-header title="Clinic Hours" class="card-header-inline">
+                                <x-slot:actions>
+                                    <x-button type="button" variant="primary" size="sm"
+                                        data-ui-click="action-3658b7ca536b">Add Rule</x-button>
+                                </x-slot:actions>
+                            </x-card-header>
 
                             <div class="table-list-view">
                                 @foreach ($dayNames as $fullName => $abbr)
@@ -290,7 +285,7 @@
 
                                             @php [$bs,$be]=explode('-',$breakSchedule->break_time); @endphp
                                             <span class="table-record-value">
-                                                {{ date('g:i A', strtotime(trim($bs) . ':00')) }} –
+                                                {{ date('g:i A', strtotime(trim($bs) . ':00')) }} â€“
                                                 {{ date('g:i A', strtotime(trim($be) . ':00')) }}
                                             </span>
                                         </div>
@@ -300,17 +295,12 @@
                         </section>
 
                         <section id="blockedDatesCard" class="card">
-                            <div class="card-header card-header-inline">
-                                <div class="card-header-left">
-                                    <h2 class="card-title">Blocked Dates</h2>
-                                </div>
-
-                                <div class="card-header-right">
-                                    <x-button type="button" variant="primary" size="sm" icon="fa-solid fa-plus"
-                                        data-ui-click="action-35e136a0c602">
-                                    </x-button>
-                                </div>
-                            </div>
+                            <x-card-header title="Blocked Dates" class="card-header-inline">
+                                <x-slot:actions>
+                                    <x-button type="button" variant="primary" size="sm"
+                                        data-ui-click="action-35e136a0c602">Block Date</x-button>
+                                </x-slot:actions>
+                            </x-card-header>
 
                             @if ($blockedDates->count())
                                 <div id="blockedDatesListView" class="table-list-view">
@@ -318,7 +308,7 @@
                                         @php
                                             $bd = \Carbon\Carbon::parse($blocked->date);
 
-                                            $blockedDisplayName = $bd->format('D, M j, Y') . ' — ' . $blocked->reason;
+                                            $blockedDisplayName = $bd->format('D, M j, Y') . ' â€” ' . $blocked->reason;
                                         @endphp
 
                                         <div class="table-list-row">
@@ -619,7 +609,7 @@
                                             </span>
 
                                             <span class="global-info-subvalue">
-                                                Reserved periods aren't cancelled automatically — check for conflicts.
+                                                Reserved periods aren't cancelled automatically, check for conflicts.
                                             </span>
                                         </div>
 
@@ -629,8 +619,8 @@
 
                                 <div class="border-t px-4 py-3" data-ui-presentation="presentation-7c1d0a16a55f">
 
-                                    <x-button type="button" variant="secondary"
-                                        class="w-full" data-ui-click="action-62d7209e5e45">
+                                    <x-button type="button" variant="secondary" class="w-full"
+                                        data-ui-click="action-62d7209e5e45">
                                         View Full List
                                     </x-button>
 
@@ -1271,7 +1261,7 @@
                                                         <strong>{{ $period->title }}</strong>
                                                     </div>
 
-                                                    <div class="global-info-group reserved-periods-service-badges">
+                                                    <div class="table-record-value">
                                                         @if ($period->allowed_services === null)
                                                             <span class="service-badge service-badge-default">
                                                                 All dental services
@@ -1676,9 +1666,7 @@
 
                         <div class="info-card modal-form-section m-0">
                             <div class="modal-section-heading">
-                                <div class="modal-section-icon">
-                                    <i class="fa-solid fa-calendar-days"></i>
-                                </div>
+
 
                                 <div>
                                     <h4>
@@ -1731,9 +1719,7 @@
                         <div class="info-card modal-form-section m-0 flex-1" data-global-field>
 
                             <div class="modal-section-heading">
-                                <div class="modal-section-icon">
-                                    <i class="fa-solid fa-note-sticky"></i>
-                                </div>
+
 
                                 <div>
                                     <h4>
@@ -1786,9 +1772,7 @@
                     <div class="flex flex-col h-full">
                         <div class="info-card modal-form-section m-0 flex-1">
                             <div class="modal-section-heading">
-                                <div class="modal-section-icon">
-                                    <i class="fa-solid fa-hospital-user"></i>
-                                </div>
+
 
                                 <div>
                                     <h4>
@@ -1953,7 +1937,7 @@
                                                 data-discard-key="schedule-break-none" data-discard-value="false"
                                                 data-ui-click="action-f9d97e5305b3">
 
-                                                <i class="fa-solid fa-ban text-[10px]"></i>
+
                                                 No Break
                                             </button>
 
@@ -2027,7 +2011,7 @@
                                 data-flatpickr-append-to-body min="{{ date('Y-m-d') }}" data-field-label="Date"
                                 data-required-message="Please select a date." data-validation-rule="clinicFutureOrToday"
                                 placeholder="Select blocked date" required readonly>
-                            <i class="fa-solid fa-calendar-days fp-date-icon"></i>
+
                         </div>
                         <div id="blockDateError" class="global-field-error" data-error-for="blockDate"
                             aria-hidden="true">
@@ -2166,9 +2150,7 @@
         <div class="modal-form-grid-2">
             <div class="info-card modal-form-section">
                 <div class="modal-section-heading">
-                    <div class="modal-section-icon">
-                        <i class="fa-solid fa-calendar-day"></i>
-                    </div>
+
                     <div>
                         <h4>Period Details</h4>
                         <p>Set the purpose, date, and reserved hours.</p>
@@ -2177,7 +2159,7 @@
 
                 <div class="space-y-4">
                     <div data-global-field>
-                        <label for="reservedTitle" class="form-label">Purpose <span class="text-red-500">*</span></label>
+                        <label for="reservedTitle" class="form-label">Purpose <span class="required-mark">*</span></label>
                         <div class="global-voice-row" data-voice-field>
                             <div class="global-voice-control">
                                 <input id="reservedTitle" name="title" type="text" maxlength="120" required
@@ -2200,7 +2182,7 @@
                     <div data-global-field>
                         <label for="reservedDate" class="form-label">
                             Date
-                            <span class="text-red-500">*</span>
+                            <span class="required-mark">*</span>
                         </label>
 
                         <div class="fp-date-input-wrap" data-flatpickr-trigger>
@@ -2227,12 +2209,11 @@
                                     class="required-mark">*</span></label>
 
                             <div class="global-control-wrap reserved-time-control" data-flatpickr-trigger>
-                                <i class="fa-regular fa-clock global-control-icon" aria-hidden="true">
-                                </i>
+
 
                                 <input id="reservedStartTime" name="start_time" type="text" required readonly
                                     data-field-label="Start Time" data-flatpickr-append-to-body
-                                    class="form-input-custom global-form-icon js-flatpickr-time @error('start_time', 'reservedPeriod') is-invalid @enderror"
+                                    class="form-input-custom  js-flatpickr-time @error('start_time', 'reservedPeriod') is-invalid @enderror"
                                     placeholder="Select start time">
                             </div>
 
@@ -2250,8 +2231,7 @@
                                     class="required-mark">*</span></label>
 
                             <div class="global-control-wrap reserved-time-control" data-flatpickr-trigger>
-                                <i class="fa-regular fa-clock global-control-icon" aria-hidden="true">
-                                </i>
+
 
                                 <input id="reservedEndTime" name="end_time" type="text" required readonly
                                     data-field-label="End Time" data-flatpickr-append-to-body
@@ -2270,12 +2250,12 @@
                     </div>
 
                     <div data-global-field>
-                        <span class="form-label">Patient chooses <span class="text-red-500">*</span></span>
+                        <span class="form-label">Patient chooses <span class="required-mark">*</span></span>
                         <div id="reservedBookingModeGroup" class="reserved-booking-mode-grid">
                             <label class="reserved-booking-mode-card">
                                 <input type="radio" name="booking_mode" value="timeslot" required
                                     data-ui-change="action-75f748f7e0aa">
-                                <span class="reserved-booking-mode-icon"><i class="fa-regular fa-clock"></i></span>
+
                                 <span>
                                     <strong>Date & timeslot</strong>
                                     <small>Patient selects an available time.</small>
@@ -2284,7 +2264,7 @@
                             <label class="reserved-booking-mode-card">
                                 <input type="radio" name="booking_mode" value="date_only" required
                                     data-ui-change="action-75f748f7e0aa">
-                                <span class="reserved-booking-mode-icon"><i class="fa-solid fa-list-ol"></i></span>
+
                                 <span>
                                     <strong>Date only</strong>
                                     <small>Queue-based within the period.</small>
@@ -2302,7 +2282,7 @@
 
                     <div data-global-field>
                         <label for="reservedActivationState" class="form-label">Period State <span
-                                class="text-red-500">*</span></label>
+                                class="required-mark">*</span></label>
                         <x-select id="reservedActivationState" name="is_active" required
                             class="{{ $reservedErrors->has('is_active') ? 'is-invalid' : '' }}"
                             data-placeholder="Select period state" data-field-label="Period State"
@@ -2332,9 +2312,7 @@
 
             <div class="info-card modal-form-section">
                 <div class="modal-section-heading">
-                    <div class="modal-section-icon">
-                        <i class="fa-solid fa-users"></i>
-                    </div>
+
                     <div>
                         <h4>Target & Capacity</h4>
                         <p>Choose who may book and limit the available places.
@@ -2345,7 +2323,7 @@
                 <div class="space-y-4">
                     <div data-global-field>
                         <label for="reservedPatientType" class="form-label">Patient Type <span
-                                class="text-red-500">*</span></label>
+                                class="required-mark">*</span></label>
                         <x-select id="reservedPatientType" name="target_patient_type" required
                             data-field-label="Patient Type" data-placeholder="Select patient type"
                             data-ui-change="action-6aebdfee76f3">
@@ -2398,9 +2376,8 @@
                                 <label for="reservedYearLevel" class="form-label">Year Level <span
                                         class="required-mark">*</span></label>
 
-                                <x-select id="reservedYearLevel" name="year_level"
-                                    data-placeholder="Select year level" data-field-label="Year Level"
-                                    data-ui-change="action-a626fa8e15ce">
+                                <x-select id="reservedYearLevel" name="year_level" data-placeholder="Select year level"
+                                    data-field-label="Year Level" data-ui-change="action-a626fa8e15ce">
                                     <option value="">
                                         Select year
                                     </option>
@@ -2458,9 +2435,7 @@
 
         <div class="info-card modal-form-section mt-5" data-global-field>
             <div class="modal-section-heading">
-                <div class="modal-section-icon">
-                    <i class="fa-solid fa-tooth"></i>
-                </div>
+
                 <div>
                     <h4>
                         Allowed Dental Services
@@ -2502,9 +2477,7 @@
 
         <div class="info-card modal-form-section mt-5" data-global-field>
             <div class="modal-section-heading">
-                <div class="modal-section-icon">
-                    <i class="fa-solid fa-note-sticky"></i>
-                </div>
+
 
                 <div>
                     <h4>
@@ -2551,9 +2524,7 @@
 
         <div id="reservedTimeslotBuilder" class="info-card modal-form-section mt-5">
             <div class="modal-section-heading reserved-timeslot-heading">
-                <div class="modal-section-icon">
-                    <i class="fa-solid fa-clock"></i>
-                </div>
+
                 <div>
                     <h4>Selectable Timeslots</h4>
                     <p>Create up to
@@ -2583,14 +2554,13 @@
                     </label>
 
                     <div class="global-control-wrap reserved-time-control" data-flatpickr-trigger>
-                        <i class="fa-regular fa-clock global-control-icon" aria-hidden="true"></i>
+
 
                         <input id="reservedNewSlotTime" type="text" readonly
-                            class="form-input-custom global-form-icon js-flatpickr-time" value="09:00"
-                            placeholder="Select timeslot">
+                            class="form-input-custom  js-flatpickr-time" value="09:00" placeholder="Select timeslot">
                     </div>
                 </div>
-                <x-button id="reservedAddTimeslotButton" type="button" variant="primary" icon="fa-solid fa-plus"
+                <x-button id="reservedAddTimeslotButton" type="button" variant="primary"
                     data-ui-click="action-9f3a82837bcb">
                     Add Timeslot
                 </x-button>
@@ -2601,7 +2571,6 @@
 
             <div id="reservedTimeslotList" class="reserved-timeslot-list"></div>
             <p id="reservedTimeslotEmpty" class="reserved-timeslot-empty">
-                <i class="fa-regular fa-clock"></i>
                 No timeslots yet. Add the first selectable time above.
             </p>
             @if ($reservedErrors->has('timeslots') || $reservedErrors->has('timeslots.*.time'))
@@ -2616,8 +2585,7 @@
                 Cancel
             </x-button>
 
-            <x-button id="reservedPeriodSubmitButton" type="submit" variant="primary"
-                icon="fa-solid fa-floppy-disk">
+            <x-button id="reservedPeriodSubmitButton" type="submit" variant="primary">
                 <span id="reservedPeriodSubmitText">
                     Save Reserved Period
                 </span>
@@ -3808,7 +3776,6 @@
             const submitBtn = document.getElementById('ruleSubmitBtn');
             const submitText = document.getElementById('ruleSubmitText');
             const subtitle = document.getElementById('ruleModalSubtitle');
-            const icon = document.getElementById('ruleModalIcon');
 
             const backdrop = document.getElementById('ruleModalBackdrop');
             const form = document.getElementById('ruleForm');
@@ -3871,10 +3838,6 @@
             if (subtitle) {
                 subtitle.textContent =
                     'Choose clinic days, set operating hours, and control booking capacity.';
-            }
-
-            if (icon) {
-                icon.className = 'fa-solid fa-calendar-plus';
             }
 
             if (submitBtn) {
@@ -4873,24 +4836,22 @@
 
             list.innerHTML = reservedTimeslots.map((slot, index) => `
             <div class="reserved-timeslot-item">
-                <span class="reserved-timeslot-item-icon"><i class="fa-regular fa-clock"></i></span>
+                
                 <div data-global-field>
                     <label class="form-label" for="reservedSlotTime${index}">Time</label>
                     <div class="global-control-wrap reserved-time-control" data-flatpickr-trigger>
-                        <i class="fa-regular fa-clock global-control-icon" aria-hidden="true"></i>
+                        
                         <input id="reservedSlotTime${index}" name="timeslots[${index}][time]" type="text"
-                            required readonly class="form-input-custom global-form-icon js-flatpickr-time"
+                            required readonly class="form-input-custom js-flatpickr-time"
                             value="${slot.time}" placeholder="Select time"
                             data-ui-change="action-5d12ccc88311" data-ui-change-arg-0="${window.uiAttribute(index)}">
                     </div>
                 </div>
                 <span class="reserved-timeslot-one-patient">
-                    <i class="fa-solid fa-user"></i> 1 patient · ${getReservedSlotDuration()} min
+                    1 patient · ${getReservedSlotDuration()} min
                 </span>
                 <button type="button" class="reserved-remove-timeslot" data-ui-click="action-fcae67819c6f" data-ui-click-arg-0="${window.uiAttribute(index)}"
-                    aria-label="Remove timeslot" title="Remove timeslot">
-                    <i class="fa-solid fa-trash-can"></i>
-                </button>
+                    aria-label="Remove timeslot" title="Remove timeslot">Remove</button>
             </div>
         `).join('');
 
@@ -5076,7 +5037,6 @@
             const idField = document.getElementById('reservedPeriodId');
             const modalTitle = document.getElementById('reservedPeriodModalTitle');
             const modalSubtitle = document.getElementById('reservedPeriodModalSubtitle');
-            const modalIcon = document.getElementById('reservedPeriodModalIcon');
             const submitButton = document.getElementById('reservedPeriodSubmitButton');
             const submitText = document.getElementById('reservedPeriodSubmitText');
             const activationState = document.getElementById('reservedActivationState');
@@ -5096,7 +5056,6 @@
 
             modalTitle.textContent = 'Create Reserved Booking Period';
             modalSubtitle.textContent = 'Reserve part of a clinic day for a selected patient group.';
-            modalIcon.className = 'fa-solid fa-calendar-check';
             submitButton.className = 'ui-btn ui-btn-primary';
             submitText.textContent = 'Save Reserved Period';
 
@@ -5128,7 +5087,6 @@
 
                 modalTitle.textContent = 'Edit Reserved Booking Period';
                 modalSubtitle.textContent = 'Update the window, target group, booking mode, or capacity.';
-                modalIcon.className = 'fa-solid fa-pen-to-square';
                 submitButton.className = 'ui-btn ui-btn-primary';
                 submitText.textContent = 'Update Reserved Period';
             }
@@ -5460,7 +5418,7 @@
                     className: 'empty-state-compact clinic-schedule-empty-state',
                     actionHtml: `
                     <button type="button" data-ui-click="action-3658b7ca536b" class="empty-state-btn">
-                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                        
                         <span>Add schedule rule</span>
                     </button>
                 `,
@@ -5477,7 +5435,7 @@
                     @if ($canCreateReservedPeriods)
                         actionHtml: `
                     <button type="button" data-ui-click="action-210cc7fbd9be" class="empty-state-btn">
-                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                        
                         <span>Create reserved period</span>
                     </button>
                 `,

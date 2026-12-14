@@ -12,7 +12,7 @@
 
 @section('content')
 
-    <main id="mainContent" class="session-page page-enter app-page-shell">
+    <main id="mainContent" class="page-enter app-page-shell">
         <div class="session-shell">
 
             @if ($role === 'admin')
@@ -40,318 +40,383 @@
                         Account Sessions
                     </h1>
 
-                    <p class="patient-hero-subtitle">
-                        Review active devices and recent
-                        sign-in activity for your account.
-                    </p>
-
-                    <div class="patient-hero-stats">
-
-                        <span class="patient-hero-stat">
-                            <i class="fa-solid fa-shield-halved"></i>
-                            Account Security
-                        </span>
-
-                        <span class="patient-hero-stat">
-                            <i class="fa-solid fa-circle-check"></i>
-                            Security Activity Visible
-                        </span>
-
-                    </div>
-
                 </section>
             @endif
 
-            <div class="session-stats">
-                <div class="session-stat">
-                    <span class="session-stat-label global-info-label">Current Device</span>
-                    <span class="session-stat-value global-info-value">{{ $currentSessionCount }}</span>
-                    <span class="session-stat-note">The browser you are using right now</span>
-                </div>
+            <div class="grid gap-5">
 
-                <div class="session-stat">
-                    <span class="session-stat-label global-info-label">Other Active Sessions</span>
-                    <span class="session-stat-value global-info-value">{{ $otherSessionsCount }}</span>
-                    <span class="session-stat-note">Other browsers still signed in</span>
-                </div>
+                <section class="card">
 
-                <div class="session-stat">
-                    <span class="session-stat-label global-info-label">Role Session Limit</span>
-                    <span class="session-stat-value global-info-value">{{ $sessionLimit }}</span>
-                    <span class="session-stat-note">Maximum active sessions for your role</span>
-                </div>
+                    <div class="card-header gap-3">
 
-                <div class="session-stat">
-                    <span class="session-stat-label global-info-label">Recent History</span>
-                    <span class="session-stat-value global-info-value">{{ $history->count() }}</span>
-                    <span class="session-stat-note">Recent sign-in and logout activity</span>
-                </div>
-            </div>
-
-            <div class="session-grid">
-                <section class="session-panel">
-                    <div class="session-panel-head">
-                        <div>
-                            <h2>Signed-in Devices</h2>
-                            <p>These are your currently active sessions. Review your sessions and end any sessions you no
-                                longer recognize or need.</p>
+                        <div class="card-header-left">
+                            <h2 class="card-title">
+                                Signed-in Devices
+                            </h2>
                         </div>
 
-                        <div class="session-panel-actions">
-                            <div class="session-action-stack">
+                        @if ($otherSessionsCount > 0 || $sessions->count() >= 2)
+                            <div class="card-header-right">
+
                                 @if ($otherSessionsCount > 0)
                                     <form id="logoutOtherDevicesForm" method="POST"
                                         action="{{ route('security.sessions.destroy-others') }}">
+
                                         @csrf
                                         @method('DELETE')
 
-                                        <x-button type="button" variant="secondary" icon="fa-solid fa-right-from-bracket"
-                                            data-session-confirm data-form-id="logoutOtherDevicesForm"
-                                            data-title="Log Out Other Devices?" data-subtitle="Confirm other device logout"
+                                        <x-button type="button" variant="secondary" size="sm" data-session-confirm
+                                            data-form-id="logoutOtherDevicesForm" data-title="Log Out Other Devices"
+                                            data-subtitle="Confirm other device logout"
                                             data-message="Are you sure you want to log out all other devices?"
                                             data-helper="Your current browser session will remain active."
                                             data-confirm-label="Log Out Other Devices">
+
                                             Log Out Other Devices
+
                                         </x-button>
+
                                     </form>
                                 @endif
 
-                                @if ($sessions->isNotEmpty())
+                                @if ($sessions->count() >= 2)
                                     <form id="logoutAllDevicesForm" method="POST"
                                         action="{{ route('security.sessions.destroy-all') }}">
+
                                         @csrf
                                         @method('DELETE')
 
-                                        <x-button type="button" variant="danger"
-                                            icon="fa-solid fa-arrow-right-from-bracket" data-session-confirm
-                                            data-form-id="logoutAllDevicesForm" data-title="Log Out All Devices?"
+                                        <x-button type="button" variant="danger" size="sm" data-session-confirm
+                                            data-form-id="logoutAllDevicesForm" data-title="Log Out All Devices"
                                             data-subtitle="Confirm account-wide session logout"
                                             data-message="Are you sure you want to log out all signed-in devices?"
-                                            data-helper="This will end all active sessions for your account, including the device you are currently using."
+                                            data-helper="This will end all active sessions, including your current session."
                                             data-confirm-label="Log Out All Devices">
+
                                             Log Out All Devices
+
                                         </x-button>
+
                                     </form>
                                 @endif
+
                             </div>
-                        </div>
+                        @endif
+
                     </div>
 
-                    @if ($sessions->isEmpty())
-                        <div class="session-empty">
-                            <strong>No Active Sessions Found</strong>
-                            Your account does not have any currently active sessions to display.
-                        </div>
-                    @else
-                        <div class="session-list">
-                            @foreach ($sessions as $session)
-                                <article class="session-card {{ $session['is_current'] ? 'session-card-current' : '' }}">
-                                    <div class="session-card-top">
-                                        <div>
-                                            <div class="session-device-title">
-                                                <h3>{{ $session['device_label'] }}</h3>
+                    <div class="table-list-view">
 
-                                                @if ($session['is_current'])
-                                                    <span class="session-badge status-pill session-badge-current">This
-                                                        Device</span>
-                                                @else
-                                                    <span class="session-badge status-pill">Other Active Session</span>
-                                                @endif
-                                            </div>
+                        @if ($sessions->isNotEmpty())
+                            <div class="hidden lg:block">
+                                <div
+                                    class="table-list-header grid
+                                    grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_auto]
+                                    items-center gap-4">
 
-                                            <div class="session-agent">
-                                                {{ $session['browser_label'] }}
-                                                <span aria-hidden="true">·</span>
-                                                {{ $session['os_label'] }}
-                                            </div>
+                                    <span>Device &amp; IP Address</span>
+                                    <span>OS &amp; Browser</span>
+                                    <span>Last Accessed</span>
+                                    <span class="w-24 text-right">Manage</span>
+
+                                </div>
+                            </div>
+                        @endif
+
+                        @forelse ($sessions as $session)
+                            @php
+                                $deviceLabel = \Illuminate\Support\Str::before($session['device_label'], ' - ');
+
+                                $deviceText = strtolower($deviceLabel . ' ' . $session['os_label']);
+
+                                $deviceIcon = match (true) {
+                                    str_contains($deviceText, 'tablet'),
+                                    str_contains($deviceText, 'ipad')
+                                        => 'fa-tablet-screen-button',
+
+                                    str_contains($deviceText, 'mobile'),
+                                    str_contains($deviceText, 'phone'),
+                                    str_contains($deviceText, 'android'),
+                                    str_contains($deviceText, 'ios')
+                                        => 'fa-mobile-screen-button',
+
+                                    str_contains($deviceText, 'laptop'),
+                                    str_contains($deviceText, 'macbook')
+                                        => 'fa-laptop',
+
+                                    default => 'fa-desktop',
+                                };
+                            @endphp
+
+                            <article class="table-list-row px-5 py-4">
+
+                                <div
+                                    class="grid grid-cols-2
+                lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_auto]
+                items-center gap-4">
+
+                                    <div
+                                        class="flex items-center gap-3 min-w-0
+                    col-span-2 lg:col-span-1">
+
+                                        <i class="fa-solid {{ $deviceIcon }}
+    text-lg text-[var(--text-3)] w-6 text-center shrink-0"
+                                            aria-hidden="true"></i>
+
+                                        <div class="min-w-0">
+
+                                            <h3 class="table-record-title">
+                                                {{ $deviceLabel }}
+                                            </h3>
+
+                                            <p class="ui-muted-text mt-1 break-all">
+                                                {{ $session['ip_address'] }}
+                                            </p>
+
                                         </div>
 
-                                        <div class="session-card-actions">
-                                            @unless ($session['is_current'])
-                                                <form id="logoutDeviceForm{{ $loop->index }}" method="POST"
-                                                    action="{{ route('security.sessions.destroy', $session['reference']) }}">
-                                                    @csrf
-                                                    @method('DELETE')
-
-                                                    <x-button type="button" variant="danger"
-                                                        icon="fa-solid fa-right-from-bracket" data-session-confirm
-                                                        data-form-id="logoutDeviceForm{{ $loop->index }}"
-                                                        data-title="Log Out This Device?" data-subtitle="Confirm device logout"
-                                                        data-message="Are you sure you want to log out this device?"
-                                                        data-helper="The selected browser session will be ended. Your current session will remain signed in."
-                                                        data-confirm-label="Log Out This Device">
-                                                        Log Out This Device
-                                                    </x-button>
-                                                </form>
-                                            @else
-                                                <form id="logoutCurrentSessionForm" method="POST"
-                                                    action="{{ route('security.sessions.destroy-current') }}">
-                                                    @csrf
-                                                    @method('DELETE')
-
-                                                    <x-button type="button" variant="secondary" data-session-confirm
-                                                        data-form-id="logoutCurrentSessionForm"
-                                                        data-title="Log Out This Session?"
-                                                        data-subtitle="Confirm current session logout"
-                                                        data-message="Are you sure you want to log out this session?"
-                                                        data-helper="You will be signed out from this browser and will need to sign in again to continue."
-                                                        data-confirm-label="Log Out This Session">
-                                                        Log Out This Session
-                                                    </x-button>
-                                                </form>
-                                            @endunless
-                                        </div>
                                     </div>
 
-                                    <div class="session-meta">
-                                        <div class="session-meta-item">
-                                            <span class="session-meta-label global-info-label">Browser</span>
-                                            <span
-                                                class="session-meta-value global-info-value">{{ $session['browser_label'] }}</span>
-                                        </div>
-
-                                        <div class="session-meta-item">
-                                            <span class="session-meta-label global-info-label">IP Address</span>
-                                            <span
-                                                class="session-meta-value global-info-value">{{ $session['ip_address'] }}</span>
-                                        </div>
-
-                                        <div class="session-meta-item">
-                                            <span class="session-meta-label global-info-label">Last Activity</span>
-                                            <span
-                                                class="session-meta-value global-info-value">{{ $session['last_activity_label'] }}</span>
-                                        </div>
-                                    </div>
-                                </article>
-                            @endforeach
-                        </div>
-                    @endif
-                </section>
-
-                <section class="session-panel">
-                    <div class="session-panel-head">
-                        <div>
-                            <h2>Sign-in and Session Activity</h2>
-                            <p>This section shows your recent sign-in and session-related activity, including browsers used
-                                in the past.</p>
-                        </div>
-                    </div>
-
-                    @if ($history->isEmpty())
-                        <div class="session-empty">
-                            <strong>No Recent History Yet</strong>
-                            Once your account records sign-ins or session events, your recent browser history will appear
-                            here.
-                        </div>
-                    @else
-                        <div class="session-history-wrap">
-                            @foreach ($history as $entry)
-                                <article class="session-history-item">
-
-                                    <span
-                                        class="session-history-marker session-history-marker-{{ $entry['action_tone'] }}">
-                                    </span>
-
-                                    <div class="session-history-content">
-
-                                        <div class="session-history-top">
-                                            <div class="session-history-title">
-                                                <span
-                                                    class="session-history-badge status-pill session-history-badge-{{ $entry['action_tone'] }}">
-                                                    {{ $entry['action_label'] }}
-                                                </span>
-
-                                                <strong>
-                                                    {{ $entry['device_label'] }}
-                                                </strong>
-                                            </div>
-
-                                            <span class="session-history-time">
-                                                {{ $entry['occurred_at_label'] }}
+                                    <div class="min-w-0">
+                                        <div class="lg:hidden">
+                                            <span class="global-info-label">
+                                                OS &amp; Browser
                                             </span>
                                         </div>
 
-                                        <p class="session-history-desc">
-                                            {{ $entry['description'] }}
+                                        <p class="global-info-value break-words">
+                                            {{ $session['os_label'] }}
                                         </p>
 
-                                        <div class="session-history-details">
-                                            <span>
-                                                <i class="fa-solid fa-globe"></i>
-                                                {{ $entry['browser_label'] }}
-                                            </span>
+                                        <p class="ui-muted-text mt-1 break-words">
+                                            {{ $session['browser_label'] }}
+                                        </p>
 
-                                            <span>
-                                                <i class="fa-solid fa-network-wired"></i>
-                                                {{ $entry['ip_address'] }}
+                                    </div>
+
+                                    <div class="min-w-0">
+
+                                        <div class="lg:hidden">
+                                            <span class="global-info-label">
+                                                Last Accessed
                                             </span>
                                         </div>
+
+                                        <p class="global-info-value break-words">
+                                            {{ $session['last_activity_label'] }}
+                                        </p>
+
                                     </div>
-                                </article>
-                            @endforeach
+
+
+                                    <div class="col-span-2 lg:col-span-1
+    flex items-center justify-end lg:w-24">
+
+                                        @if ($session['is_current'])
+                                            <span class="text-sm font-semibold text-[var(--status-active-text)]">
+                                                Current
+                                            </span>
+                                        @else
+                                            <form id="logoutDeviceForm{{ $loop->index }}" method="POST"
+                                                class="w-full lg:w-auto"
+                                                action="{{ route('security.sessions.destroy', $session['reference']) }}">
+
+                                                @csrf
+                                                @method('DELETE')
+
+                                                <x-button type="button" variant="danger" size="sm"
+                                                    class="w-full lg:w-auto" data-session-confirm
+                                                    data-form-id="logoutDeviceForm{{ $loop->index }}"
+                                                    data-title="Log Out This Device" data-subtitle="Confirm device logout"
+                                                    data-message="Are you sure you want to log out this device?"
+                                                    data-helper="The selected browser session will be ended. Your current session will remain signed in."
+                                                    data-confirm-label="Log Out This Device">
+
+                                                    Log Out
+
+                                                </x-button>
+
+                                            </form>
+                                        @endif
+
+                                    </div>
+
+
+                                </div>
+
+                            </article>
+
+                        @empty
+
+                            <div class="card-body text-center">
+
+                                <p class="card-title">
+                                    No Active Sessions Found
+                                </p>
+
+                                <p class="ui-muted-text mt-2">
+                                    Your account has no active sessions to display.
+                                </p>
+
+                            </div>
+                        @endforelse
+
+                    </div>
+
+                </section>
+
+                <section class="card">
+
+                    <div class="card-header">
+
+                        <div class="card-header-left">
+                            <h2 class="card-title">
+                                Recent Activity
+                            </h2>
+                        </div>
+
+                    </div>
+
+                    <div id="sessionHistoryList" class="table-list-view">
+
+
+                        @forelse ($history as $entry)
+                            @php
+                                $deviceLabel = trim(\Illuminate\Support\Str::before($entry['device_label'], ' - '));
+
+                                $deviceText = strtolower($deviceLabel);
+
+                                [$deviceName, $deviceIcon] = match (true) {
+                                    str_contains($deviceText, 'ipad') => ['iPad', 'fa-tablet-screen-button'],
+
+                                    str_contains($deviceText, 'tablet') => [$deviceLabel, 'fa-tablet-screen-button'],
+
+                                    str_contains($deviceText, 'iphone') => ['iPhone', 'fa-mobile-screen-button'],
+
+                                    str_contains($deviceText, 'android') => [$deviceLabel, 'fa-mobile-screen-button'],
+
+                                    str_contains($deviceText, 'phone'), str_contains($deviceText, 'mobile') => [
+                                        $deviceLabel,
+                                        'fa-mobile-screen-button',
+                                    ],
+
+                                    str_contains($deviceText, 'laptop'), str_contains($deviceText, 'macbook') => [
+                                        $deviceLabel,
+                                        'fa-laptop',
+                                    ],
+
+                                    $deviceText === 'windows' => ['Windows PC', 'fa-desktop'],
+
+                                    default => [$deviceLabel, 'fa-desktop'],
+                                };
+                            @endphp
+
+                            <article class="table-list-row px-5 py-3" data-history-entry
+                                @if ($loop->index >= 5) hidden @endif>
+
+                                <div class="flex flex-wrap items-center
+            justify-between gap-x-4 gap-y-2">
+
+                                    <div class="flex items-center gap-3
+                min-w-0 flex-1">
+
+                                        <i class="fa-solid {{ $deviceIcon }}
+    text-lg text-[var(--text-3)] w-6 text-center shrink-0"
+                                            aria-hidden="true"></i>
+
+                                        <div class="min-w-0">
+
+                                            <p class="global-info-value break-words">
+                                                {{ $entry['action_label'] }}
+                                                on {{ $entry['browser_label'] }}
+                                            </p>
+
+                                            <p class="ui-muted-text mt-1 break-words">
+                                                {{ $deviceName }}
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                    <span class="ui-muted-text text-right">
+                                        {{ $entry['occurred_at_label'] }}
+                                    </span>
+
+                                </div>
+
+                            </article>
+
+                        @empty
+
+                            <div class="card-body text-center">
+
+                                <p class="card-title">
+                                    No Recent Activity
+                                </p>
+
+                                <p class="ui-muted-text mt-2">
+                                    Your recent sign-ins and session activity
+                                    will appear here.
+                                </p>
+
+                            </div>
+                        @endforelse
+
+                    </div>
+
+                    @if ($history->count() > 5)
+                        <div id="sessionHistoryFooter" class="table-list-row px-5 py-3 text-center">
+
+                            <x-button id="showMoreSessionHistory" type="button" variant="secondary" size="sm"
+                                aria-controls="sessionHistoryList">
+
+                                Show More
+
+                            </x-button>
+
                         </div>
                     @endif
+
                 </section>
+
             </div>
+
         </div>
     </main>
 
-    <div id="sessionLogoutConfirmModal" class="ui-modal logout-confirm-modal" aria-hidden="true">
-        <div class="ui-modal-card modal-box-inner logout-confirm-card" role="dialog" aria-modal="true"
-            aria-labelledby="sessionLogoutConfirmTitle">
-            <div class="modal-hd">
-                <div class="modal-heading">
-                    <div class="modal-icon logout-confirm-icon">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                    </div>
+    <x-modal id="sessionLogoutConfirmModal" title="Confirm Logout" subtitle="Confirm session logout"
+        subtitle-id="sessionLogoutConfirmSubtitle" description-id="sessionLogoutConfirmMessage"
+        icon="fa-solid fa-right-from-bracket" size="sm" theme="danger" :show-close="false">
 
-                    <div class="modal-copy">
-                        <h2 id="sessionLogoutConfirmTitle" class="modal-title">
-                            Confirm Logout
-                        </h2>
+        <div class="global-confirm-alert">
 
-                        <p id="sessionLogoutConfirmSubtitle" class="modal-subtitle">
-                            Confirm session logout
-                        </p>
-                    </div>
-                </div>
+            <div>
+                <p id="sessionLogoutConfirmMessage">
+                    Are you sure you want to continue?
+                </p>
 
-                <button type="button" class="modal-x" id="closeSessionLogoutModal"
-                    aria-label="Close confirmation modal">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+                <span id="sessionLogoutConfirmHelper">
+                    Your active session will be ended.
+                </span>
             </div>
 
-            <div class="modal-bd">
-                <div class="logout-confirm-message">
-                    <div class="logout-confirm-message-icon">
-                        <i class="fa-solid fa-triangle-exclamation"></i>
-                    </div>
-
-                    <div>
-                        <p id="sessionLogoutConfirmMessage">
-                            Are you sure you want to continue?
-                        </p>
-
-                        <span id="sessionLogoutConfirmHelper">
-                            Your active session will be ended.
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="modal-ft logout-confirm-actions">
-                <x-button id="cancelSessionLogout" type="button" variant="secondary">
-                    Cancel
-                </x-button>
-
-                <x-button id="confirmSessionLogout" type="button" variant="danger"
-                    icon="fa-solid fa-right-from-bracket">
-                    <span>Log Out</span>
-                </x-button>
-            </div>
         </div>
-    </div>
+
+        <x-slot:footer>
+
+            <x-button id="cancelSessionLogout" type="button" variant="secondary"
+                data-modal-close="sessionLogoutConfirmModal" data-modal-initial-focus>
+                Cancel
+            </x-button>
+
+            <x-button id="confirmSessionLogout" type="button" variant="primary">
+                <span>Log Out</span>
+            </x-button>
+
+        </x-slot:footer>
+
+    </x-modal>
 
     <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
         document.addEventListener('DOMContentLoaded', () => {
@@ -375,7 +440,35 @@
                 }
             @endif
 
-            const modal = document.getElementById('sessionLogoutConfirmModal');
+
+            const historyList = document.getElementById('sessionHistoryList');
+            const historyFooter = document.getElementById('sessionHistoryFooter');
+            const showMoreButton = document.getElementById('showMoreSessionHistory');
+
+            showMoreButton?.addEventListener('click', () => {
+
+                const hiddenEntries = historyList.querySelectorAll(
+                    '[data-history-entry][hidden]'
+                );
+
+                Array.from(hiddenEntries)
+                    .slice(0, 5)
+                    .forEach(entry => {
+                        entry.hidden = false;
+                    });
+
+                const remainingEntries = historyList.querySelectorAll(
+                    '[data-history-entry][hidden]'
+                );
+
+                if (!remainingEntries.length) {
+                    historyFooter.hidden = true;
+                }
+
+            });
+
+            const modalId = 'sessionLogoutConfirmModal';
+            const modal = document.getElementById(modalId);
 
             if (!modal) return;
 
@@ -385,118 +478,61 @@
             const helper = document.getElementById('sessionLogoutConfirmHelper');
 
             const confirmButton = document.getElementById('confirmSessionLogout');
-            const confirmButtonLabel = confirmButton?.querySelector('span');
-            const cancelButton = document.getElementById('cancelSessionLogout');
-            const closeButton = document.getElementById('closeSessionLogoutModal');
+            const confirmLabel = confirmButton?.querySelector('span');
 
             let pendingForm = null;
 
-            function openSessionLogoutModal(trigger) {
-                const formId = trigger.dataset.formId;
-                pendingForm = document.getElementById(formId);
+            document.querySelectorAll('[data-session-confirm]').forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const form = document.getElementById(trigger.dataset.formId);
 
-                if (!pendingForm) return;
+                    if (!form) return;
 
-                title.textContent = trigger.dataset.title || 'Confirm Logout';
-                subtitle.textContent = trigger.dataset.subtitle || 'Confirm session logout';
-                message.textContent = trigger.dataset.message || 'Are you sure you want to continue?';
-                helper.textContent = trigger.dataset.helper || 'Your active session will be ended.';
+                    pendingForm = form;
 
-                if (confirmButtonLabel) {
-                    confirmButtonLabel.textContent = trigger.dataset.confirmLabel || 'Log Out';
-                }
+                    title.textContent =
+                        trigger.dataset.title || 'Confirm Logout';
 
-                confirmButton.disabled = false;
-                modal.classList.remove('closing');
-                modal.classList.add('open');
+                    subtitle.textContent =
+                        trigger.dataset.subtitle || 'Confirm session logout';
 
-                modal.setAttribute('aria-hidden', 'false');
-                document.documentElement
-                    .classList
-                    .add('modal-lock');
+                    message.textContent =
+                        trigger.dataset.message || 'Are you sure you want to continue?';
 
-                document.body
-                    .classList
-                    .add('modal-lock');
+                    helper.textContent =
+                        trigger.dataset.helper || 'Your active session will be ended.';
 
-                closeButton?.focus();
-            }
+                    if (confirmLabel) {
+                        confirmLabel.textContent =
+                            trigger.dataset.confirmLabel || 'Log Out';
+                    }
 
-            function closeSessionLogoutModal() {
-                if (!modal.classList.contains('open')) {
-                    return;
-                }
+                    if (confirmButton) {
+                        confirmButton.disabled = false;
+                    }
 
-                modal.classList.add('closing');
-
-                window.setTimeout(() => {
-                    modal.classList.remove(
-                        'open',
-                        'closing'
-                    );
-
-                    modal.setAttribute('aria-hidden', 'true');
-
-                    document.documentElement
-                        .classList
-                        .remove('modal-lock');
-
-                    document.body
-                        .classList
-                        .remove('modal-lock');
-
-                    pendingForm = null;
-
-                    confirmButton.disabled = false;
-                }, 160);
-            }
-
-            document
-                .querySelectorAll(
-                    '[data-session-confirm]'
-                )
-                .forEach(button => {
-                    button.addEventListener(
-                        'click',
-                        () => {
-                            openSessionLogoutModal(
-                                button
-                            );
-                        }
-                    );
+                    window.openModal(modalId);
                 });
+            });
 
-            cancelButton?.addEventListener('click', closeSessionLogoutModal);
-            closeButton?.addEventListener('click', closeSessionLogoutModal);
+            confirmButton?.addEventListener('click', () => {
+                if (!pendingForm || confirmButton.disabled) return;
 
-            modal.addEventListener(
-                'click',
-                event => {
-                    if (event.target === modal) {
-                        closeSessionLogoutModal();
-                    }
+                confirmButton.disabled = true;
+
+                pendingForm.requestSubmit();
+            });
+
+            document.addEventListener('ui-modal:closed', event => {
+                if (event.detail?.modal !== modal) return;
+
+                pendingForm = null;
+
+                if (confirmButton) {
+                    confirmButton.disabled = false;
                 }
-            );
+            });
 
-            document.addEventListener(
-                'keydown',
-                event => {
-                    if (event.key === 'Escape' && modal.classList.contains('open')) {
-                        closeSessionLogoutModal();
-                    }
-                }
-            );
-
-            confirmButton?.addEventListener(
-                'click',
-                () => {
-                    if (!pendingForm) return;
-
-                    confirmButton.disabled = true;
-
-                    pendingForm.submit();
-                }
-            );
         });
     </script>
 @endsection

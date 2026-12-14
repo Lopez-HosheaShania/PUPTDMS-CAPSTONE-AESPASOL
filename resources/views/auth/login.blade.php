@@ -158,16 +158,6 @@
 
                                 <div class="auth-landing-campus-overlay"></div>
 
-                                <div class="auth-landing-campus-brand">
-                                    <img src="{{ asset('images/PUP.png') }}" alt="">
-                                    <img src="{{ asset('images/PUPT-DMS-Logo.png') }}" alt="">
-                                </div>
-
-                                <div class="auth-landing-campus-caption">
-                                    <span>Polytechnic University of the Philippines</span>
-                                    <strong>Taguig Campus Dental Clinic</strong>
-                                </div>
-
                                 @if ($campusSlides->count() > 1)
                                     <div class="auth-landing-campus-carousel-controls" aria-label="Campus photo carousel">
                                         <button type="button" class="auth-landing-campus-carousel-btn" data-campus-prev
@@ -215,27 +205,6 @@
                                 </span>
                             </div>
                         </div>
-                    </div>
-
-                    <div class="auth-landing-floating-card auth-landing-floating-card-top auth-landing-float-top">
-                        <span class="auth-landing-floating-icon">
-                            <i class="fa-solid fa-calendar-check"></i>
-                        </span>
-                        <span>
-                            <small>Book online</small>
-                            <strong>Choose available clinic slots</strong>
-                        </span>
-                    </div>
-
-                    <div
-                        class="auth-landing-floating-card auth-landing-floating-card-bottom auth-landing-float-bottom">
-                        <span class="auth-landing-floating-icon">
-                            <i class="fa-solid fa-shield-heart"></i>
-                        </span>
-                        <span>
-                            <small>Campus care</small>
-                            <strong>Secure & patient-centered</strong>
-                        </span>
                     </div>
                 </div>
             </div>

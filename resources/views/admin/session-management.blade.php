@@ -632,8 +632,6 @@
         </div>
 
         <div class="confirmed-modal-schedule-note">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-
             <span>
                 Any unsaved changes on those devices will be lost.
             </span>
@@ -663,7 +661,7 @@
                     </span>
 
                     <x-button id="sessionClearAllChipsBtn" type="button" variant="secondary" size="sm"
-                        icon="fa-solid fa-rotate-left" class="filter-clear-all">
+                        class="filter-clear-all">
                         Clear All
                     </x-button>
                 </div>

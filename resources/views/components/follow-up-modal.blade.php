@@ -55,10 +55,6 @@
 
             <div class="modal-profile-detail">
 
-                <span class="modal-profile-detail-icon">
-                    <i class="fa-regular fa-clock"></i>
-                </span>
-
                 <div>
                     <span class="modal-profile-label">
                         Current Schedule
@@ -72,10 +68,6 @@
             </div>
 
             <div class="modal-profile-detail">
-
-                <span class="modal-profile-detail-icon">
-                    <i class="fa-solid fa-tooth"></i>
-                </span>
 
                 <div>
                     <span class="modal-profile-label">
@@ -110,10 +102,6 @@
 
             <div class="appointment-time-heading">
 
-                <span class="appointment-time-heading-icon">
-                    <i class="fa-regular fa-clock"></i>
-                </span>
-
                 <div>
                     <h4>Pick a Time Slot</h4>
 
@@ -127,10 +115,6 @@
             <div id="followUpDateBanner" class="hidden appointment-slot-date-banner"></div>
 
             <div id="followUpSlotPlaceholder" class="appointment-slot-placeholder">
-                <div class="empty-icon">
-                    <i class="fa-regular fa-calendar"></i>
-                </div>
-
                 <p class="empty-title">
                     Choose a date
                 </p>
@@ -150,8 +134,6 @@
                 </x-button>
 
                 <div id="followUpSelectedSlotDisplay" class="hidden appointment-selected-slot">
-                    <i class="fa-solid fa-circle-check"></i>
-
                     Selected:
 
                     <span id="followUpSelectedSlotText" class="font-bold"></span>
@@ -167,10 +149,6 @@
     </div>
 
     <div class="modal-section-heading mt-5 sm:mt-6">
-
-        <span class="modal-section-icon">
-            <i class="fa-regular fa-message"></i>
-        </span>
 
         <div>
             <h4>

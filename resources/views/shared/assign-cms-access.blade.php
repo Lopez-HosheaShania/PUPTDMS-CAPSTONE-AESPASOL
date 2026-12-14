@@ -376,10 +376,10 @@
 
                                 <div class="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                                     <button type="button" class="btn-reset" id="resetAssignCmsBtn">
-                                        <i class="fa-solid fa-rotate-left"></i>
+
                                         Reset
                                     </button>
-                                    <x-button type="submit" variant="primary" icon="fa-solid fa-floppy-disk">
+                                    <x-button type="submit" variant="primary">
                                         Save Access
                                     </x-button>
                                 </div>

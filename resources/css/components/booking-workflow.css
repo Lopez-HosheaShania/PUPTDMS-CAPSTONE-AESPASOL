@@ -327,11 +327,6 @@
     pointer-events: none;
 }
 
-.service-option-copy {
-    min-width: 0;
-    flex: 1;
-}
-
 .cal-time-layout {
     grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
     align-items: stretch;
@@ -1407,7 +1402,7 @@
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: .5rem;
     width: 100%;
     min-width: 0;
@@ -1423,10 +1418,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-}
-
-.signature-pad-actions .signature-action-label {
-    display: none;
+    font-size: .85rem;
 }
 
 .signature-pad-actions [data-signature-use-drawn] {
@@ -2329,7 +2321,7 @@
 
     .signature-pad-actions {
         gap: .35rem;
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
     }
 
     .signature-pad-actions .ui-btn:not([data-signature-use-drawn]) {
@@ -2338,6 +2330,7 @@
         min-width: 36px;
         height: 36px;
         min-height: 36px;
+        padding: 0;
     }
 
     .signature-pad-actions [data-signature-use-drawn] {

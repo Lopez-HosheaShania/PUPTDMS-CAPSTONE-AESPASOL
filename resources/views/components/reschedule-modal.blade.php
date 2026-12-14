@@ -101,10 +101,6 @@
 
                         <div id="slotPlaceholder" class="appointment-slot-placeholder">
 
-                            <div class="empty-icon">
-                                <i class="fa-regular fa-calendar"></i>
-                            </div>
-
                             <p class="empty-title">
                                 Choose a date
                             </p>
@@ -136,8 +132,6 @@
 
                             <div id="selectedSlotDisplay" class="hidden appointment-selected-slot">
 
-                                <i class="fa-solid fa-circle-check"></i>
-
                                 Selected:
 
                                 <span id="selectedSlotText" class="font-bold">
@@ -150,10 +144,6 @@
                 </div>
 
                 <div class="modal-section-heading mt-5 sm:mt-6">
-
-                    <span class="modal-section-icon">
-                        <i class="fa-regular fa-message"></i>
-                    </span>
 
                     <div>
                         <h4>
