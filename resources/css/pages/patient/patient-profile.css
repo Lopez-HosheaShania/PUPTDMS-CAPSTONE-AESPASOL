@@ -576,55 +576,6 @@
     gap: 1.25rem;
 }
 
-.treatment-tabs {
-    width: fit-content;
-    max-width: 100%;
-    padding: 4px;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    overflow-x: auto;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--surface);
-}
-
-.treatment-tab {
-    min-height: 40px;
-    padding: 0 14px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    flex-shrink: 0;
-    background: transparent;
-    color: var(--text-2);
-    font-family: inherit;
-    font-size: .78rem;
-    font-weight: 800;
-    white-space: nowrap;
-    cursor: pointer;
-    transition:
-        background-color .18s ease,
-        border-color .18s ease,
-        color .18s ease,
-        box-shadow .18s ease,
-        transform .18s ease;
-}
-
-.treatment-tab:hover {
-    color: var(--crimson);
-}
-
-.treatment-tab.is-active {
-    background: var(--card);
-    border-color: var(--border);
-    color: var(--crimson);
-    box-shadow: 0 5px 14px rgba(15, 23, 42, .08);
-}
-
 .treatment-tab:focus-visible {
     outline: 3px solid rgba(139, 0, 0, .13);
     outline-offset: 2px;
@@ -636,59 +587,10 @@
     border-color: rgba(255, 255, 255, 0.10);
 }
 
-[data-theme="dark"] .patient-profile-page .treatment-tab,
-.dark .patient-profile-page .treatment-tab {
-    color: #cbd5e1;
-}
-
-[data-theme="dark"] .patient-profile-page .treatment-tab:hover,
-.dark .patient-profile-page .treatment-tab:hover {
-    background: rgba(139, 0, 0, 0.14);
-    color: #fca5a5;
-}
-
-[data-theme="dark"] .patient-profile-page .treatment-tab.is-active,
-.dark .patient-profile-page .treatment-tab.is-active {
-    background:
-        linear-gradient(135deg,
-            rgba(139, 0, 0, 0.30),
-            rgba(185, 28, 28, 0.18));
-    border-color: rgba(252, 165, 165, 0.24);
-    color: #fca5a5;
-    box-shadow:
-        0 6px 16px rgba(0, 0, 0, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.04);
-}
-
-[data-theme="dark"] .patient-profile-page .treatment-tab-count,
-.dark .patient-profile-page .treatment-tab-count {
-    background: rgba(148, 163, 184, 0.10);
-    color: #cbd5e1;
-}
-
-[data-theme="dark"] .patient-profile-page .treatment-tab.is-active .treatment-tab-count,
-.dark .patient-profile-page .treatment-tab.is-active .treatment-tab-count {
-    background: rgba(252, 165, 165, 0.12);
-    color: #fca5a5;
-}
-
-.treatment-tab-count {
-    min-width: 22px;
-    height: 22px;
-    padding-inline: 6px;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--status-bg, #f3f4f6);
-    color: var(--status-text, #64748b);
-    font-size: .65rem;
-    font-weight: 900;
-}
-
-.treatment-tab.is-active .treatment-tab-count {
-    background: var(--crimson-light, #fef2f2);
-    color: var(--crimson, #8b0000);
+[data-theme="dark"] .patient-profile-page .global-sliding-tab:not(.is-active) .treatment-tab-count,
+.dark .patient-profile-page .global-sliding-tab:not(.is-active) .treatment-tab-count {
+    background: var(--status-default-bg);
+    color: var(--status-default-text);
 }
 
 .treatment-tab-panel {
@@ -761,9 +663,5 @@
 @media (max-width: 767px) {
     .treatment-tabs {
         width: 100%;
-    }
-
-    .treatment-tab {
-        flex: 1 1 0;
     }
 }

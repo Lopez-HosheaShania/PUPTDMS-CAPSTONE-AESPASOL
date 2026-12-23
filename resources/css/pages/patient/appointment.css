@@ -34,110 +34,8 @@
 }
 
 .appt-list-tabs {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: min(100%, 410px);
     margin-bottom: 0;
-    padding: .3rem;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--surface);
-    overflow: hidden;
-}
-
-.appt-list-tabs::before {
-    content: '';
-    position: absolute;
-    top: .3rem;
-    bottom: .3rem;
-    left: .3rem;
-    width: calc((100% - .6rem) / 2);
-    border-radius: 11px;
-    background:
-        linear-gradient(135deg,
-            var(--crimson),
-            var(--crimson-dark));
-    box-shadow:
-        0 7px 18px rgba(139, 0, 0, .20);
-    transform: translateX(0);
-    transition:
-        transform .34s cubic-bezier(.22, 1, .36, 1),
-        box-shadow .25s ease;
-    z-index: 0;
-    will-change: transform;
-}
-
-.appt-list-tabs.is-past::before {
-    transform: translateX(100%);
-}
-
-.appt-tab {
-    position: relative;
-    z-index: 1;
-    min-width: 0;
-    min-height: 42px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: .55rem;
-    padding: 0 .9rem;
-    border: 0;
-    border-radius: 11px;
-    background: transparent;
-    color: var(--text-2);
-    font-size: .78rem;
-    font-weight: 850;
-    cursor: pointer;
-    transition:
-        color .28s ease,
-        transform .18s ease;
-}
-
-.appt-tab>i {
-    flex: 0 0 auto;
-    font-size: .72rem;
-    color: currentColor;
-    transition:
-        color .28s ease,
-        transform .28s ease;
-}
-
-.appt-tab:not(.appt-active):hover {
-    color: var(--crimson);
-}
-
-.appt-tab:not(.appt-active):hover>i {
-    transform: scale(1.08);
-}
-
-.appt-tab.appt-active {
-    background: transparent;
-    border-color: transparent;
-    color: #ffffff;
-    box-shadow: none;
-    transform: none;
-    animation: none;
-}
-
-.appt-count {
-    transition:
-        transform .25s ease,
-        background-color .28s ease,
-        color .28s ease,
-        border-color .28s ease;
-}
-
-.appt-tab:not(.appt-active):hover .appt-count {
-    transform: scale(1.04);
-}
-
-.appt-tab.appt-active .appt-count {
-    --status-bg: rgba(255, 255, 255, .14);
-    --status-text: #ffffff;
-    --status-border: rgba(255, 255, 255, .22);
-    --status-solid: #ffffff;
 }
 
 .services-grid {
@@ -238,17 +136,6 @@
     border-color: var(--border);
 }
 
-[data-theme="dark"] .appt-list-tabs::before,
-.dark .appt-list-tabs::before {
-    background:
-        linear-gradient(135deg,
-            var(--crimson),
-            var(--crimson-dark));
-
-    box-shadow:
-        0 8px 20px rgba(0, 0, 0, .28);
-}
-
 [data-theme="dark"] .appt-tab,
 .dark .appt-tab {
     color: var(--text-2);
@@ -340,23 +227,6 @@
 
     .appt-list-heading {
         align-items: flex-start;
-    }
-
-    .appt-list-tabs {
-        width: 100%;
-    }
-
-    .appt-tab {
-        flex: 1 1 0;
-        min-width: 0;
-        padding-inline: .55rem;
-        font-size: .7rem;
-    }
-
-    .appt-tab .status-pill {
-        min-height: 24px;
-        padding-inline: 8px;
-        font-size: 9px;
     }
 }
 
