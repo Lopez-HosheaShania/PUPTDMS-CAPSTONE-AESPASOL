@@ -131,7 +131,7 @@ $odontogramMetaService = $odontogramMetaVisit?->service_type_name ?: 'Dental Tre
             <div>
 
                 <div class="flex items-center gap-3">
-                    <a href="{{ $backUrl }}" class="ui-icon-btn neutral" data-tooltip="Back to {{ $backLabel }}"
+                    <a href="{{ $backUrl }}" class="ui-icon-btn neutral"
                         aria-label="Back to {{ $backLabel }}">
                         <i class="fa-solid fa-arrow-left"></i>
                     </a>
@@ -386,22 +386,22 @@ $odontogramMetaService = $odontogramMetaVisit?->service_type_name ?: 'Dental Tre
                         subtitle="" class="treatment-history-header" />
 
                     <div class="card-body treatment-history-body">
-                        <div class="treatment-tabs" role="tablist" aria-label="Treatment history">
-                            <button id="futureTab" type="button" class="treatment-tab is-active" role="tab"
+                        <div class="treatment-tabs global-sliding-tabs" id="treatmentTabs" role="tablist" aria-label="Treatment history">
+                            <button id="futureTab" type="button" class="treatment-tab global-sliding-tab is-active" role="tab"
                                 aria-selected="true" aria-controls="futureContent" data-ui-click="action-52d5565ec9b2">
                                 <span>Upcoming</span>
 
-                                <span class="treatment-tab-count">
+                                <span class="appt-tab-count">
                                     {{ $futureCount }}
                                 </span>
                             </button>
 
-                            <button id="pastTab" type="button" class="treatment-tab" role="tab" aria-selected="false"
+                            <button id="pastTab" type="button" class="treatment-tab global-sliding-tab" role="tab" aria-selected="false"
                                 aria-controls="pastContent" data-ui-click="action-b3866f05a448">
 
                                 <span>Past Visits</span>
 
-                                <span class="treatment-tab-count">
+                                <span class="appt-tab-count">
                                     {{ $pastCount }}
                                 </span>
                             </button>
@@ -982,6 +982,10 @@ $procedureAppointment->service_type_name
         }
 
         const showFuture = tabName === 'future';
+
+        document.getElementById('treatmentTabs')
+        ?.classList.toggle('is-second', !showFuture);
+
         const activePanel = showFuture
             ? futureContent
             : pastContent;

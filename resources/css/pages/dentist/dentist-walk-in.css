@@ -318,49 +318,6 @@
     box-shadow: none;
 }
 
-#patientAccountSection .account-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    padding: 5px;
-    border: 1px solid #eadfda;
-    border-radius: 18px;
-    background: #fff7f6;
-    margin-bottom: 1rem;
-    width: 100%;
-}
-
-#patientAccountSection .account-tab {
-    appearance: none;
-    -webkit-appearance: none;
-    min-height: 40px;
-    border: 0;
-    border-radius: 14px;
-    background: transparent;
-    color: #7a6f68;
-    font-size: 0.78rem;
-    font-weight: 900;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    padding: 0 0.75rem;
-    white-space: nowrap;
-}
-
-#patientAccountSection .account-tab:hover {
-    color: #8B0000;
-    background: rgba(139, 0, 0, 0.055);
-}
-
-#patientAccountSection .account-tab.active {
-    color: #ffffff;
-    background: linear-gradient(135deg, #8B0000, #660000);
-    box-shadow: 0 8px 20px rgba(139, 0, 0, 0.2);
-}
-
 #patientAccountSection .tab-panel {
     display: none;
 }
@@ -505,7 +462,7 @@
     margin-bottom: 3px;
 }
 
-html[data-theme="dark"] body #mainContent #patientAccountSection .selected-patient-box>span {
+[data-theme="dark"] body #mainContent #patientAccountSection .selected-patient-box>span {
     color: #86efac;
 }
 
@@ -567,6 +524,20 @@ html[data-theme="dark"] body #mainContent #patientAccountSection .selected-patie
     position: static;
 }
 
+#patientAccountSection .global-sliding-tabs {
+    margin-bottom: 1rem;
+    background: var(--crimson-soft);
+}
+
+#patientAccountSection .global-sliding-tab {
+    background: transparent;
+}
+
+[data-theme="dark"] #patientAccountSection .global-sliding-tabs,
+.dark #patientAccountSection .global-sliding-tabs {
+    background: var(--surface);
+}
+
 [data-theme="dark"] .section-card,
 [data-theme="dark"] .signature-draw-card {
     background: linear-gradient(145deg, #0d1117, #111827);
@@ -587,33 +558,14 @@ html[data-theme="dark"] body #mainContent #patientAccountSection .selected-patie
 [data-theme="dark"] #patientAccountSection,
 [data-theme="dark"] #patientAccountSection .section-card,
 [data-theme="dark"] #patientAccountSection .walkin-account-card,
-html[data-theme="dark"] body #mainContent #patientAccountSection .section-card,
-html[data-theme="dark"] body #mainContent #patientAccountSection .walkin-account-card {
+[data-theme="dark"] body #mainContent #patientAccountSection .section-card,
+[data-theme="dark"] body #mainContent #patientAccountSection .walkin-account-card {
     background: transparent;
     border: 0;
     border-radius: 0;
     box-shadow: none;
     padding: 0;
     margin: 0;
-}
-
-[data-theme="dark"] #patientAccountSection .account-tabs {
-    background: #0b141c;
-    border-color: rgba(255, 255, 255, 0.10);
-}
-
-[data-theme="dark"] #patientAccountSection .account-tab {
-    color: #cbd5e1;
-}
-
-[data-theme="dark"] #patientAccountSection .account-tab:hover {
-    color: #fca5a5;
-    background: rgba(252, 165, 165, 0.10);
-}
-
-[data-theme="dark"] #patientAccountSection .account-tab.active {
-    color: #ffffff;
-    background: linear-gradient(135deg, #8B0000, #660000);
 }
 
 [data-theme="dark"] #patientAccountSection .walkin-field-label,
@@ -656,7 +608,7 @@ html[data-theme="dark"] body #mainContent #patientAccountSection .walkin-account
     color: #a7f3d0;
 }
 
-html[data-theme="dark"] body #mainContent #patientAccountSection {
+[data-theme="dark"] body #mainContent #patientAccountSection {
     background:
         radial-gradient(circle at top left, rgba(139, 0, 0, 0.22), transparent 38%),
         linear-gradient(145deg, #0d1117, #111827);
@@ -666,8 +618,8 @@ html[data-theme="dark"] body #mainContent #patientAccountSection {
 
 [data-theme="dark"] #patientAccountSection .section-card,
 [data-theme="dark"] #patientAccountSection .walkin-account-card,
-html[data-theme="dark"] body #mainContent #patientAccountSection .section-card,
-html[data-theme="dark"] body #mainContent #patientAccountSection .walkin-account-card {
+[data-theme="dark"] body #mainContent #patientAccountSection .section-card,
+[data-theme="dark"] body #mainContent #patientAccountSection .walkin-account-card {
     background: transparent;
     border: 0;
     border-radius: 0;
@@ -676,64 +628,44 @@ html[data-theme="dark"] body #mainContent #patientAccountSection .walkin-account
     margin: 0;
 }
 
-html[data-theme="dark"] body #mainContent #patientAccountSection .account-tabs {
-    background: rgba(2, 11, 20, 0.78);
-    border-color: rgba(255, 255, 255, 0.12);
-}
-
-html[data-theme="dark"] body #mainContent #patientAccountSection .account-tab {
-    color: #cbd5e1;
-}
-
-html[data-theme="dark"] body #mainContent #patientAccountSection .account-tab:hover {
-    color: #fecaca;
-    background: rgba(248, 113, 113, 0.12);
-}
-
-html[data-theme="dark"] body #mainContent #patientAccountSection .account-tab.active {
-    color: #ffffff;
-    background: linear-gradient(135deg, #b91c1c, #7f1d1d);
-    box-shadow: 0 12px 24px rgba(127, 29, 29, 0.38);
-}
-
-html[data-theme="dark"] body #mainContent #patientAccountSection .empty-state {
+[data-theme="dark"] body #mainContent #patientAccountSection .empty-state {
     background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(17, 24, 39, 0.96));
     border-color: rgba(255, 255, 255, 0.14);
     color: #a8b3c2;
 }
 
-html[data-theme="dark"] body #mainContent #patientAccountSection .patient-result {
+[data-theme="dark"] body #mainContent #patientAccountSection .patient-result {
     background: #111827;
     border-color: rgba(255, 255, 255, 0.11);
 }
 
-html[data-theme="dark"] body #mainContent #patientAccountSection .patient-result:hover,
-html[data-theme="dark"] body #mainContent #patientAccountSection .patient-result.selected {
+[data-theme="dark"] body #mainContent #patientAccountSection .patient-result:hover,
+[data-theme="dark"] body #mainContent #patientAccountSection .patient-result.selected {
     background: #1f2937;
     border-color: rgba(252, 165, 165, 0.38);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
 }
 
-html[data-theme="dark"] body #mainContent #patientAccountSection .patient-result-name,
-html[data-theme="dark"] body #mainContent #patientAccountSection .selected-patient-box strong {
+[data-theme="dark"] body #mainContent #patientAccountSection .patient-result-name,
+[data-theme="dark"] body #mainContent #patientAccountSection .selected-patient-box strong {
     color: #f8fafc;
 }
 
-html[data-theme="dark"] body #mainContent #patientAccountSection .patient-result-meta,
-html[data-theme="dark"] body #mainContent #patientAccountSection .selected-patient-box small {
+[data-theme="dark"] body #mainContent #patientAccountSection .patient-result-meta,
+[data-theme="dark"] body #mainContent #patientAccountSection .selected-patient-box small {
     color: #9ca3af;
 }
 
-html[data-theme="dark"] body #mainContent #patientAccountSection .patient-select-pill {
+[data-theme="dark"] body #mainContent #patientAccountSection .patient-select-pill {
     background: rgba(248, 113, 113, 0.14);
     color: #fecaca;
 }
 
-html[data-theme="dark"] body #mainContent #patientAccountSection .walkin-field-label {
+[data-theme="dark"] body #mainContent #patientAccountSection .walkin-field-label {
     color: #d1d5db;
 }
 
-html[data-theme="dark"] body #mainContent #patientAccountSection .selected-patient-box {
+[data-theme="dark"] body #mainContent #patientAccountSection .selected-patient-box {
     background: linear-gradient(135deg, rgba(20, 83, 45, 0.32), rgba(17, 24, 39, 0.94));
     border-color: rgba(74, 222, 128, 0.24);
 }
@@ -762,10 +694,6 @@ html[data-theme="dark"] body #mainContent #patientAccountSection .selected-patie
 }
 
 @media (max-width: 640px) {
-    #patientAccountSection .account-tabs {
-        grid-template-columns: 1fr;
-    }
-
     #patientAccountSection .walkin-three-col {
         grid-template-columns: 1fr;
     }

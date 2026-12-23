@@ -920,21 +920,19 @@ import './appointments/status-meta';
 
 if (
     hasAny(
-        '[data-patient-avatar]'
+        [
+            '[data-patient-avatar]',
+            '#patientResults',
+            '#patientGrid'
+        ].join(',')
     )
 ) {
     loadFeature(
         'profile-avatar',
-        () =>
-            import(
-                './ui/profile-avatar'
-            )
+        () => import('./ui/profile-avatar')
     )
         .then(() => {
-            window.PatientUI
-                ?.initAvatars?.(
-                    document
-                );
+            window.PatientUI?.initAvatars?.(document);
         })
         .catch(error => {
             console.error(

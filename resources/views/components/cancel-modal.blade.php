@@ -199,7 +199,7 @@
 
         const btn = document.getElementById('confirmCancelBtn');
         btn.disabled = true;
-        btn.innerHTML = `<span>Cancellingâ€¦</span>`;
+        btn.innerHTML = `<span>Cancelling...</span>`;
 
         try {
             const response = await fetch(selectedCancelUrl, {

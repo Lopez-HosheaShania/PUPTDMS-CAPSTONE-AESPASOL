@@ -771,16 +771,27 @@
             }
 
             function renderLoadError() {
-                renderNoResults('Unable to load CMS users. Please try again.');
+                resultsBox.innerHTML = '';
+
+                const container = document.createElement('div');
+                container.className = 'flex items-center justify-between gap-3 p-3';
+
+                const message = document.createElement('span');
+                message.textContent = 'Unable to load CMS users. Please try again.';
+
                 const retry = document.createElement('button');
                 retry.type = 'button';
-                retry.className = 'search-item';
-                retry.textContent = 'Retry';
+                retry.className = 'ui-btn ui-btn-secondary ui-btn-sm';
+                retry.innerHTML = `<span>Retry</span>`;
+
                 retry.addEventListener('click', event => {
                     event.preventDefault();
                     openUserSearch();
                 });
-                resultsBox.appendChild(retry);
+
+                container.append(message, retry);
+                resultsBox.appendChild(container);
+                showResults();
             }
 
             function renderResults(users) {
