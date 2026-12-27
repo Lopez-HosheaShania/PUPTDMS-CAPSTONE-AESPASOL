@@ -385,7 +385,7 @@ progress.progress-bar::-moz-progress-bar {
     gap: 8px;
     min-height: 40px;
     padding: 0 16px;
-    border-radius: 12px;
+    border-radius: 8px;
     font-size: 0.76rem;
     font-weight: 850;
     line-height: 1;

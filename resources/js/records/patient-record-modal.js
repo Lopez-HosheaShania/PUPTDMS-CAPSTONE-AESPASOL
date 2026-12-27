@@ -216,7 +216,7 @@ function formatRecordDurationSeconds(
         !Number.isFinite(total) ||
         total <= 0
     ) {
-        return 'â€”';
+        return '-';
     }
 
     const hours =
@@ -261,11 +261,11 @@ function formatRecordDurationSeconds(
 }
 
 function formatRecordTime(raw) {
-    if (!raw) return 'â€”';
+    if (!raw) return '-';
 
     raw = String(raw).trim();
 
-    if (raw.includes('â€“') || raw.includes('-')) return raw;
+    if (raw.includes('-') || raw.includes('-')) return raw;
     if (/[AaPp][Mm]/.test(raw)) return raw;
 
     var m = raw.match(/^(\d{1,2}):(\d{2})(?::\d{2})?/);
@@ -280,11 +280,11 @@ function formatRecordTime(raw) {
 }
 
 function formatRecordDuration(raw) {
-    if (!raw) return 'â€”';
+    if (!raw) return '-';
 
     raw = String(raw).trim();
 
-    if (!raw || raw === 'â€”') return 'â€”';
+    if (!raw || raw === '-') return '-';
     if (/[a-zA-Z]/.test(raw)) return raw;
 
     return raw + ' mins';
@@ -293,7 +293,7 @@ function formatRecordDuration(raw) {
 function formatRecordStatus(status) {
     status = String(status || '').trim();
 
-    if (!status) return 'â€”';
+    if (!status) return '-';
 
     return status.split(' - ').map(function (part, index) {
         if (index === 0) {
@@ -310,7 +310,7 @@ function formatRecordStatus(status) {
 
 function setText(id, value) {
     var el = document.getElementById(id);
-    if (el) el.textContent = value && String(value).trim() ? value : 'â€”';
+    if (el) el.textContent = value && String(value).trim() ? value : '-';
 }
 
 function formatRecordTreatment(value) {
@@ -349,10 +349,10 @@ function formatRecordFollowUp(followUp) {
         followUp.service
     ].filter(Boolean);
 
-    let text = parts.join(' â€¢ ');
+    let text = parts.join(' • ');
 
     if (followUp.reason) {
-        text += `${text ? ' â€¢ ' : ''}${followUp.reason}`;
+        text += `${text ? ' • ' : ''}${followUp.reason}`;
     }
 
     return text ||
@@ -413,7 +413,7 @@ function formatRecordTreatments(
             code === 'PT' ||
             code === '+'
         ) {
-            code = 'âœ“';
+            code = '✓';
         }
 
         const label =
@@ -737,7 +737,7 @@ function formatRecordRevisionChange(change) {
         change?.new_code ||
         'Healthy';
 
-    return `Tooth #${change?.tooth} Â· ${surface}: ${oldCode} â†’ ${newCode}`;
+    return `Tooth #${change?.tooth} · ${surface}: ${oldCode} → ${newCode}`;
 }
 
 function setRecordRevisionViewedVersion(
@@ -1316,7 +1316,7 @@ function renderRecordRevisionHistory(
 
             versionTitle.textContent =
                 isInitial
-                    ? `v${version} Â· Initial record`
+                    ? `v${version} · Initial record`
                     : `v${version}`;
 
 
@@ -1739,7 +1739,7 @@ function setRecordModalData(
     setText(
         'm_duration',
         isCancelledRecord ?
-            'â€”' :
+            '-' :
             (
                 data.durationSeconds !== null &&
                     data.durationSeconds !== undefined ?

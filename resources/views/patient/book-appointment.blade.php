@@ -428,7 +428,7 @@
         </div>
 
         <x-slot:footer>
-            <x-button href="{{ route('homepage') }}" variant="primary" size="sm" data-discard-navigation
+            <x-button href="{{ route('homepage') }}" variant="secondary" size="sm" data-discard-navigation
                 data-discard-form-target="#appointmentForm">
                 Back to Home
             </x-button>

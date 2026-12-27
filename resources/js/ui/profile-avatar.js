@@ -54,47 +54,38 @@ function safePatientUrl(value) {
 }
 
 function getPatientRoleClass(type) {
-    const value =
-        String(type || '')
-            .trim()
-            .toLowerCase();
+    const value = String(type || '')
+        .trim()
+        .toLowerCase();
 
-    if (
-        value.includes('faculty')
-    ) {
+    if (value.includes('faculty')) {
         return 'role-faculty';
     }
 
     if (
-        value.includes('admin') ||
-        value.includes(
-            'administrative'
-        )
+        value.includes('administrative') ||
+        value.includes('admin')
     ) {
         return 'role-admin';
     }
 
-    if (
-        value.includes('student')
-    ) {
+    if (value.includes('student')) {
         return 'role-student';
     }
 
     if (
+        value.includes('alumni') ||
+        value.includes('dependent') ||
         value.includes('patient')
     ) {
         return 'role-patient';
     }
 
-    if (
-        value.includes('guest')
-    ) {
+    if (value.includes('guest')) {
         return 'role-guest';
     }
 
-    if (
-        value.includes('dentist')
-    ) {
+    if (value.includes('dentist')) {
         return 'role-dentist';
     }
 

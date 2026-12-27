@@ -911,14 +911,14 @@
         </x-modal>
     @endif
 
-    <x-modal id="finishProcedureModal" title="Procedure Completed!" title-id="finishProcedureModalTitle" size="md"
+    <x-modal id="finishProcedureModal" title="Procedure Completed" title-id="finishProcedureModalTitle" size="md"
         theme="success" :show-close="false">
         <x-slot:header>
             <div class="modal-heading">
 
                 <div class="modal-copy">
                     <h2 id="finishProcedureModalTitle" class="modal-title">
-                        Procedure Completed!
+                        Procedure Completed
                     </h2>
 
                     <p id="finishProcedureModalMessage" class="modal-subtitle"></p>
@@ -1030,7 +1030,6 @@
             const finishProcedureModal = document.getElementById('finishProcedureModal');
             const finishProcedureModalTitle = document.getElementById('finishProcedureModalTitle');
             const finishProcedureModalMessage = document.getElementById('finishProcedureModalMessage');
-            const finishProcedureModalIcon = document.getElementById('finishProcedureModalIcon');
             const finishProcedureConfirmActions = document.getElementById('finishProcedureConfirmActions');
             const confirmFinishProcedureBtn = document.getElementById('confirmFinishProcedureBtn');
             const dismissFinishProcedureBtn = document.getElementById('dismissFinishProcedureBtn');
@@ -1921,7 +1920,6 @@
                         'The procedure was completed successfully.' :
                         message
                     );
-                finishProcedureModalIcon.className = `fa-solid ${icon}`;
                 finishProcedureModalRedirectUrl = redirectUrl;
 
                 const actionButton = finishProcedureModalActionBtn;
@@ -4507,10 +4505,10 @@
                     if (completionAction === 'finished') {
                         openFinishProcedureModal({
                             title: existingAppointmentMode ?
-                                'Existing Appointment Saved!' : (
+                                'Existing Appointment Saved' : (
                                     savedVisitEditMode ?
-                                    'Odontogram Updated!' :
-                                    'Procedure Completed!'
+                                    'Odontogram Updated' :
+                                    'Procedure Completed'
                                 ),
 
                             message: existingAppointmentMode ?
@@ -4566,7 +4564,7 @@
 
                 openFinishProcedureModal({
                     title: existingAppointmentMode ?
-                        'Save Existing Appointment?' : 'Finish Procedure?',
+                        'Save Existing Appointment?' : 'Finish Procedure',
 
                     message: existingAppointmentMode ?
                         'Are you sure you want to save this existing appointment? The old visit details, any tooth chart entries, and notes will be stored as a completed appointment.' :

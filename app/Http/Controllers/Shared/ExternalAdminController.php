@@ -33,7 +33,8 @@ class ExternalAdminController extends Controller
     public function store(Request $request): RedirectResponse
     {
         abort_unless(
-            Auth::user()?->hasPermission('create_cms_integration'), 403
+            Auth::user()?->hasPermission('create_cms_integration'),
+            403
         );
 
         $validated = $request->validate([
@@ -81,7 +82,8 @@ class ExternalAdminController extends Controller
                 }
                 $profile = $profiles->first() ?? new ExternalAdminProfile;
                 $profile->fill(['external_admin_id' => $admin['admin_id']] + array_filter(
-                    $profileValues, static fn ($value) => $value !== null && $value !== ''
+                    $profileValues,
+                    static fn($value) => $value !== null && $value !== ''
                 ))->save();
                 ExternalAdminAccess::updateOrCreate(
                     ['external_admin_profile_id' => $profile->id],
@@ -158,7 +160,9 @@ class ExternalAdminController extends Controller
 
         if ($roleChanged || $deactivated) {
             app(ConcurrentSessionService::class)->revokeAllSessions(
-                $user, null, $deactivated ? 'account_deactivated' : 'role_changed'
+                $user,
+                null,
+                $deactivated ? 'account_deactivated' : 'role_changed'
             );
         }
     }
@@ -193,7 +197,7 @@ class ExternalAdminController extends Controller
                 'email_address' => $validated['email_address'] ?? null,
                 'access_level' => $validated['access_level'] ?? null,
                 'role' => $validated['role'] ?? null,
-            ], static fn ($value): bool => ! is_null($value) && $value !== ''));
+            ], static fn($value): bool => ! is_null($value) && $value !== ''));
 
             /** @var Collection<int, array<string, mixed>> $records */
             $records = collect($admins);
@@ -221,11 +225,15 @@ class ExternalAdminController extends Controller
         } catch (\Throwable $e) {
             Log::error('OCMS external admin search exception', [
                 'exception' => get_class($e),
+                'message' => $e->getMessage(),
+                'status' => $e instanceof \Illuminate\Http\Client\RequestException
+                    ? $e->response->status()
+                    : null,
             ]);
 
             return response()->json([
                 'success' => false,
-                'message' => 'Unable to connect to OCMS external admin system.',
+                'message' => 'Unable to load OCMS administrator directory. Please try again.',
             ], 500);
         }
     }

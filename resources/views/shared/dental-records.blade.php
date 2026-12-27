@@ -189,13 +189,13 @@
 
                                                 $dentistName = trim((string) $dentistName);
 
-                                                if ($dentistName === '' || in_array($dentistName, ['â€”', '-'], true)) {
+                                                if ($dentistName === '' || in_array($dentistName, ['-', '-'], true)) {
                                                     $dentistName = 'Unassigned';
                                                 }
 
                                                 $procedure = trim((string) ($record->procedure ?? ''));
 
-                                                if ($procedure === '' || in_array($procedure, ['â€”', '-'], true)) {
+                                                if ($procedure === '' || in_array($procedure, ['-', '-'], true)) {
                                                     $procedure = 'Unassigned';
                                                 }
                                                 $recordDate = null;

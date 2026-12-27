@@ -341,23 +341,24 @@
                         </div>
                     </div>
 
-                    <div class="appt-list-tabs" id="apptListTabs">
+                    <div class="appt-list-tabs global-sliding-tabs" id="apptListTabs">
 
-                        <button type="button" class="appt-tab appt-active" id="apptFutureTab"
+                        <button type="button" class="treatment-tab global-sliding-tab appt-active" id="apptFutureTab"
                             data-ui-click="action-2600bc4012b8">
+
                             <span>Future Visits</span>
 
-                            <span class="status-pill s-upcoming appt-count">
-                                <span class="status-dot"></span>
+                            <span class="appt-tab-count">
                                 {{ $futureCount }}
                             </span>
                         </button>
 
-                        <button type="button" class="appt-tab" id="apptPastTab" data-ui-click="action-15d0e1e6763b">
+                        <button type="button" class="treatment-tab global-sliding-tab" id="apptPastTab"
+                            data-ui-click="action-15d0e1e6763b">
+
                             <span>Past Visits</span>
 
-                            <span class="status-pill s-ended appt-count">
-                                <span class="status-dot"></span>
+                            <span class="appt-tab-count">
                                 {{ $pastCount }}
                             </span>
                         </button>

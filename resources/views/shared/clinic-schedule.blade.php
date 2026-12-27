@@ -285,7 +285,7 @@
 
                                             @php [$bs,$be]=explode('-',$breakSchedule->break_time); @endphp
                                             <span class="table-record-value">
-                                                {{ date('g:i A', strtotime(trim($bs) . ':00')) }} â€“
+                                                {{ date('g:i A', strtotime(trim($bs) . ':00')) }} -
                                                 {{ date('g:i A', strtotime(trim($be) . ':00')) }}
                                             </span>
                                         </div>
@@ -308,7 +308,7 @@
                                         @php
                                             $bd = \Carbon\Carbon::parse($blocked->date);
 
-                                            $blockedDisplayName = $bd->format('D, M j, Y') . ' â€” ' . $blocked->reason;
+                                            $blockedDisplayName = $bd->format('D, M j, Y') . ' - ' . $blocked->reason;
                                         @endphp
 
                                         <div class="table-list-row">

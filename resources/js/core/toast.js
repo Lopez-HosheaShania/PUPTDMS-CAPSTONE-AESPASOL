@@ -113,6 +113,14 @@ function showToast(first = 'success', second = '', third = undefined, fourth = u
     ) {
         existingToast.__restartToast?.(duration);
 
+        const bell = existingToast.querySelector('.toast-status-icon');
+
+        if (bell) {
+            bell.classList.remove('toast-bell-ring');
+            void bell.offsetWidth;
+            bell.classList.add('toast-bell-ring');
+        }
+
         existingToast.classList.remove('toast-bumped');
         void existingToast.offsetWidth;
         existingToast.classList.add('toast-bumped');
@@ -126,16 +134,9 @@ function showToast(first = 'success', second = '', third = undefined, fourth = u
     toast.setAttribute('role', 'status');
     toast.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
 
-    const icons = {
-        success: 'fa-circle-check',
-        error: 'fa-circle-xmark',
-        warning: 'fa-triangle-exclamation',
-        info: 'fa-circle-info',
-    };
-
     toast.innerHTML = `
-    <i class="fa-solid ${icons[type]} toast-status-icon"
-        aria-hidden="true"></i>
+    <i class="fa-solid fa-bell toast-status-icon"
+    aria-hidden="true"></i>
 
     <div class="toast-content">
         <div class="toast-message">
@@ -147,6 +148,9 @@ function showToast(first = 'success', second = '', third = undefined, fourth = u
     `;
 
     container.appendChild(toast);
+    toast.querySelector('.toast-status-icon')
+        ?.classList.add('toast-bell-ring');
+
     activeToastRegistry.set(toastKey, toast);
 
     const progress = toast.querySelector('.toast-progress');
